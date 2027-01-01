@@ -125,6 +125,21 @@ h6 {
     font-family: "Montserrat", sans-serif;
 }
 
+button.footer__link-item {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    line-height: 2;
+    color: var(--ifm-footer-link-color);
+    cursor: pointer;
+}
+
+button.footer__link-item:hover {
+    color: var(--ifm-footer-link-hover-color);
+    text-decoration: var(--ifm-link-hover-decoration);
+}
+
 .footer__copyright {
     color: #777777;
     margin-top: 4rem;

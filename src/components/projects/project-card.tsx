@@ -13,7 +13,7 @@ const ProjectCard = (project: Project) => {
                 <img
                     src={projectImage(project)}
                     alt=""
-                    className="rounded-lg"
+                    className="size-full rounded-lg object-contain"
                 />
             </div>
             <div>
