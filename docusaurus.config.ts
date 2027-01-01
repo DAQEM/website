@@ -204,7 +204,7 @@ const config: Config = {
                             to: "/terms-of-service",
                         },
                         {
-                            html: '<button type="button" data-open-cookie-settings class="footer__link-item bg-transparent border-0 p-0 cursor-pointer text-inherit font-inherit">Cookie Settings</button>',
+                            html: '<button type="button" data-open-cookie-settings class="footer__link-item">Cookie Settings</button>',
                         },
                     ],
                 },

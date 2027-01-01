@@ -45,7 +45,6 @@ export const projects: Project[] = [
         description: "Mine a tunnel with a hammer, build with a trowel or store experience in a jar.",
         version: "23.1.1",
         dependencies: ["knot"],
-        image: "/img/jobsplus-tools/diamond_hammer.png",
         githubSlug: "DAQEM/JobsPlusTools",
         curseForgeSlug: "mc-mods/jobsplustools",
         modrinthSlug: "mod/jobsplustools",
