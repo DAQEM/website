@@ -1,10 +1,26 @@
 ---
-title: Getting Started
-description: A guide to help you get started with GriefLogger.
+title: "Getting started"
+description: "Assign GriefLogger permissions and verify block placement and removal in a test area."
 ---
 
-import DocCardList from "@theme/DocCardList";
+After [installation](./installation.mdx), join the server as a staff member. GriefLogger sends command results to the player running the command, so test in game.
 
-Learn how to install and configure GriefLogger on your server.
+## Give staff the right permissions
 
-<DocCardList className="category-list" />
+`/gl` and `/grieflogger` use the same [Knot permission](/projects/knot/wiki/core-concepts/commands) checks. Grant the root permission and the relevant child nodes. The fallback for every node is operator level 2.
+
+| Permission | Access |
+| --- | --- |
+| `grieflogger.command` | Both command roots |
+| `grieflogger.command.inspect` | Toggle [inspection](../inspecting-lookup/inspect-command.mdx) |
+| `grieflogger.command.lookup` | Run a [lookup](../inspecting-lookup/lookup-command.mdx) |
+| `grieflogger.command.page` | Change [result pages](../inspecting-lookup/pages.mdx), including chat arrows |
+
+## Check a first record
+
+1. Place an oak plank on the ground and wait for the [write queue](./configuration.mdx) to run.
+2. Run `/gl inspect` and left-click the plank. Look for your name and the placement entry.
+3. Run `/gl inspect` again to leave inspection mode. Break the plank.
+4. After the next write, run `/gl lookup action.break_block radius.5 include.oak_planks`.
+
+If you see the placement but no break, confirm that you turned inspection off. If neither command appears, check permissions and [database startup](../database/index.mdx).

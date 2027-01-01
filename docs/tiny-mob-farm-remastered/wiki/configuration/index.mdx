@@ -1,49 +1,42 @@
 ---
-title: Configuration
+title: "Configuration"
+description: "Configure farm speed, hostile mob support, lasso durability and the capture blacklist."
 ---
 
-# Configuration
+After the first launch, edit `config/tinymobfarm/tinymobfarm_common.yaml`. This is a [YAML Config](/projects/yaml-config/wiki/getting-started/file-management) common file. Keep the server and clients consistent so recipes and tooltips agree. Restart after editing.
 
-Tiny Mob Farm Remastered uses **YAML Config** for easy configuration. You can find the config file at:
-`config/tinymobfarm/tinymobfarm_common.yml`
+## Lasso settings
 
-## General Settings
+| Key | Default | Effect |
+| --- | --- | --- |
+| `lasso.lassoDurability` | `256` | Maximum durability. Use a whole number of at least 1. |
+| `lasso.allowLassoLooting` | `true` | Applies the lasso as the weapon for loot rolls. |
+| `blacklist.blacklisted_mobs` | Ender Dragon, Wither, Warden | Exact entity IDs blocked at capture time. |
 
-### Lasso
+## Farm settings
 
-- **`lassoDurability`** _(Default: 256)_
-    - Sets the maximum durability of the Lasso item.
-- **`allowLassoLooting`** _(Default: true)_
-    - If true, the **Looting** enchantment on a Lasso will increase drop rates.
+Each key under `farms` uses the tier name `wood`, `stone`, `iron`, `gold`, `diamond`, `emerald`, `inferno` or `ultimate`. See the [tier table](../blocks/farm-tiers.mdx) for defaults.
 
-### Blacklist
+- `speed` is seconds per roll. Lower values are faster. The game converts seconds to whole ticks by multiplying by 20 and rounding down. The minimum accepted value is `0.001`, but the farm can only roll once per tick.
+- `allows_hostile` controls whether the farm runs with a hostile mob. It leaves [capture](../items/lasso.mdx) unchanged.
+- `enabled` defaults to `true`. Turning it off hides the tier from the mod’s creative tab and filters its built-in recipe. Existing farms can still run. Check the upgrade chain before removing a recipe.
 
-- **`blacklisted_mobs`**
-    - A list of Entity Resource Locations that cannot be captured.
-    - Default:
-        - `minecraft:ender_dragon`
-        - `minecraft:wither`
-        - `minecraft:warden`
+## Example
 
-## Farm Settings
-
-For every tier (Wood, Stone, Iron, etc.), you can configure the following:
-
-- **`speed`**: The time in seconds it takes to generate one drop.
-    - _Example:_ `50.0` means one drop every 50 seconds.
-- **`enabled`**: If `false`, the farm cannot be crafted or used.
-- **`allows_hostile`**: If `true`, the farm can process hostile mobs (Zombies, Creepers, etc.).
-
-### Example Snippet (Wood Farm)
+To make Stone the first hostile-capable farm and prevent villagers from being captured, merge these sections into the generated file. Keep the three original blacklist entries to retain their protection.
 
 ```yaml
 farms:
-    wood:
-        speed: 50.0
-        enabled: true
-        allows_hostile: false
+  stone:
+    speed: 40.0
+    enabled: true
+    allows_hostile: true
+blacklist:
+  blacklisted_mobs:
+    - minecraft:ender_dragon
+    - minecraft:wither
+    - minecraft:warden
+    - minecraft:villager
 ```
 
-:::tip[Note on Updates]
-If you change the configuration on a server, you must restart the server for changes to take effect. Clients must also match the server's configuration for tooltips to be accurate.
-:::
+After restarting, test a Stone farm with a zombie lasso. If progress stays at zero, check [redstone power](../blocks/automation.mdx).

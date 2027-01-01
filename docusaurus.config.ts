@@ -14,7 +14,7 @@ const config: Config = {
     url: "https://daqem.com",
     baseUrl: "/",
     onBrokenLinks: "throw",
-    onBrokenAnchors: "ignore",
+    onBrokenAnchors: "throw",
     trailingSlash: false,
     markdown: {
         hooks: {
@@ -64,17 +64,56 @@ const config: Config = {
         ],
     ],
 
+    headTags: [
+        {
+            tagName: "link",
+            attributes: {
+                rel: "alternate",
+                type: "text/plain",
+                href: "https://daqem.com/llms.txt",
+                title: "DAQEM Studios Documentation Index for AI Agents (llms.txt)",
+            },
+        },
+        {
+            tagName: "link",
+            attributes: {
+                rel: "alternate",
+                type: "text/plain",
+                href: "https://daqem.com/llms-full.txt",
+                title: "DAQEM Studios Complete Documentation for AI Agents (llms-full.txt)",
+            },
+        },
+        {
+            tagName: "script",
+            attributes: {
+                type: "application/ld+json",
+            },
+            innerHTML: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "Organization",
+                name: "DAQEM Studios",
+                url: "https://daqem.com",
+                logo: "https://daqem.com/img/icon.png",
+                sameAs: [
+                    "https://github.com/DAQEM",
+                    "https://modrinth.com/organization/daqem-studios",
+                    "https://www.curseforge.com/members/daqem",
+                    "https://daqem.com/discord",
+                ],
+            }),
+        },
+    ],
     themeConfig: {
         metadata: [
             {
                 name: "keywords",
                 content:
-                    "minecraft, mods, daqem, grief logger, grieflogger, jobsplus, jobs+, fabric, forge, neoforge",
+                    "minecraft 26.4, minecraft mods, daqem, knot, multi-loader minecraft mod, fabric, neoforge, architectury alternative, questlines, jobsplus, jobs+, grieflogger, arc lib, yaml config, ui lib, item restrictions",
             },
             {
                 name: "description",
                 content:
-                    "DAQEM Studios creates high-quality Minecraft mods like Jobs+ and GriefLogger to enhance your gameplay experience.",
+                    "Official Minecraft 26.4 documentation for DAQEM Studios: Knot (multi-loader Fabric & NeoForge library), Questlines, Jobs+, GriefLogger, Arc Lib, YAML Config, and UI Lib.",
             },
         ],
         image: "img/social-card.jpg",
@@ -96,9 +135,9 @@ const config: Config = {
                     to: "/#projects",
                     label: "Projects",
                     position: "right",
-                    activeBaseRegex: "^/projects/",
+
                 },
-                { to: "/docs/daqem", label: "Wiki", position: "right" },
+                { to: "/docs/daqem", label: "Wiki", position: "right", activeBaseRegex: "^/(projects/|docs/daqem)" },
                 { to: "/news", label: "News", position: "right" },
                 {
                     to: "https://maven.daqem.com",
@@ -147,6 +186,10 @@ const config: Config = {
                             label: "Ko-fi",
                             href: "https://ko-fi.com/daqem",
                         },
+                        {
+                            label: "AI Docs (llms.txt)",
+                            to: "pathname:///llms.txt",
+                        },
                     ],
                 },
                 {
@@ -160,6 +203,9 @@ const config: Config = {
                             label: "Terms of Service",
                             to: "/terms-of-service",
                         },
+                        {
+                            html: '<button type="button" data-open-cookie-settings class="footer__link-item bg-transparent border-0 p-0 cursor-pointer text-inherit font-inherit">Cookie Settings</button>',
+                        },
                     ],
                 },
             ],
@@ -169,14 +215,14 @@ const config: Config = {
         prism: {
             theme: prismThemes.github,
             darkTheme: prismThemes.dracula,
-            additionalLanguages: ["java", "yaml"],
+            additionalLanguages: ["java", "yaml", "groovy", "properties"],
         },
         tableOfContents: {
             maxHeadingLevel: 5,
         },
         announcementBar: {
             id: "bisect_hosting_partner",
-            content: `Partnered with <strong class="text-white">BisectHosting</strong>! Use code <span class="font-mono bg-white/10 px-1 rounded mx-1 text-base">DAQEM</span> for <strong class="text-green-400">25% OFF</strong>. <a href="https://bisecthosting.com/DAQEM?r=AnnouncementBar" target="_blank" rel="noopener noreferrer" class="underline decoration-blue-400 hover:text-blue-300 mx-2 font-bold">Get Server</a> <button id="bisect-learn-more" class="underline decoration-zinc-400 hover:text-white cursor-pointer bg-transparent border-0 p-0 text-inherit font-medium">Learn More</button>`,
+            content: `Partnered with <strong class="text-white">BisectHosting</strong> (affiliate)! Use code <span class="font-mono bg-white/10 px-1 rounded mx-1 text-base">DAQEM</span> for <strong class="text-green-400">25% OFF</strong>. <a href="https://bisecthosting.com/DAQEM?r=AnnouncementBar" target="_blank" rel="sponsored noopener noreferrer" class="underline decoration-blue-400 hover:text-blue-300 mx-2 font-bold">Get Server</a> <button id="bisect-learn-more" class="underline decoration-zinc-400 hover:text-white cursor-pointer bg-transparent border-0 p-0 text-inherit font-medium">Learn More</button>`,
             backgroundColor: "var(--ifm-color-primary)",
             textColor: "#ffffff",
             isCloseable: true,
@@ -185,6 +231,7 @@ const config: Config = {
     plugins: [
         "./src/plugins/webpack-alias.ts",
         "./src/plugins/tailwind-plugin.ts",
+        "./src/plugins/llms-txt-plugin.ts",
         [
             "@docusaurus/plugin-content-docs",
             {
@@ -274,6 +321,7 @@ const config: Config = {
             {
                 hashed: true,
                 indexBlog: false,
+                explicitSearchResultPath: true,
                 language: ["en"],
                 searchBarShortcutKeymap: "/",
                 docsRouteBasePath: [

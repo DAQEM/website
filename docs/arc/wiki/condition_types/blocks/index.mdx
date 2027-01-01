@@ -1,7 +1,13 @@
 ---
-title: Blocks
+title: Blocks · conditions
 ---
 
-import DocCardList from "@theme/DocCardList";
+Browse [condition types](/projects/arc/wiki/condition_types) or open a definition for its fields and an example.
 
-<DocCardList className="category-list" />
+- [`arc:block`](/projects/arc/wiki/condition_types/blocks/block) — Tests the event’s block state against one [block ID](/docs/daqem/wiki/json_formats/block).
+- [`arc:block_hardness`](/projects/arc/wiki/condition_types/blocks/block_hardness) — Checks the destroy speed value of the block at the event position.
+- [`arc:blocks`](/projects/arc/wiki/condition_types/blocks/blocks) — Matches any listed block state or tag.
+- [`arc:crop_age`](/projects/arc/wiki/condition_types/blocks/crop_age) — Compares a crop’s age with the rounded value.
+- [`arc:crop_fully_grown`](/projects/arc/wiki/condition_types/blocks/crop_fully_grown) — Checks whether the event block has reached its maximum age.
+- [`arc:is_ore`](/projects/arc/wiki/condition_types/blocks/is_ore) — Accepts blocks tagged `c:ores` or `forge:ores`, redstone ore, ancient debris and experience-dropping blocks other than sculk.
+- [`arc:not_in_block_pos_cache`](/projects/arc/wiki/condition_types/blocks/not_in_block_pos_cache) — Passes when the position is absent from Arc’s recent placement cache.

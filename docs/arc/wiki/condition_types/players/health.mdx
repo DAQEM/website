@@ -2,47 +2,33 @@
 title: Health
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:health` condition type checks the player's current health.
+`arc:health` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Compares current health in points (two per heart) or as a percentage of maximum health. The example checks for less than 30 percent.
 
-<ConditionParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `health` | [Number provider](/projects/arc/wiki/number-providers) | `0.0` |
+| `comparison` | [Comparison](/projects/arc/wiki/json_formats#comparisons) | `==` |
+| `is_percentage` | Boolean | `false` |
 
 ## Example
 
-The following example gives resistance when the player falls below 30% health.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/low_health_resist.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_get_hurt",
-    "conditions": [
-        {
-            "type": "arc:health",
-            "health": 30,
-            "comparison": "<",
-            "is_percentage": true
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:effect",
-            "effect": {
-                "id": "minecraft:resistance",
-                "duration": 200,
-                "amplifier": 1
-            }
-        }
-    ]
+  "type": "arc:health",
+  "health": 30,
+  "is_percentage": true,
+  "comparison": "<"
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

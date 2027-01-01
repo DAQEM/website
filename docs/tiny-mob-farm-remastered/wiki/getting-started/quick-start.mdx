@@ -1,47 +1,24 @@
 ---
-title: Quick Start
+title: "Build your first farm"
+description: "Build a Wooden Mob Farm over a barrel and diagnose stalled production."
 ---
 
-import RecipeGrid from "@/components/minecraft/crafting/recipe-grid";
+Start with a cow or chicken. Both work in the cheapest farm and give you an easy way to check the output.
 
-# Quick Start Guide
+1. Craft a [lasso](../items/lasso.mdx) and a [Wooden Mob Farm](../blocks/farm-tiers.mdx#wooden-mob-farm).
+2. Place a barrel and set the farm **directly on top**. Leave the side of the barrel accessible.
+3. Right-click the mob with your empty lasso. Check the tooltip for its name and health.
+4. Open the farm and move the filled lasso into its single slot. The miniature mob and progress bar show which mob the farm is using.
+5. Leave the farm unpowered. The default wooden cycle lasts 50 seconds at 20 ticks per second. Check the barrel after a few cycles. A loot roll can yield nothing.
 
-Ready to start farming? Follow these simple steps to build your first farm.
+## If the farm stops
 
-## Step 1: Craft a Lasso
+| Symptom | What to check |
+| --- | --- |
+| The slot refuses the lasso | Check for a captured mob in the tooltip. An empty lasso cannot start a cycle. |
+| Requires higher farm tier | Check the hostile marker. Try an [Iron Mob Farm](../blocks/farm-tiers.mdx#iron-mob-farm) or higher. |
+| Disabled by redstone | Remove power for a full cycle. A signal resets progress. |
+| Drops on the floor | Make room in the [inventory below](../blocks/automation.mdx). |
+| The lasso disappeared | It may have broken. Check [durability costs](../blocks/farm-tiers.mdx) before farming a valuable mob. |
 
-The **Lasso** is the core tool of the mod. It allows you to capture living entities.
-
-<RecipeGrid id="tinymobfarm:lasso" />
-
-## Step 2: Capture a Mob
-
-Find the mob you want to farm (e.g., a Cow, Chicken, or Zombie).
-
-1.  Hold the **Lasso** in your main hand.
-2.  **Right-Click** the mob.
-3.  The mob will disappear, and your Lasso will now be enchanted and display the name of the captured mob.
-
-:::warning[Hostility]
-By default, the **Wooden** and **Stone** farms cannot process hostile mobs (Zombies, Skeletons, etc.). You will need at least an **Iron Farm** for those.
-:::
-
-## Step 3: Craft a Farm
-
-Start with the **Wooden Mob Farm**.
-
-<RecipeGrid id="tinymobfarm:wood_farm" />
-
-## Step 4: Activate the Farm
-
-1.  Place the **Mob Farm** block down.
-2.  **Right-Click** the farm to open the GUI.
-3.  Place your **Lasso (with mob)** into the left slot.
-4.  If the Lasso is compatible with the farm tier, the progress bar will start moving.
-
-## Step 5: Collect Loot
-
-Every time the progress bar fills up, loot is generated.
-
-- **Manual:** Open the GUI to take items out.
-- **Automatic:** Place a Chest or Hopper **directly underneath** the farm. The farm automatically ejects items downwards.
+To move the farm, remove the lasso first. Mine the wooden tier with an axe and higher tiers with a pickaxe.

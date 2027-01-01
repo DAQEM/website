@@ -1,58 +1,22 @@
-# JSON5 Format
+---
+title: "JSON5"
+description: "Read and write settings in a JSON5 object."
+---
 
-**Extension:** `.json5`
-**Library:** [Jankson](https://github.com/falkreon/Jankson)
+A mod using `ConfigExtension.JSON5` creates a `.json5` file. Wrap the settings in a root object and separate entries with commas. A list uses square brackets.
 
-JSON5 is a superset of JSON that aims to make it easier for humans to write and maintain. It alleviates many of the strict limitations of standard JSON while remaining familiar to JavaScript and web developers.
-
-### Features
-
-*   **Comments:** Supports both single-line (`//`) and multi-line (`/* ... */`) comments.
-*   **Trailing Commas:** You can leave a comma at the end of a list or object without causing a parsing error.
-*   **Unquoted Keys:** Object keys do not need quotes if they are valid identifiers (e.g., `{ key: "value" }` vs `{"key": "value"}`).
-*   **Single Quotes:** Strings can use single quotes `'` or double quotes `"`.
-
-### Implementation
-
-To use JSON5, use `ConfigExtension.JSON5`.
-
-```java
-import com.daqem.yamlconfig.api.config.ConfigExtension;
-import com.daqem.yamlconfig.impl.config.ConfigBuilder;
-
-ConfigBuilder builder = new ConfigBuilder(
-    "my_mod_id",
-    "client-settings",
-    ConfigExtension.JSON5 // <--- Selects .json5 format
-);
-```
-
-### Example Output
-
-```json
+```js
 {
-    // HUD Rendering options
-    "hud": {
-        "enabled": true,
-        "position": {
-            "x": 10,
-            "y": 10, // Trailing comma is allowed!
-        }
-    },
-    /*
-    Network settings.
-    Don't touch unless you know what you are doing.
-    */
-    "network": {
-        "packet_limit": 50,
-        "ignored_packets": [
-            "packet_a",
-            "packet_b"
-        ]
-    }
+  // Local display preferences
+  "hud": {
+    "enabled": true,
+    "title": "001",
+    "colors": ["blue", "green"],
+    "limits": { "pinned": 4, "visible": 2 }
+  }
 }
 ```
 
-### When to use JSON5?
+The JSON5 reader accepts comments. Keep a backup of manual annotations because saves rebuild the file from registered entries. For a strict JSON data pack, follow the [shared JSON guide](/docs/daqem/wiki/json_formats) and omit comments.
 
-Use JSON5 if you prefer the bracket-structure of JSON but need comments to explain your settings to users. It is robust and less error-prone regarding whitespace than YAML.
+Developers select JSON5 through the [config builder](/projects/yaml-config/wiki/developer/config-builder). For edits to a running instance, see [automatic reload](/projects/yaml-config/wiki/getting-started/file-management).

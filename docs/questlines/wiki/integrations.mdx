@@ -1,0 +1,61 @@
+---
+title: "Integrations and importing"
+---
+
+All integrations below are optional and activate automatically when the other mod is installed.
+
+## Arc Lib
+
+Questlines registers its own types in [Arc Lib](/projects/arc) so quests and other Arc-powered mods can work together:
+
+| Kind | ID | Use |
+| --- | --- | --- |
+| **Action** | `questlines:on_quest_complete` | Fires when a player completes a quest (supplies `questlines:quest_id` action data). |
+| **Conditions** | `questlines:quest_completed`, `questlines:quest_active`, `questlines:questline_progress`, `questlines:has_stage`, `questlines:item_components` | Gate Arc actions, [Item Restrictions](/projects/item-restrictions) rules, or [Jobs+](/projects/jobsplus) actions on quest progress or stages. |
+| **Rewards** | `questlines:complete_objective`, `questlines:grant_stage`, `questlines:unlock_quest` | Advance quests or stages from any Arc action. |
+
+## Item Restrictions
+
+With [Item Restrictions](/projects/item-restrictions) installed, rules that invert `questlines:quest_completed` automatically register a `questlines:quest` unlock reference:
+
+- Item tooltips tell the player which quest unlocks the item, and pressing **O** opens that quest in the book.
+- Hidden or secret quests stay concealed from tooltips while the server still enforces the restriction.
+- Each quest's detail panel lists the items that completing it unlocks.
+
+See [Job and quest unlocks](/projects/item-restrictions/wiki/examples) for a complete data pack example.
+
+## Jobs+
+
+With [Jobs+](/projects/jobsplus) installed:
+
+- The Questlines editor populates pickers with loaded job and power-up IDs.
+- Use `jobsplus:job_level` as a quest `conditions` entry to require a career level.
+- Use [Jobs+ rewards](/projects/jobsplus/wiki/integrations) (`jobsplus:job_exp`, `jobsplus:job_coin`) directly inside quest `rewards`.
+
+## Recipe viewers (JEI and REI)
+
+Click any item icon in an objective or reward (or press **R**) to open its recipe or uses in JEI or REI. When `recipe_viewer.quest_rewards_category` is enabled in client config, a **Quest rewards** category lists which quests reward a given item.
+
+## Text Placeholder API
+
+With Text Placeholder API installed, Questlines registers server placeholders for scoreboards, tab lists and chat formats:
+
+- `%questlines:completed%`, `%questlines:total%`, `%questlines:percent%`, `%questlines:claimable%`
+- `%questlines:tracked%` (currently tracked quest title), `%questlines:tracked_progress%` (`done/total` required objectives)
+- `%questlines:questline_completed <namespace:questline>%`, `%questlines:questline_total <namespace:questline>%`, `%questlines:questline_percent <namespace:questline>%`
+
+## Open Parties and Claims
+
+When Open Parties and Claims is installed, Questlines registers the `opac` team provider (supporting offline admin lookups) so `scope: team` quests follow OPAC parties when `teams.provider` is `auto` or `opac`.
+
+## Importing from FTB Quests
+
+Convert an existing FTB Quests book (default path `config/ftbquests/quests`) into Questlines files:
+
+```text
+/questlines import ftbquests --dry-run
+/questlines import ftbquests
+/questlines import ftbquests progress
+```
+
+Run `--dry-run` first to review the conversion report and any unmapped tasks or rewards before writing files to `config/questlines/book/`. Use `progress` afterward to migrate player progress for the imported book.

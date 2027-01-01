@@ -1,24 +1,21 @@
 ---
-title: Global Configuration
+title: "Configuration"
 ---
 
-# Global Configuration
+[YAML Config](/projects/yaml-config) generates two files in `config/itemrestrictions/`. To remove just the bundled [diamond hammer requirement](/projects/jobsplus-tools/wiki/progression), set the full rule ID in the common file.
 
-While the restrictions themselves are defined in individual JSON files, the mod has a main configuration file located at:
-
-`config/itemrestrictions/item-restrictions-common.yaml`
-
-## Configuration Options
-
-### Excluded Restrictions
-
-Sometimes you may want to temporarily disable a restriction without deleting the file, or disable a restriction added by a modpack via a Datapack.
-
-```yaml
+```yaml title="item-restrictions-common.yaml"
 restrictions:
-  # A list of restriction IDs to exclude from the game.
-  # Format: ['<namespace>:<restriction_id>']
   excluded_restrictions:
-    - "itemrestrictions:diamond_sword_usage"
-    - "packname:disable_tnt"
+    - "jobsplustools:diamond_hammer"
 ```
+
+An exclusion names the **rule**, even when the item and rule happen to have identical IDs. Check the [file path](/projects/item-restrictions/wiki/creating-restrictions/file-structure) to derive it. Restart after editing configuration files. Use `/reload` to reread JSON rules.
+
+```yaml title="item-restrictions-client.yaml"
+tooltips:
+  enabled: true
+  conditions_require_shift: true
+```
+
+Set `conditions_require_shift` to false to show the conditions with an unlock reference. These client settings change only the [tooltip](/projects/item-restrictions/wiki/getting-started/installation).

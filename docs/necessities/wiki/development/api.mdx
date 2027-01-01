@@ -1,0 +1,31 @@
+---
+title: "Read player and world data"
+description: "Access homes, warps and kit definitions from another mod on the server."
+---
+
+With the [Necessities dependency](../gradle-setup.mdx) available, use the server-side interfaces to read homes and warps. This example assumes a `ServerPlayer player` on the server thread.
+
+```java
+import com.daqem.necessities.level.NecessitiesServerPlayer;
+
+// Inside your server callback
+if (player instanceof NecessitiesServerPlayer data) {
+    var base = data.necessities$getHome("base");
+    var market = data.necessities$getLevelData().necessities$getWarp("market");
+    int limit = data.necessities$getHomeLimit();
+}
+```
+
+Both lookups return optionals. A [home](../features/homes.mdx) belongs to that player. A [warp](../features/warps.mdx) belongs to the world. A limit of `-1` means unlimited. Use the public commands for permission-aware changes. These Java interfaces expose internal state, so check signatures when updating.
+
+## Inspect available kits
+
+```java
+import com.daqem.necessities.data.KitManager;
+import net.minecraft.resources.Identifier;
+
+// After server data packs have loaded
+var kit = KitManager.getInstance().getKit(Identifier.parse("camp:starter"));
+```
+
+The manager uses the full ID. Look it up again after a [data pack reload](/projects/knot/wiki/core-concepts/reloads) so a [configuration override](../features/kits.mdx) takes effect. Creating stacks from a kit does not run command cooldown checks.

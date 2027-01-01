@@ -1,43 +1,35 @@
 ---
 title: Items
-slug: items
+slug: /wiki/condition_types/items/items
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:items` condition type checks if an item is one of several specified items or belongs to a specified item tag.
+`arc:items` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Matches the event stack against alternative item IDs, stack templates and tags. A tag checks membership. For a count spread over multiple slots use [Item in inventory](/projects/arc/wiki/condition_types/items/item_in_inventory).
 
-<ConditionParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `check_components` | `none`, `contains`, `exact` | `none` |
+| `items` | [Item](/projects/arc/wiki/json_formats#items) list or tags | Required |
 
 ## Example
 
-The following example rewards the player with an extra diamond when they smelt any item from the `#forge:ores` tag.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/extra_diamond_from_ores.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_smelt_item",
-    "conditions": [
-        {
-            "type": "arc:items",
-            "items": ["#forge:ores"]
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:item",
-            "item": { "id": "minecraft:diamond" }
-        }
-    ]
+  "type": "arc:items",
+  "items": [
+    "#minecraft:planks",
+    "minecraft:stick"
+  ]
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

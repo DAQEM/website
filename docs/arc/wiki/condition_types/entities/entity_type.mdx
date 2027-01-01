@@ -1,42 +1,30 @@
 ---
-title: Entity Type
+title: Entity type
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:entity_type` condition type checks if an entity matches a specific type.
+`arc:entity_type` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Matches the event entity to a single registered type. On a breeding event this is the baby. On a kill event it is the victim.
 
-<ConditionParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `entity_type` | ID | Required |
 
 ## Example
 
-The following example will reward the player with a bone every time they kill a skeleton.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/bone_from_skeleton.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_kill_entity",
-    "conditions": [
-        {
-            "type": "arc:entity_type",
-            "entity_type": "minecraft:skeleton"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:item",
-            "item": { "id": "minecraft:bone" }
-        }
-    ]
+  "type": "arc:entity_type",
+  "entity_type": "minecraft:skeleton"
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

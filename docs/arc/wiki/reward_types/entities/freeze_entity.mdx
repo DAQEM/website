@@ -1,42 +1,30 @@
 ---
-title: Freeze Entity
+title: Freeze entity
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/rewards/action-type-list";
-import RewardParameterTable from "@site/src/components/wiki/arc/rewards/reward-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:freeze_entity` reward type applies a freezing effect (Slowness) to the target entity.
+`arc:freeze_entity` · [Reward types](/projects/arc/wiki/reward_types)
 
-## Parameters
+Applies Slowness with amplifier 255 to the living target for the specified number of ticks. It does not change powder snow exposure.
 
-<RewardParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `duration` | [Number provider](/projects/arc/wiki/number-providers) | `100.0` |
 
 ## Example
 
-The following example freezes an entity for 5 seconds when hitting it with a snowball.
+Use this object in the `rewards` array of [an action](/projects/arc/wiki/actions). See [common reward fields](/projects/arc/wiki/reward_types) for `chance` and `priority`.
 
-```json title="data/my_datapack/arc/snowball_freeze.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_hurt_entity",
-    "conditions": [
-        {
-            "type": "arc:damage_source",
-            "direct_entity_type": "minecraft:snowball"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:freeze_entity",
-            "duration": 100
-        }
-    ]
+  "type": "arc:freeze_entity",
+  "duration": 60
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

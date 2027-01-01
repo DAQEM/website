@@ -1,49 +1,34 @@
 ---
 title: Digger
-description: The digger is a master of digging dirt, sand, gravel and more. Use the Digger's power-ups to dig faster and receive more and better drops!
 ---
 
-import InfoBox from "@site/src/components/ui/info-box";
+Dig dirt or sand for 0–2 XP. For a more consistent gain, look for gravel or clay.
 
-<InfoBox
-    title="Digger"
-    images={["/img/minecraft/items/wooden_shovel.png"]}
-    groups={[
-        {
-            title: "General Information",
-            data: [
-                { label: "Price", values: ["10 Coins"] },
-                { label: "Default Job", values: ["Yes"] },
-            ],
-        },
-    ]}
-/>
-
-The digger is a master of digging dirt, sand, gravel and more. Use the Digger's power-ups to dig faster and receive more and better drops!
-
-## How to Get Experience
-
--   Digging blocks with a shovel
+Other blocks tagged `#minecraft:mineable/shovel` award 2–4 XP, with dirt, sand and snow excluded from that second rule.
 
 ## Power-ups
 
-| Power-Up              | Description                                             | Required Level  | Cost         |
-| --------------------- | ------------------------------------------------------- | --------------- | ------------ |
-| Gold Digger I         | Grants a 1% chance to find a gold ingot when digging.   | Digger level 5  | 5 job coins  |
-| Gold Digger II        | Grants a 3% chance to find a gold ingot when digging.   | Digger level 15 | 8 job coins  |
-| Gold Digger III       | Grants a 5% chance to find a gold ingot when digging.   | Digger level 30 | 10 job coins |
-| Gold Digger IV        | Grants a 0.5% chance to find a gold block when digging. | Digger level 50 | 12 job coins |
-| Gold Digger V         | Grants a 1% chance to find a gold block when digging.   | Digger level 80 | 15 job coins |
-| Shovel Unbreaking I   | Shovels are 10% less likely to take damage when used.   | Digger level 5  | 5 job coins  |
-| Shovel Unbreaking II  | Shovels are 20% less likely to take damage when used.   | Digger level 15 | 8 job coins  |
-| Shovel Unbreaking III | Shovels are 30% less likely to take damage when used.   | Digger level 30 | 10 job coins |
-| Shovel Unbreaking IV  | Shovels are 40% less likely to take damage when used.   | Digger level 50 | 12 job coins |
-| Shovel Unbreaking V   | Shovels are 50% less likely to take damage when used.   | Digger level 80 | 15 job coins |
-| Double Drops I        | Grants a 5% chance to get double drops when digging.    | Digger level 10 | 5 job coins  |
-| Double Drops II       | Grants a 10% chance to get double drops when digging.   | Digger level 25 | 10 job coins |
-| Double Drops III      | Grants a 20% chance to get double drops when digging.   | Digger level 50 | 15 job coins |
-| Shovel Efficiency I   | Shovels dig 10% faster.                                 | Digger level 5  | 5 job coins  |
-| Shovel Efficiency II  | Shovels dig 20% faster.                                 | Digger level 15 | 8 job coins  |
-| Shovel Efficiency III | Shovels dig 30% faster.                                 | Digger level 30 | 10 job coins |
-| Shovel Efficiency IV  | Shovels dig 40% faster.                                 | Digger level 50 | 12 job coins |
-| Shovel Efficiency V   | Shovels dig 50% faster.                                 | Digger level 80 | 15 job coins |
+The [job](/projects/jobsplus/wiki/jobs) ID is `jobsplus:digger`. Its base price after the free slots is 10 [coins](/projects/jobsplus/wiki/getting-started/coins). These are the default levels and prices before [server adjustments](/projects/jobsplus/wiki/configuration).
+
+| Power-up | Level | Coins | Parent | Effect |
+| --- | ---: | ---: | --- | --- |
+| Gold Digger I | 5 | 5 | — | Grants a 1% chance to find a gold ingot when digging. |
+| Shovel Efficiency I | 5 | 5 | — | Shovels dig 10% faster. |
+| Shovel Unbreaking I | 5 | 5 | — | Shovels are 10% less likely to take damage when used. |
+| Double Drops I | 10 | 5 | — | Grants a 5% chance to get double drops when digging. |
+| Gold Digger II | 15 | 8 | Gold Digger I | Grants a 3% chance to find a gold ingot when digging. |
+| Shovel Efficiency II | 15 | 8 | Shovel Efficiency I | Shovels dig 20% faster. |
+| Shovel Unbreaking II | 15 | 8 | Shovel Unbreaking I | Shovels are 20% less likely to take damage when used. |
+| Double Drops II | 25 | 10 | Double Drops I | Grants a 10% chance to get double drops when digging. |
+| Gold Digger III | 30 | 10 | Gold Digger II | Grants a 5% chance to find a gold ingot when digging. |
+| Shovel Efficiency III | 30 | 10 | Shovel Efficiency II | Shovels dig 30% faster. |
+| Shovel Unbreaking III | 30 | 10 | Shovel Unbreaking II | Shovels are 30% less likely to take damage when used. |
+| Double Drops III | 50 | 15 | Double Drops II | Grants a 20% chance to get double drops when digging. |
+| Gold Digger IV | 50 | 12 | Gold Digger III | Grants a 0.5% chance to find a gold block when digging. |
+| Shovel Efficiency IV | 50 | 12 | Shovel Efficiency III | Shovels dig 40% faster. |
+| Shovel Unbreaking IV | 50 | 12 | Shovel Unbreaking III | Shovels are 40% less likely to take damage when used. |
+| Gold Digger V | 80 | 15 | Gold Digger IV | Grants a 1% chance to find a gold block when digging. |
+| Shovel Efficiency V | 80 | 15 | Shovel Efficiency IV | Shovels dig 50% faster. |
+| Shovel Unbreaking V | 80 | 15 | Shovel Unbreaking IV | Shovels are 50% less likely to take damage when used. |
+
+With [Jobs+ Tools](/projects/jobsplus-tools/wiki/progression), Digger levels unlock equipment (excavator). To check a missing XP gain, see [experience and HUD](/projects/jobsplus/wiki/getting-started/how_to_get_exp).

@@ -1,36 +1,30 @@
 ---
-title: Push Entity
+title: Push entity
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/rewards/action-type-list";
-import RewardParameterTable from "@site/src/components/wiki/arc/rewards/reward-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:push_entity` reward type pushes the target entity away from the player.
+`arc:push_entity` · [Reward types](/projects/arc/wiki/reward_types)
 
-## Parameters
+Pushes the event entity away from the player. A shield block can supply the attacker as the event entity.
 
-<RewardParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `force` | [Number provider](/projects/arc/wiki/number-providers) | `1.0` |
 
 ## Example
 
-The following example pushes enemies away when blocking with a shield.
+Use this object in the `rewards` array of [an action](/projects/arc/wiki/actions). See [common reward fields](/projects/arc/wiki/reward_types) for `chance` and `priority`.
 
-```json title="data/my_datapack/arc/shield_bash.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_block_with_shield",
-    "rewards": [
-        {
-            "type": "arc:push_entity",
-            "force": 1.5
-        }
-    ]
+  "type": "arc:push_entity",
+  "force": 1.5
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

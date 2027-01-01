@@ -1,33 +1,24 @@
 ---
-title: Restriction Types
+title: "Restriction types"
 ---
 
-# Restriction Types
+Choose the event first, then match the item available on that event. A [rule](/projects/item-restrictions/wiki/creating-restrictions/file-structure) can list several types.
 
-The `types` array in your JSON file determines *what* the player is prevented from doing when the conditions are met.
+| Type | What it checks |
+| --- | --- |
+| `craft` | Crafting result or smithing output |
+| `smelt` | Furnace processing |
+| `brew` | Brewing stand processing |
+| `enchant` | Enchanting table action |
+| `repair` | Anvil repair or grindstone result |
+| `use_item` | Using an item in hand |
+| `break_block` | Breaking the target block, using its item form |
+| `item_break_block` | Breaking a block with the held tool |
+| `place_block` | Placing the target block |
+| `hurt_entity` | Damaging a living entity with the held item |
+| `interact_entity` | Using a hand or item on an entity |
+| `interact_block` | Using a hand or item on a block |
 
-## Available Types
+For example, `break_block` with an obsidian selector protects the block regardless of tool. `item_break_block` with a diamond pickaxe selector protects against that tool regardless of block. To limit a specific combination, add an [Arc block condition](/projects/arc/wiki/condition_types) to the tool rule.
 
-| Restriction Type   | Description                                                                                       |
-| ------------------ | ------------------------------------------------------------------------------------------------- |
-| `craft`            | Prevents the item from being crafted in a crafting table or player inventory.                     |
-| `smelt`            | Prevents the item from being smelted in a furnace, blast furnace, or smoker.                      |
-| `brew`             | Prevents the potion from being brewed in a brewing stand.                                         |
-| `enchant`          | Prevents the item from being enchanted in an enchanting table.                                    |
-| `repair`           | Prevents the item from being repaired or combined in an Anvil or Grindstone.                      |
-| `use_item`         | Prevents the "right-click" usage of an item (e.g., eating food, throwing potions, using a bow).   |
-| `break_block`      | Prevents the player from breaking the target block, regardless of the tool held.                  |
-| `item_break_block` | Prevents the player from breaking a block *specifically* with the item defined in the conditions. |
-| `place_block`      | Prevents the block/item from being placed in the world.                                           |
-| `hurt_entity`      | Prevents the player from dealing damage to an entity using the restricted item.                   |
-| `interact_entity`  | Prevents right-clicking on an entity (e.g., shearing a sheep, trading with a villager).           |
-| `interact_block`   | Prevents right-clicking a block (e.g., opening a chest, pressing a button).                       |
-
-## Error Messages
-
-When a player attempts a restricted action, a translatable error message appears in the chat (red text).
-
-*   Example: `You can't craft this item yet.`
-*   Keys: `itemrestrictions.inventory.<restriction_type>`
-
-These can be customized via a resource pack modifying the language files.
+Test each action separately. An item-use restriction does not automatically cover interacting with a block, attacking a mob or placing a block. See [worked examples](/projects/item-restrictions/wiki/examples).

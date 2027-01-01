@@ -1,7 +1,42 @@
 ---
-title: Condition Types
+title: Condition types
 ---
 
-import DocCardList from "@theme/DocCardList";
+Place checks in the `conditions` array of [an action](../actions/index.mdx). Each object needs a registered `type`. The optional boolean `inverted` defaults to `false` and reverses the result. A missing or empty top-level array places no condition on the action.
 
-<DocCardList className="category-list" />
+## Combine checks
+
+Arc tests the top-level conditions in order and stops at the first failure. Put inexpensive filters first. Use [And](./and.mdx) for a nested group requiring every child and [Or](./or.mdx) for alternatives. This example only passes in the Overworld when the player is neither wet nor on fire.
+
+```json
+{
+  "conditions": [
+    {"type": "arc:dimension", "dimension": "minecraft:overworld"},
+    {
+      "type": "arc:or",
+      "inverted": true,
+      "conditions": [
+        {"type": "arc:is_wet"},
+        {"type": "arc:on_fire"}
+      ]
+    }
+  ]
+}
+```
+
+[Chance](./chance.mdx) rolls for an entire group of rewards. An event-specific condition such as [Block](./blocks/block.mdx) needs the corresponding [action data](../action_data/index.mdx). When [Item Restrictions](/projects/item-restrictions) or [Questlines](/projects/questlines) evaluates player state alone, prefer checks such as [Has advancement](./advancements/has_advancement.mdx) or [Item in inventory](./items/item_in_inventory.mdx).
+
+## Browse by category
+
+- [Advancements](./advancements/index.mdx) (2)
+- [Blocks](./blocks/index.mdx) (7)
+- [Effects](./effects/index.mdx) (2)
+- [Entities](./entities/index.mdx) (8)
+- [Experience](./experience/index.mdx) (3)
+- [Items](./items/index.mdx) (10)
+- [Movement](./movement/index.mdx) (6)
+- [Players](./players/index.mdx) (8)
+- [Recipes](./recipes/index.mdx) (2)
+- [Scoreboard](./scoreboard/index.mdx) (1)
+- [Teams](./teams/index.mdx) (1)
+- [World](./world/index.mdx) (8)

@@ -1,46 +1,30 @@
 ---
-title: Crop Age
+title: Crop age
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:crop_age` condition type checks if a crop is at a specific age.
+`arc:crop_age` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Compares a crop’s age with the rounded value. Age ranges vary by crop, so combine this check with a block filter when targeting a specific growth stage.
 
-<ConditionParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `age` | [Number provider](/projects/arc/wiki/number-providers) | `0.0` |
 
 ## Example
 
-The following example gives the player a bone meal when they harvest a wheat crop that is exactly at age 6 (one stage before fully grown).
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/bonemeal_for_young_wheat.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_harvest_crop",
-    "conditions": [
-        {
-            "type": "arc:block",
-            "block": "minecraft:wheat"
-        },
-        {
-            "type": "arc:crop_age",
-            "age": 6
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:item",
-            "item": { "id": "minecraft:bone_meal" }
-        }
-    ]
+  "type": "arc:crop_age",
+  "age": 6
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

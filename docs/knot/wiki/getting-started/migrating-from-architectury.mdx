@@ -1,0 +1,96 @@
+---
+title: "Migrating from Architectury API to Knot"
+description: "Side-by-side guide for replacing Architectury API with Knot in Minecraft 26.4 Fabric and NeoForge multi-loader mods."
+keywords:
+  - migrate from architectury to knot
+  - architectury api alternative minecraft 26.4
+  - replace architectury api
+  - knot vs architectury
+---
+
+**Knot** is a direct, modern replacement for **Architectury API** on **Minecraft 26.4** (Fabric + NeoForge, Java 25). Moving to Knot removes the dependency on Architectury Loom and `@ExpectPlatform` bytecode rewriting while giving you first-class 26.4 APIs for registration, events, networking, storage, permissions, transfers and recipe viewers.
+
+## Architectural differences
+
+| Area | Architectury API | Knot |
+| --- | --- | --- |
+| **Gradle plugins** | `architectury-plugin` + `dev.architectury.loom` | Official `net.fabricmc.fabric-loom` + `net.neoforged.moddev` |
+| **Platform bridging** | `@ExpectPlatform` bytecode rewriting | Standard Java `ServiceLoader` + `Platform.INFO` |
+| **Registries** | `DeferredRegister.create(modId, Registries.ITEM)` | `API.createRegistry(BuiltInRegistries.ITEM)` with key-aware factories (`key -> ...`) |
+| **Networking** | `NetworkManager.registerReceiver` | `Knot.NETWORKING.registerClientbound` / `registerServerbound` with automatic chunk splitting up to 8 MiB |
+| **Events** | `EventResult.interruptFalse()` / `EventResult.pass()` | `EventResult.INTERRUPT_FALSE` / `EventResult.PASS` under `Knot.Events.*` |
+| **Permissions, transfers, viewers** | External or loader-specific glue | Built in (`Knot.PERMISSIONS`, `Knot.ITEM_TRANSFER`, `Knot.FLUID_TRANSFER`, `RecipeViewers`) |
+
+## API mapping: Architectury API to Knot
+
+| Architectury API | Knot equivalent | Guide |
+| --- | --- | --- |
+| `Platform.isModLoaded(id)` | `Platform.INFO.isModLoaded(id)` | [Client & platform](/projects/knot/wiki/core-concepts/platform-client) |
+| `Platform.getConfigFolder()` / `getGameFolder()` | `Platform.INFO.getConfigFolder()` / `getGameFolder()` | [Client & platform](/projects/knot/wiki/core-concepts/platform-client) |
+| `Platform.isFabric()` / `isNeoForge()` | `Platform.INFO.getPlatform()` (`KnotPlatform.FABRIC` / `NEOFORGE`) | [Client & platform](/projects/knot/wiki/core-concepts/platform-client) |
+| `EnvExecutor.runInEnv(Env.CLIENT, () -> ...)` | `Platform.INFO.executeOnPhysicalClient(() -> ...)` | [Client & platform](/projects/knot/wiki/core-concepts/platform-client) |
+| `DeferredRegister<T>` / `RegistrySupplier<T>` | `Registry<T>` / `RegistryEntry<T>` (`API.createRegistry(...)`) | [Registry entries](/projects/knot/wiki/core-concepts/registration) |
+| `CreativeTabRegistry.create(...)` / `append(...)` | `Knot.CREATIVE_TABS_REGISTRY.modify(...)` | [Creative tabs](/projects/knot/wiki/core-concepts/creative-tabs) |
+| `NetworkManager.registerReceiver(...)` | `Knot.NETWORKING.registerClientbound(...)` / `registerServerbound(...)` | [Networking](/projects/knot/wiki/core-concepts/networking) |
+| `NetworkManager.sendToPlayer` / `sendToServer` | `Knot.NETWORKING.sendToPlayer` / `sendToServer` (plus `*IfSupported`) | [Networking](/projects/knot/wiki/core-concepts/networking) |
+| `BlockEvent.BREAK` / `BlockEvent.PLACE` | `Knot.Events.Block.BREAK_BLOCK` / `PLACE_BLOCK` / `PLACE_BLOCK_POST` | [Events](/projects/knot/wiki/core-concepts/events) |
+| `PlayerEvent.PLAYER_JOIN` / `PLAYER_QUIT` | `Knot.Events.Player.PLAYER_JOIN` / `PLAYER_QUIT` | [Events](/projects/knot/wiki/core-concepts/events) |
+| `TickEvent.SERVER_POST` / `PLAYER_POST` | `Knot.Events.Tick.SERVER_POST` / `PLAYER_POST` | [Events](/projects/knot/wiki/core-concepts/events) |
+| `LifecycleEvent.SERVER_STARTED` | `Knot.Events.Server.LIFECYCLE_STARTED` | [Events](/projects/knot/wiki/core-concepts/events) |
+| `CommandRegistrationEvent.EVENT` | `Knot.Events.Server.REGISTER_COMMANDS` + `API.requirePermission(...)` | [Commands & permissions](/projects/knot/wiki/core-concepts/commands) |
+| `ReloadListenerRegistry.register(...)` | `Knot.RELOAD_REGISTRY.registerServer(...)` / `registerClient(...)` | [Reloads & translations](/projects/knot/wiki/core-concepts/reloads) |
+| `MenuRegistry.openExtendedMenu(...)` | `Knot.MENU_REGISTRY` | [Screens & client](/projects/knot/wiki/core-concepts/platform-client) |
+| `KeyMappingRegistry.register(...)` | `Knot.KEY_MAPPING_REGISTRY.register(...)` | [Client services](/projects/knot/wiki/core-concepts/platform-client) |
+| `EntityAttributeRegistry.register(...)` | `Knot.ENTITY_ATTRIBUTES_REGISTRY.register(...)` | [Registry entries](/projects/knot/wiki/core-concepts/registration) |
+| `FuelRegistry.register(...)` | `Knot.FUEL_REGISTRY` | [Registry entries](/projects/knot/wiki/core-concepts/registration) |
+| `ClientGuiEvent.RENDER_HUD` | `Knot.Events.Client.HUD_RENDER` / `Knot.HUD_REGISTRY` | [Client services](/projects/knot/wiki/core-concepts/platform-client) |
+
+## Before and after examples
+
+### Registration
+
+```java
+// Before (Architectury API)
+public static final DeferredRegister<Item> ITEMS =
+        DeferredRegister.create(MOD_ID, Registries.ITEM);
+public static final RegistrySupplier<Item> TOKEN =
+        ITEMS.register("token", () -> new Item(new Item.Properties()));
+
+// After (Knot)
+public static final Registry<Item> ITEMS =
+        Example.API.createRegistry(BuiltInRegistries.ITEM);
+public static final RegistryEntry<Item> TOKEN =
+        ITEMS.register("token", key -> new Item(new Item.Properties().setId(key)));
+```
+
+### Events
+
+```java
+// Before (Architectury API)
+BlockEvent.BREAK.register((level, pos, state, player, xp) ->
+        state.is(Blocks.DIAMOND_BLOCK) ? EventResult.interruptFalse() : EventResult.pass());
+
+// After (Knot)
+Knot.Events.Block.BREAK_BLOCK.register((level, pos, state, player) ->
+        state.is(Blocks.DIAMOND_BLOCK) ? EventResult.INTERRUPT_FALSE : EventResult.PASS);
+```
+
+### Networking
+
+```java
+// Before (Architectury API)
+NetworkManager.registerReceiver(NetworkManager.Side.S2C, Notice.TYPE, Notice.CODEC, NoticeClient::receive);
+NetworkManager.sendToPlayer(player, new Notice("Ready"));
+
+// After (Knot)
+Knot.NETWORKING.registerClientbound(Notice.TYPE, Notice.CODEC, () -> NoticeClient::receive);
+Knot.NETWORKING.sendToPlayerIfSupported(player, new Notice("Ready"));
+```
+
+## Migration checklist
+
+1. Switch the workspace from `architectury-plugin` / `dev.architectury.loom` to official `net.fabricmc.fabric-loom` + `net.neoforged.moddev` using the [Multi-loader setup guide](/projects/knot/wiki/getting-started/multiloader).
+2. Replace `dev.architectury:architectury-*` dependencies with `com.daqem.knot:knot-common`, `knot-fabric`, and `knot-neoforge` from `https://maven.daqem.com/releases` (see [Gradle setup](/projects/knot/wiki/gradle-setup)).
+3. Update `fabric.mod.json` and `META-INF/neoforge.mods.toml` to depend on `knot` instead of `architectury`.
+4. Replace `@ExpectPlatform` static methods with `Platform.INFO`, Knot services, or standard `ServiceLoader` interfaces.
+5. Update `DeferredRegister`, events, networking, commands and client registrations using the table above, then run `./gradlew :fabric:build :neoforge:build`.

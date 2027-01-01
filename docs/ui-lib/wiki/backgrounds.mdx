@@ -1,64 +1,26 @@
 ---
-title: Backgrounds
-description: Using the IBackground system to create immersive screen backdrops.
+title: "Themes and backgrounds"
+description: "Layer a backdrop and use a consistent ARGB palette for a view."
 ---
 
-UI Lib creates a unified system for rendering screen backgrounds via the `IBackground` interface. Instead of manually drawing rectangles in your `render` method, you simply assign a background object to your screen.
-
-## Setting a Background
-
-In your screen's constructor or `init` method, call `setBackground`:
+Set a screen background in the constructor. `CombinedBackground` draws in argument order, so put the overlay last.
 
 ```java
-this.setBackground(new DarkenedBackground());
+setBackground(new CombinedBackground(
+        new BlurredBackground(),
+        new ColorBackground(0x6609122f)));
 ```
 
-## Available Background Types
+`DarkenedBackground` supplies a standard dark overlay. `PanoramaBackground` draws a panorama. `GradientBackground` accepts two colors. `clearBackground()` restores the screen's vanilla background behavior.
 
-### `ColorBackground`
-Renders a solid color filling the entire screen.
+## Palette and sprites
+
+`com.daqem.uilib.gui.Theme` holds six ARGB colors and a map of GUI sprites. Pass the same theme to a canvas, a popup and a picker to keep their controls consistent.
 
 ```java
-// Red background
-new ColorBackground(0xFFFF0000);
+var theme = new Theme(0xff09122f, 0xff232b46, 0xff61718e,
+        0xffffffff, 0xff66abff, 0xffff8585,
+        Map.of("completed", Identifier.withDefaultNamespace("advancements/task_frame_obtained")));
 ```
 
-### `GradientBackground`
-Renders a vertical gradient from top to bottom.
-
-```java
-// Fade from black (top) to transparent (bottom)
-new GradientBackground(0xFF000000, 0x00000000);
-```
-
-### `DarkenedBackground`
-A preset `GradientBackground` that mimics the standard Minecraft "dimmed" background used in many vanilla screens. It creates a subtle fade from dark gray to slightly lighter gray.
-
-```java
-new DarkenedBackground();
-```
-
-### `BlurredBackground`
-Renders a high-quality blur effect over the game world. This is highly recommended for modern UIs as it improves text readability while keeping the game visible.
-
-```java
-new BlurredBackground();
-```
-
-### `PanoramaBackground`
-Renders the rotating panorama cube map found in the Main Menu.
-
-```java
-new PanoramaBackground();
-```
-
-### `CombinedBackground`
-Allows you to layer multiple backgrounds on top of each other.
-
-```java
-// Layers a blur effect, then puts a darkened gradient on top of it
-new CombinedBackground(
-    new BlurredBackground(),
-    new DarkenedBackground()
-);
-```
+Use `theme.sprite(g, "completed", x, y, 16, 16)` inside a drawing hook. An unknown sprite key draws nothing. `Theme.DEFAULT` has an empty sprite map. See [visual components](/projects/ui-lib/wiki/components/visual) for a progress bar and scaled items.

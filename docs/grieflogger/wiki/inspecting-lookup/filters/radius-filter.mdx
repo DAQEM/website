@@ -1,31 +1,10 @@
 ---
-title: Radius Filter
-description: The radius filter allows you to limit your lookup results to a specific area around your current location.
+title: "Radius filter"
+description: "Limit GriefLogger results to a cube around the command location."
 ---
 
-The `radius` filter limits your search to a specific area around your character's current position. The search area is a cube, not a sphere.
+Stand near the damage and run `/gl lookup radius.5 action.break_block`. The short form is `r.5`.
 
--   **Filter Name:** `radius`
--   **Abbreviation:** `r`
+The search covers a **cube** centered on your position at command time. It includes both boundaries on X, Y and Z. With an integer center of `100 64 200` and radius 5, it covers X 95–105, Y 59–69 and Z 195–205. The filter converts fractional center coordinates to integers by truncating toward zero.
 
-### Syntax
-
-The value is a single integer representing the distance from the player in all six directions (positive/negative X, Y, and Z).
-
-```
-radius.<number>
-```
-
-For example, `radius.10` will search in a 21x21x21 cube centered on you (10 blocks in the positive direction, 10 blocks in the negative direction, and the block you are on for each axis).
-
-### Examples
-
--   **See all player activity within a 5-block radius of your current location:**
-```bash
-/gl lookup radius.5
-```
-
--   **Find out who placed the TNT near you in the last 30 minutes:**
-```bash
-/gl lookup include.tnt time.30m radius.25
-```
+Tab suggests 1–100 blocks. If a build spans several floors, narrow the [time](./time-filter.mdx) window or [inspect](../inspect-command.mdx) an individual block. Omitting radius searches the current dimension.

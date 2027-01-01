@@ -2,82 +2,39 @@ import type { SidebarsConfig } from "@docusaurus/plugin-content-docs";
 
 const sidebar: SidebarsConfig = {
     sidebar: [
-        {
-            type: "doc",
-            id: "index",
-            label: "Knot",
-        },
+        { type: "doc", id: "index", label: "Overview" },
         {
             type: "category",
-            label: "🚀 Getting Started",
+            label: "Getting started",
             collapsed: false,
             link: { type: "doc", id: "wiki/getting-started/index" },
             items: [
-                {
-                    type: "doc",
-                    id: "wiki/getting-started/installation",
-                    label: "Installation",
-                },
-                {
-                    type: "doc",
-                    id: "wiki/getting-started/setup",
-                    label: "Project Setup",
-                },
+                "wiki/getting-started/installation",
+                "wiki/getting-started/multiloader",
+                "wiki/getting-started/migrating-from-architectury",
+                "wiki/gradle-setup",
+                "wiki/getting-started/setup",
             ],
         },
         {
             type: "category",
-            label: "🛠️ Development / API",
+            label: "Development",
             collapsed: false,
+            link: { type: "doc", id: "wiki/core-concepts/index" },
             items: [
-                {
-                    type: "doc",
-                    id: "wiki/gradle-setup",
-                    label: "Gradle Setup",
-                },
-                {
-                    type: "category",
-                    label: "Core Concepts",
-                    collapsed: true,
-                    link: {
-                        type: "doc",
-                        id: "wiki/core-concepts/index",
-                    },
-                    items: [
-                        {
-                            type: "doc",
-                            id: "wiki/core-concepts/registration",
-                            label: "Registration",
-                        },
-                        {
-                            type: "doc",
-                            id: "wiki/core-concepts/networking",
-                            label: "Networking",
-                        },
-                        {
-                            type: "doc",
-                            id: "wiki/core-concepts/events",
-                            label: "Events",
-                        },
-                        {
-                            type: "doc",
-                            id: "wiki/core-concepts/creative-tabs",
-                            label: "Creative Tabs",
-                        },
-                        {
-                            type: "doc",
-                            id: "wiki/core-concepts/platform-client",
-                            label: "Platform & Client",
-                        },
-                    ],
-                },
+                "wiki/core-concepts/registration",
+                "wiki/core-concepts/creative-tabs",
+                "wiki/core-concepts/events",
+                "wiki/core-concepts/storage",
+                "wiki/core-concepts/networking",
+                "wiki/core-concepts/reloads",
+                "wiki/core-concepts/commands",
+                "wiki/core-concepts/transfers",
+                "wiki/core-concepts/platform-client",
+                "wiki/core-concepts/viewers",
             ],
         },
-        {
-            type: "link",
-            label: "🆘 Support",
-            href: "/docs/daqem/wiki/support/",
-        },
+        { type: "link", label: "Support", href: "/docs/daqem/wiki/support" },
     ],
 };
 

@@ -2,47 +2,29 @@
 title: Chance
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:chance` condition type applies a random percentage chance for the action to proceed.
+`arc:chance` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Rolls once for the whole action using a percentage from 0 to 100. To roll independently for each reward, use its [`chance` field](/projects/arc/wiki/reward_types) instead.
 
-<ConditionParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `chance` | [Number provider](/projects/arc/wiki/number-providers) | `100.0` |
 
 ## Example
 
-The following example has a 50% chance to give a diamond when breaking dirt.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/lucky_dirt.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_break_block",
-    "conditions": [
-        {
-            "type": "arc:block",
-            "block": "minecraft:dirt"
-        },
-        {
-            "type": "arc:chance",
-            "chance": 50.0
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:item",
-            "item": {
-                "id": "minecraft:diamond"
-            }
-        }
-    ]
+  "type": "arc:chance",
+  "chance": 25
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

@@ -1,44 +1,36 @@
 ---
-title: Item In Hand
+title: Item in hand
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:item_in_hand` condition type checks if the player is holding a specific item in their main hand, off-hand, or either hand.
+`arc:item_in_hand` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Choose `item` or `items`. Without `hand` either hand can match. A single plain `item` compares the item type. Use the list form for component checks. To filter the hand used by the event, see [Hand](/projects/arc/wiki/condition_types/players/hand).
 
-<ConditionParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `item` | [Item](/projects/arc/wiki/json_formats#items) or tag | Optional |
+| `items` | [Item](/projects/arc/wiki/json_formats#items) list or tags | Optional |
+| `check_components` | `none`, `contains`, `exact` | `none` |
+| `hand` | `main_hand`, `off_hand` | Optional |
 
 ## Example
 
-The following example increases the player's destroy speed when they are breaking stone and holding a diamond pickaxe in their main hand.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/fast_stone_mining.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_get_destroy_speed",
-    "conditions": [
-        { "type": "arc:block", "block": "minecraft:stone" },
-        {
-            "type": "arc:item_in_hand",
-            "hand": "MAIN_HAND",
-            "item": { "id": "minecraft:diamond_pickaxe" }
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:destroy_speed_multiplier",
-            "multiplier": 2.0
-        }
-    ]
+  "type": "arc:item_in_hand",
+  "items": [
+    "#minecraft:pickaxes"
+  ],
+  "hand": "main_hand"
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

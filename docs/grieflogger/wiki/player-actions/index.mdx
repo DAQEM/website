@@ -1,18 +1,15 @@
 ---
-title: Player Actions
-description: Detailed overview of the various player actions that GriefLogger records on your server.
+title: "Recorded actions"
+description: "Choose the right GriefLogger history source for a report."
 ---
 
-import DocCardList from "@theme/DocCardList";
+Start with the type of evidence you need. [Lookup](../inspecting-lookup/lookup-command.mdx) combines four kinds of history from the current dimension. Text records require separate database access.
 
-# Player Actions
+| Question | Where to look |
+| --- | --- |
+| Who built here, opened a door or killed a mob? | [Blocks and entities](./block-interactions.mdx) |
+| What left a chest, or who picked up a drop? | [Items and containers](./item-usage.mdx) |
+| When did someone connect or disconnect? | [Player sessions](./player-sessions.mdx) |
+| What did a player type? | [Chat and commands](./chat-commands.mdx) |
 
-GriefLogger's primary function is to create a detailed, queryable record of actions performed by players on your server. This comprehensive logging covers a wide range of interactions, allowing server administrators to investigate incidents, resolve disputes, and understand exactly what happened in their world.
-
-Every log entry is timestamped and associated with a specific player and location, providing a complete picture of the event.
-
-This section is broken down into the different categories of actions that GriefLogger records. Explore each page to understand the specifics of what is logged.
-
-### Categories of Logged Actions
-
-<DocCardList className="category-list" />
+Hover over an entry's time to see the server timestamp. Check the action verb as well as the name and position. A click, a transfer and a break describe different events. For a worked example, [investigate an empty chest](../inspecting-lookup/index.mdx).

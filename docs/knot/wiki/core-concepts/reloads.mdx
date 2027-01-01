@@ -1,0 +1,34 @@
+---
+title: "Reloads and translations"
+description: "Synchronize a data pack with players on login and after changes."
+---
+
+Register a `PreparableReloadListener` with `Knot.RELOAD_REGISTRY.registerData(Example.API.getId("book"), listener)`. Read and parse resources in its preparation phase and replace the active snapshot during application.
+
+## Send the latest data
+
+`DATA_SYNC` fires on the server thread for each joining player and once per online player after a successful resource reload. The boolean tells you which happened. This example uses the [Notice payload](/projects/knot/wiki/core-concepts/networking).
+
+```java
+Knot.Events.Server.DATA_SYNC.register((player, joined) ->
+        Knot.NETWORKING.sendToPlayerIfSupported(player,
+                new Notice(joined ? "Book loaded" : "Book reloaded")));
+```
+
+The order of `PLAYER_JOIN` and `DATA_SYNC` differs between loaders. For one callback with the whole list after a reload, use `Knot.Events.Server.RELOAD_SYNC_PLAYERS`.
+
+## Send localized text
+
+Register a source once with `com.daqem.knot.translation.ServerTranslations`. Its supplier returns language codes mapped to translation keys and text.
+
+```java
+ServerTranslations.register(Example.API.getId("book"), () ->
+        Map.of("en_us", Map.of("example.book.title", "Field guide"),
+               "nl_nl", Map.of("example.book.title", "Veldgids")));
+```
+
+Use `Component.translatable("example.book.title")` in the interface. Knot sends changes during data sync. For updates outside the reload cycle, return a fresh map and call `ServerTranslations.refresh(server)`. Return an empty map to clear the source. Disconnecting clears the client's server translations.
+
+Client resource packs can override the default English text. A server translation for the selected language wins over the English fallback. Keys or values longer than 32,767 characters are skipped. Clients without Knot are skipped too.
+
+This is how [Questlines](/projects/questlines) can provide translated books without a separate resource pack.

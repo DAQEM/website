@@ -1,0 +1,36 @@
+---
+title: Remove item
+---
+
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
+
+`arc:remove_item` · [Reward types](/projects/arc/wiki/reward_types)
+
+Takes a positive whole number of matching items only if the player can pay in full. Supply `item` or `items`, following [inventory filters](/projects/arc/wiki/condition_types/items/item_in_inventory). Failed removal does not stop later rewards. For a required hand-in, use [Questlines](/projects/questlines) or check [tryRemove](/projects/arc/wiki/development) in Java.
+
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `item` | [Item](/projects/arc/wiki/json_formats#items) or tag | Optional |
+| `items` | [Item](/projects/arc/wiki/json_formats#items) list or tags | Optional |
+| `check_components` | `none`, `contains`, `exact` | `none` |
+| `amount` | [Number provider](/projects/arc/wiki/number-providers) | `item.count or 1` |
+
+## Example
+
+Use this object in the `rewards` array of [an action](/projects/arc/wiki/actions). See [common reward fields](/projects/arc/wiki/reward_types) for `chance` and `priority`.
+
+```json
+{
+  "type": "arc:remove_item",
+  "items": [
+    "#minecraft:logs"
+  ],
+  "amount": 8
+}
+```
+
+## Related actions
+
+<CompatibleTypes />

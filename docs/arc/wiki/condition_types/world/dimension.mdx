@@ -2,41 +2,29 @@
 title: Dimension
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:dimension` condition type checks if the player is in a specific dimension.
+`arc:dimension` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Checks the event world, falling back to the player’s level. When changing dimensions the event world is the current player level.
 
-<ConditionParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `dimension` | ID | Required |
 
 ## Example
 
-The following example gives the player a netherrack item every time they break a block in The Nether.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/nether_break_reward.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_break_block",
-    "conditions": [
-        {
-            "type": "arc:dimension",
-            "dimension": "minecraft:the_nether"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:item",
-            "item": { "id": "minecraft:netherrack" }
-        }
-    ]
+  "type": "arc:dimension",
+  "dimension": "minecraft:the_nether"
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

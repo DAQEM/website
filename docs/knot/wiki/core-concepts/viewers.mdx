@@ -1,0 +1,34 @@
+---
+title: "JEI and REI"
+description: "Display custom recipes and accept ghost ingredients without requiring a viewer."
+---
+
+Register integrations in [client initialization](/projects/knot/wiki/core-concepts/platform-client). `com.daqem.knot.client.viewer.RecipeViewer` selects JEI first when both JEI and REI are active. `openRecipes(stack)` returns false if no viewer can handle the request, so keep a fallback action available.
+
+## Add a category
+
+```java
+var id = Example.API.getId("rewards");
+RecipeViewer.registerCategory(new RecipeViewer.Category(id,
+        Component.translatable("example.rewards"), () -> new ItemStack(Items.BOOK),
+        () -> List.of(new RecipeViewer.Recipe(Example.API.getId("first_reward"),
+                Component.translatable("example.first_reward"), ItemStack.EMPTY,
+                new ItemStack(Items.DIAMOND)))));
+```
+
+An entry has an ID, a label, an optional input and an output. Create stacks inside the suppliers, after registration. Supply only entries the player can see. Append `.withClick(recipe -> openReward(recipe.id()))` to the category if your screen has an `openReward` method. Left-clicking the label runs the handler on the client thread. Slots retain normal viewer behavior.
+
+## Refresh after synchronization
+
+Call `RecipeViewer.refresh(id)` on the client thread when [server data changes](/projects/knot/wiki/core-concepts/reloads). `recipes(id)` reads the current snapshot. Reopen any existing recipe screen to see updates. Lookups compare items and ignore components.
+
+## Accept ghost items
+
+```java
+RecipeViewer.registerGhostTargets(EditorScreen.class,
+        screen -> new Rect2i(80, 20, screen.width - 160, 140),
+        (screen, stack) -> List.of(new RecipeViewer.Target(
+                new Rect2i(90, 30, 16, 16), screen::setGhost)));
+```
+
+Replace `EditorScreen` with the exact screen class and implement `setGhost(ItemStack)`. Both rectangles use absolute GUI coordinates. The callback receives a copy, and the player's inventory is unchanged.

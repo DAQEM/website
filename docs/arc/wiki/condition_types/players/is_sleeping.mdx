@@ -1,41 +1,25 @@
 ---
-title: Is Sleeping
+title: Is sleeping
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:is_sleeping` condition type checks if the player is currently sleeping in a bed.
+`arc:is_sleeping` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Checks whether the player is sleeping at evaluation time. Choosing this condition alone does not create a sleep event.
 
-<ConditionParameterTable />
+This condition takes no extra fields.
 
 ## Example
 
-The following example heals the player while they are sleeping (e.g. triggered by a timer or update).
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/regen_sleep.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_add_effect",
-    "conditions": [
-        {
-            "type": "arc:is_sleeping"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:heal",
-            "amount": 1.0
-        }
-    ]
+  "type": "arc:is_sleeping"
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

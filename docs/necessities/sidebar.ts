@@ -5,103 +5,53 @@ const sidebar: SidebarsConfig = {
         {
             type: "doc",
             id: "index",
-            label: "Necessities",
+            label: "Overview"
         },
         {
             type: "category",
-            label: "🚀 Getting Started",
+            label: "Getting started",
             collapsed: false,
             items: [
-                {
-                    type: "doc",
-                    id: "wiki/getting-started/installation",
-                    label: "Installation",
-                },
-                {
-                    type: "doc",
-                    id: "wiki/getting-started/configuration",
-                    label: "Configuration",
-                },
-            ],
+                "wiki/getting-started/installation",
+                "wiki/getting-started/configuration"
+            ]
         },
         {
             type: "category",
-            label: "🧩 Core Mechanics / Features",
+            label: "Guides",
             collapsed: false,
             items: [
-                {
-                    type: "category",
-                    label: "Features",
-                    collapsed: true,
-                    items: [
-                        {
-                            type: "doc",
-                            id: "wiki/features/kits",
-                            label: "Kits",
-                        },
-                        {
-                            type: "doc",
-                            id: "wiki/features/homes",
-                            label: "Homes System",
-                        },
-                        {
-                            type: "doc",
-                            id: "wiki/features/warps",
-                            label: "Warps System",
-                        },
-                    ],
-                },
-            ],
+                "wiki/features/homes",
+                "wiki/features/warps",
+                "wiki/features/kits"
+            ]
         },
         {
             type: "category",
-            label: "🛠️ Development / API",
+            label: "Commands and permissions",
             collapsed: false,
             items: [
-                {
-                    type: "doc",
-                    id: "wiki/gradle-setup",
-                    label: "Gradle Setup",
-                },
-            ],
+                "wiki/commands/teleportation",
+                "wiki/commands/player-management",
+                "wiki/commands/world-management",
+                "wiki/commands/inventory-utility",
+                "wiki/commands/chat"
+            ]
         },
         {
             type: "category",
-            label: "💻 Commands & Permissions",
+            label: "Development",
             collapsed: false,
             items: [
-                {
-                    type: "doc",
-                    id: "wiki/commands/teleportation",
-                    label: "Teleportation",
-                },
-                {
-                    type: "doc",
-                    id: "wiki/commands/player-management",
-                    label: "Player Management",
-                },
-                {
-                    type: "doc",
-                    id: "wiki/commands/world-management",
-                    label: "World Management",
-                },
-                {
-                    type: "doc",
-                    id: "wiki/commands/inventory-utility",
-                    label: "Inventory & Utility",
-                },
-                {
-                    type: "doc",
-                    id: "wiki/commands/chat",
-                    label: "Chat",
-                },
-            ],
+                "wiki/gradle-setup",
+                "wiki/development/api"
+            ]
         },
         {
             type: "link",
-            label: "🆘 Support",
-            href: "/docs/daqem/wiki/support/",
-        },
+            label: "Support",
+            href: "/docs/daqem/wiki/support"
+        }
     ],
 };
 

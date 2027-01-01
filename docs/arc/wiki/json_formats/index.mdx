@@ -1,244 +1,78 @@
 ---
-title: JSON Formats
+title: JSON formats
 ---
 
-This page details the specific JSON object structures and Enumeration values used throughout Arc's Action, Condition, and Reward files.
+Each [standalone action](../actions/index.mdx) is a JSON object with a [holder](../action_holders/index.mdx), an [action type](../action_types/index.mdx) and optional lists of [conditions](../condition_types/index.mdx) and [rewards](../reward_types/index.mdx). Reference pages show the additional fields for that type. Use lowercase namespaced IDs, such as `minecraft:stone` or `arc:on_break_block`.
 
-## Complex Objects
+## Comparisons
 
-### ArcBlockState
+A comparison reads the actual value on the left and the configured value on the right. For example, `"comparison": ">="` with `"health": 10` accepts ten health points or more. The supported strings are `==`, `!=`, `>`, `>=`, `<` and `<=`. Fields marked [number provider](../number-providers.mdx) accept a literal number or an expression.
 
-Represents a block and its properties. It can be defined as a simple string (Resource Location) if no properties are needed, or as an object for more specific matching.
+## Items
 
-**As a String:**
-```json
-"minecraft:chest"
-```
+Use an item ID for an ordinary stack. For a count or component patch, use an object with `id`, optional `count` (default 1) and optional `components`. Here the condition looks for a particular potion while tolerating other component changes.
 
-**As an Object:**
 ```json
 {
-    "id": "minecraft:chest", // The block ID
-    "properties": {          // Optional: Simple map for equality checks
-        "facing": "north",
-        "waterlogged": "false"
+  "type": "arc:item",
+  "item": {
+    "id": "minecraft:potion",
+    "components": {
+      "minecraft:potion_contents": {"potion": "minecraft:swiftness"}
     }
+  },
+  "check_components": "contains"
 }
 ```
 
-**Advanced Properties:**
-For advanced comparisons (like checking if a property is *not* a value), `properties` can be a list of property objects:
+| Mode | Match |
+| --- | --- |
+| `none` | Compare item type only. |
+| `contains` | Require explicitly supplied component changes, including removals. |
+| `exact` | Require matching item and components, including damage and enchantments. |
+
+[Items](../condition_types/items/items.mdx) accepts alternatives and `#` tags. For [inventory checks](../condition_types/items/item_in_inventory.mdx), choose one of `item` or `items`, then use `check_count`, `count` and `comparison` to test the combined quantity.
+
+## Blocks
+
+Use a [block ID](/docs/daqem/wiki/json_formats/block) alone to allow all states. A block object requires `id` and `properties`. The short form uses a map of strings like `"properties": {"facing": "north"}`. The long form supports comparisons.
+
 ```json
 {
-    "id": "minecraft:chest",
+  "type": "arc:block",
+  "block": {
+    "id": "minecraft:wheat",
     "properties": [
-        {
-            "name": "facing",
-            "value": "south",
-            "comparison_type": "!="
-        }
+      {"name": "age", "value": "5", "comparison_type": ">="}
     ]
+  }
 }
 ```
 
-### ArcItemStack
+Different property names must all match. Repeating a name lists alternatives for that property. [Set block](../reward_types/blocks/set_block.mdx) can only assign equality properties. [Blocks](../condition_types/blocks/blocks.mdx) also accepts tags such as `#minecraft:logs`.
 
-Represents an item stack. Can be a simple string or a full object including counts and components.
+## Effects
 
-**As a String:**
-```json
-"minecraft:diamond"
-```
-
-**As an Object:**
-```json
-{
-    "id": "minecraft:diamond_sword",
-    "count": 1, // Optional, defaults to 1
-    "components": { // Optional, standard Minecraft Data Components
-        "minecraft:enchantments": {
-            "levels": {
-                "minecraft:sharpness": 5
-            }
-        }
-    }
-}
-```
-
-### MobEffectInstance
-
-Represents a potion effect applied to an entity.
-
-**As a String:**
-```json
-"minecraft:speed"
-```
-
-**As an Object:**
-```json
-{
-    "id": "minecraft:speed",      // The effect ID
-    "amplifier": 0,               // Optional (0 = Level 1), default 0
-    "duration": 200,              // Optional, duration in ticks, default 200
-    "ambient": false,             // Optional, default false
-    "show_particles": true,       // Optional, default true
-    "show_icon": true             // Optional, default true
-}
-```
-
-### ArcEnchantment
-
-Represents an enchantment and its level.
+An effect can be an ID or an object. For [giving an effect](../reward_types/effects/effect.mdx), set `duration` in ticks and use a zero-based `amplifier`. The default duration is zero. Additional options are `ambient`, `show_particles`, `show_icon` and `hidden_effect`.
 
 ```json
-{
-    "id": "minecraft:sharpness",
-    "level": 3
-}
+{"type": "arc:effect", "effect": {"id": "minecraft:speed", "duration": 200, "amplifier": 1}}
 ```
 
-### EntityDataProperty
+That reward gives ten seconds of Speed II. The [effect condition](../condition_types/effects/effect.mdx) uses a separate check flag for each optional comparison.
 
-Used in the `arc:entity_data` condition to check specific dynamic values on an entity.
+## Enchantments
+
+Supply an `id` and a one-based `level`. For [Enchant item](../reward_types/items/enchant_item.mdx) put one or more objects into `enchantments`. For [Has enchantment](../condition_types/items/has_enchantment.mdx) put one in `enchantment`.
 
 ```json
-{
-    "id": "arc:health",        // The data type ID (see Entity Data Registry below)
-    "value": "10",             // The value to compare against (as a string)
-    "comparison": ">="         // Optional comparison type, default "=="
-}
+{"id": "minecraft:fortune", "level": 3}
 ```
 
----
+## Targets
 
-## Enums & Types
+- Item targets include `action` (the event stack), `main_hand`, `off_hand`, `helmet`, `chestplate`, `leggings`, `boots`, `body` and `saddle`. Equipment slots depend on the target.
+- Entity targets are `player` (the actor) and `entity` (the other entity supplied by the event).
+- Position targets are `player`, `entity` and `block`. A block target reads the event’s block position.
 
-### ComparisonType
-
-Used in various conditions (like health, experience, block properties) to compare numerical values.
-
-| Symbol | Description              |
-| :----: | ------------------------ |
-|  `==`  | Equal to                 |
-|  `!=`  | Not equal to             |
-|  `>`   | Greater than             |
-|  `<`   | Less than                |
-|  `>=`  | Greater than or equal to |
-|  `<=`  | Less than or equal to    |
-
-### InteractionHand
-
-Specifies which hand is being used or checked.
-
-*   `MAIN_HAND` (or `main`)
-*   `OFF_HAND` (or `off`)
-
-### ArcItemTarget
-
-Specifies which equipment slot to target for rewards like `enchant_item` or `disarm_entity`.
-
-*   `MAIN_HAND`
-*   `OFF_HAND`
-*   `HEAD`
-*   `CHEST`
-*   `LEGS`
-*   `FEET`
-
-### ArcPositionTarget
-
-Specifies the origin position for rewards like `spawn_entity`, `play_sound`, or `set_block`.
-
-*   `PLAYER` (The player's current position)
-*   `BLOCK` (The position of the block involved in the action)
-*   `ENTITY` (The position of the target entity involved in the action)
-
-### ArcWeatherType
-
-Used in weather conditions and rewards.
-
-*   `CLEAR`
-*   `RAIN`
-*   `THUNDER`
-
-### SoundSource
-
-Standard Minecraft sound categories.
-
-*   `MASTER`
-*   `MUSIC`
-*   `RECORDS`
-*   `WEATHER`
-*   `BLOCKS`
-*   `HOSTILE`
-*   `NEUTRAL`
-*   `PLAYERS`
-*   `AMBIENT`
-*   `VOICE`
-
-### EffectCategory
-
-Classifies potion effects.
-
-*   `BENEFICIAL`
-*   `HARMFUL`
-*   `NEUTRAL`
-
-### Entity Data Registry
-
-These are the valid IDs for `EntityDataProperty`.
-
-**General Entity**
-*   `arc:is_on_fire` (Boolean)
-*   `arc:is_crouching` (Boolean)
-*   `arc:is_sprinting` (Boolean)
-*   `arc:is_swimming` (Boolean)
-*   `arc:is_glowing` (Boolean)
-*   `arc:is_invisible` (Boolean)
-*   `arc:is_on_ground` (Boolean)
-*   `arc:is_in_water` (Boolean)
-*   `arc:is_in_lava` (Boolean)
-*   `arc:is_in_rain` (Boolean)
-*   `arc:air_supply` (Integer)
-*   `arc:fall_distance` (Float)
-*   `arc:ticks_frozen` (Integer)
-*   `arc:has_no_gravity` (Boolean)
-*   `arc:is_silent` (Boolean)
-*   `arc:pose` (String)
-
-**Living Entity**
-*   `arc:health` (Float)
-*   `arc:max_health` (Float)
-*   `arc:absorption_amount` (Float)
-*   `arc:is_baby` (Boolean)
-*   `arc:is_using_item` (Boolean)
-*   `arc:is_blocking` (Boolean)
-*   `arc:is_sleeping` (Boolean)
-*   `arc:arrow_count` (Integer)
-*   `arc:stinger_count` (Integer)
-*   `arc:main_arm` (String)
-*   `arc:is_fall_flying` (Boolean)
-
-**Player**
-*   `arc:score` (Integer)
-*   `arc:experience_level` (Integer)
-*   `arc:total_experience` (Integer)
-*   `arc:experience_progress` (Float)
-*   `arc:is_creative` (Boolean)
-*   `arc:is_spectator` (Boolean)
-*   `arc:food_level` (Integer)
-*   `arc:saturation_level` (Float)
-
-**Mob / Animal / Villager**
-*   `arc:has_no_ai` (Boolean)
-*   `arc:is_left_handed` (Boolean)
-*   `arc:is_aggressive` (Boolean)
-*   `arc:can_pickup_loot` (Boolean)
-*   `arc:is_leashed` (Boolean)
-*   `arc:has_target` (Boolean)
-*   `arc:in_love_time` (Integer)
-*   `arc:is_tame` (Boolean)
-*   `arc:is_sitting` (Boolean)
-*   `arc:has_owner` (Boolean)
-*   `arc:is_trading` (Boolean)
-*   `arc:villager_profession` (String)
-*   `arc:is_casting_spell` (Boolean)
+Check [action data](../action_data/index.mdx) before targeting a stack, entity or position. A kill event supplies the victim, while a projectile event can supply the arrow itself.

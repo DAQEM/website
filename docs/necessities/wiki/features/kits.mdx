@@ -1,68 +1,36 @@
 ---
-title: Kits
-description: Learn how to create and manage custom kits in Necessities.
+title: "Kits"
+description: "Create item kits in JSON, override a data pack and check per-player cooldowns."
 ---
 
-Necessities features a fully data-driven Kit system. Kits are collections of items that players can claim using the `/kit` command.
+Use `/kit` to list the available kits and `/kit starter` to claim one. An empty list means no kits loaded. Make room before claiming because stacks that cannot be added may drop at your feet.
 
-## Using Kits
+## Create a starter kit
 
-*   **List Kits:** `/kit`
-*   **Claim Kit:** `/kit <name>`
-*   **Permission:** `necessities.command.kit`
-*   **Bypass Cooldown:** `necessities.command.kit.bypass_cooldown`
-
-## Creating Kits
-
-Kits are defined via JSON files. You can add them in two ways:
-1.  **Global Config:** Inside `config/necessities/kits/`.
-2.  **Datapacks:** Inside `data/<namespace>/necessities/kits/`.
-
-### File Structure
-
-Create a file named `kitname.json`. The filename becomes the kit name.
+Save this file on the server. It gives the player a stone pickaxe and 16 bread once an hour.
 
 ```json title="config/necessities/kits/starter.json"
 {
   "cooldown": 3600,
   "items": [
-    {
-      "id": "minecraft:stone_sword",
-      "count": 1
-    },
-    {
-      "id": "minecraft:bread",
-      "count": 16
-    },
-    {
-      "id": "minecraft:leather_helmet",
-      "count": 1
-    }
+    { "id": "minecraft:stone_pickaxe", "count": 1 },
+    { "id": "minecraft:bread", "count": 16 }
   ]
 }
 ```
 
-### Parameters
+Run `/reload`, check the server log for the loaded kit count and use `/kit starter`. Try a second claim with a regular account to check the cooldown. The required `items` array holds Minecraft item stack templates. The optional `cooldown` is in seconds and defaults to zero, which allows repeated claims.
 
-| Key | Type | Description |
-| :--- | :--- | :--- |
-| `cooldown` | Long | The time in **seconds** the player must wait before claiming the kit again. Set to `0` for no cooldown. |
-| `items` | List | A list of item objects to give to the player. |
+## Package kits with a world
 
-### Item Object
+| File | Kit ID |
+| --- | --- |
+| `config/necessities/kits/starter.json` | `necessities:starter` |
+| `config/necessities/kits/camp/starter.json` | `camp:starter` |
+| `data/camp/necessities/kits/starter.json` in an enabled data pack | `camp:starter` |
 
-The item object follows the standard Minecraft format (similar to recipes or loot tables).
+The first folder under the config directory supplies the namespace. Config entries take precedence over data packs with the same ID. The command matches only the path, so avoid using `starter` in multiple namespaces. A malformed kit logs a parsing error with its ID.
 
-```json
-{
-  "id": "minecraft:diamond_sword",
-  "count": 1,
-  "components": {
-      "minecraft:enchantments": {
-          "levels": {
-              "minecraft:sharpness": 5
-          }
-      }
-  }
-}
-```
+## Access
+
+`necessities.command.kit` allows listing and claiming by default. Cooldowns are tracked per player and kit ID. Staff can bypass them with `necessities.command.kit.bypass_cooldown`. See [command configuration](../getting-started/configuration.mdx) to disable kits entirely and [inventory commands](../commands/inventory-utility.mdx) for staff tools.

@@ -1,0 +1,64 @@
+---
+title: "Objectives"
+---
+
+Every objective in a quest's `objectives` array shares common fields: `id`, `count` (positive integer), `optional` (boolean), `hidden_until_previous` (boolean), `title` and `icon`. Objectives fall into two families: **event objectives** (backed by [Arc Lib](/projects/arc) actions) and **state objectives** (checked on relevant triggers or at `engine.state_check_interval_ticks`).
+
+## Event presets
+
+Event objectives support `count_mode` (`occurrences`, `item_count`, `distance`), `anti_exploit: true` (adds `arc:not_in_block_pos_cache` so player-placed blocks do not count) and extra `conditions` (any [Arc condition](/projects/arc/wiki/condition_types)).
+
+| Target kind | Presets | Target fields | Default `count_mode` |
+| --- | --- | --- | --- |
+| **Block** | `break_block`, `place_block`, `interact_block`, `harvest_crop`, `plant_crop`, `strip_log`, `till_soil` | `block` or `blocks` (ID or `#tag`) | `occurrences` |
+| **Entity** | `kill`, `hurt_entity`, `tame`, `breed`, `interact_entity` | `entity` or `entities` (ID or `#tag`) | `occurrences` |
+| **Item (stack count)** | `craft`, `smelt`, `fish`, `pickup_item` | `item` or `items` (ID or `#tag`), optional `components` / `predicates` | `item_count` |
+| **Item (per use)** | `eat`, `drink`, `use_item`, `throw_item`, `enchant`, `grind`, `use_anvil` | `item` or `items` (ID or `#tag`), optional `components` / `predicates` | `occurrences` |
+| **None** | `brew`, `trade`, `jump`, `die` | — | `occurrences` |
+
+Additional event objectives:
+
+- **`travel`** — `mode` (`walk`, `sprint`, `swim`, `crouch`, `elytra`, `ride`) and `distance` (whole blocks, default `count_mode: distance`).
+- **`earn_advancement`** — optional `advancement` ID (omitting it matches any advancement).
+- **`change_dimension`** — optional `dimension` ID.
+- **`add_effect`** — optional `effect` ID.
+- **`arc`** — listens to any [Arc action](/projects/arc/wiki/action_types) via `action` plus `conditions`.
+
+```yaml
+objectives:
+  - type: break_block
+    block: "#minecraft:iron_ores"
+    count: 8
+    anti_exploit: true
+  - type: arc
+    action: arc:on_kill_entity
+    count: 5
+    conditions:
+      - type: arc:entity_type
+        entity_type: minecraft:zombie
+    title: Defeat 5 zombies
+```
+
+## State and hand-in objectives
+
+| Type | Fields | Behavior |
+| --- | --- | --- |
+| `have_item` | `item` (ID or `#tag`), `consume` (bool), `only_from_crafting` (bool), `components`, `predicates` | Completes when inventory holds `count` matching items. Set `only_from_crafting: true` to count only crafted stacks (cannot combine with `consume`). |
+| `submit_item` | `item`, `components`, `predicates` | Consumes `count` items handed in through the book or a [Submission Station](/projects/questlines/wiki/world-blocks). |
+| `submit_fluid` | `fluid` (ID or `#tag`), `amount` (droplets/mB) or `buckets` | Accepts fluids piped into a Submission Station or bucket hand-ins. |
+| `submit_xp` | `levels` (bool or number), `amount` | Consumes XP points or levels when handed in. |
+| `have_advancement` | `advancement` | True if the player already has or earns the advancement. |
+| `stat` | `stat`, optional `stat_type` (defaults to `minecraft:custom`) | Reaches `count` on a vanilla player statistic. |
+| `in_dimension` | `dimension` | Player enters the dimension. |
+| `in_biome` | `biome` (ID or `#tag`) | Player enters a matching biome. |
+| `in_structure` | `structure` (ID or `#tag`) | Player enters a matching structure. |
+| `in_area` | optional `dimension`, plus either `min`/`max` (`[x, y, z]`) or `center` + `radius` | Player enters the box or sphere. |
+| `condition` | `conditions` (or single `condition`) | Passes when all listed [Arc conditions](/projects/arc/wiki/condition_types) hold. |
+| `quest` | `quest` | Another quest has been completed `count` times. |
+| `stage` | `stage` | Player, their team, or the server holds the named [stage](/projects/questlines/wiki/teams-and-stages). |
+| `checkmark` | — | Player clicks the checkbox in the detail panel. |
+| `custom` | — | Advanced through the [Java API](/projects/questlines/wiki/api) (`QuestlinesApi.addProgress`) or a [Quest Detector](/projects/questlines/wiki/world-blocks) in trigger mode. |
+
+## Matching item components
+
+Item objectives (`have_item`, `submit_item`, and item-targeted presets such as `craft` or `pickup_item`) accept `components` (exact data component values) and `predicates` (data component predicates) for partial matches. For example, to require a filled [Tiny Mob Farm Remastered lasso](/projects/tiny-mob-farm-remastered/wiki/items/lasso) instead of an empty one, check `tinymobfarm:lasso_data` in `components` or `predicates`.

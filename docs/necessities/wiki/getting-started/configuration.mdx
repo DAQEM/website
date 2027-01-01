@@ -1,52 +1,70 @@
 ---
-title: Configuration
+title: "Configuration and permissions"
+description: "Adjust Necessities command aliases, access, teleport timing, home limits and weather."
 ---
 
-Necessities generates two configuration files in your `config/necessities/` folder.
+[YAML Config](/projects/yaml-config/wiki/getting-started/file-management) creates two files in `config/necessities/`. Edit the existing sections and restart the server to rebuild the command tree. [Kits](../features/kits.mdx) use separate JSON files and can be reloaded with `/reload`.
 
-## 1. `necessities.yml`
+## Enable commands and set aliases
 
-This file controls the logic and behavior of the mod.
+Each top-level key in `commands.yaml` is a command name without its slash. All entries start enabled. The built-in aliases are `bc` for `broadcast`, `ec` for `enderchest`, `gm` for `gamemode` and `v` for `vanish`.
 
-### General
-*   **prefix**: The text displayed before system messages (e.g., `[Necessities]`).
-*   **primaryColor**: The hex color code for the prefix brackets and main text.
-*   **maxNickLength**: The maximum character length for `/nick`.
-*   **allowColorsInNick**: Whether players can use color codes (e.g., `&6`) in their nicknames.
-*   **godModeAllow**: Globally enable/disable the `/god` command.
-*   **flyAllow**: Globally enable/disable the `/fly` command.
-
-### Teleportation
-Control cooldowns (how long you must wait between uses) and delays (how long you must stand still before teleporting).
-
-| Setting                                | Description            |
-| -------------------------------------- | ---------------------- |
-| `spawnTeleportDelay` / `spawnCooldown` | Settings for `/spawn`. |
-| `warpTeleportDelay` / `warpCooldown`   | Settings for `/warp`.  |
-| `homeTeleportDelay` / `homeCooldown`   | Settings for `/home`.  |
-| `tpaTeleportDelay` / `tpaCooldown`     | Settings for `/tpa`.   |
-| `backTeleportDelay` / `backCooldown`   | Settings for `/back`.  |
-| `rtpCooldown` / `rtpDelay`             | Settings for `/rtp`.   |
-
-### RTP (Random Teleport)
-*   **minRadius**: The minimum distance from spawn to teleport.
-*   **maxRadius**: The maximum distance from spawn to teleport.
-
-### Homes
-*   **homesLimit**: The default maximum number of homes a player can set. This can be overridden with permissions (see [Homes System](../features/homes.mdx)).
-
-## 2. `commands.yml`
-
-This file allows you to enable or disable specific commands and define custom aliases.
-
-**Example Structure:**
-```yaml
-gamemode:
-  # Whether the command is registered
+```yaml title="config/necessities/commands.yaml"
+home:
   enabled: true
-  # List of alternate commands that trigger this
-  aliases:
-    - "gm"
+  aliases: [base]
+rtp:
+  enabled: false
+  aliases: []
 ```
 
-If you want to disable `/tpa` entirely or change `/gmc` to run `/gamemode creative`, you can do it here.
+This adds `/base` as an alias of `/home` and disables the Necessities registration of `/rtp`. Use unique aliases. Other mods and vanilla Minecraft may still register a command with the same name.
+
+## Assign permissions
+
+[Knot](/projects/knot/wiki/core-concepts/commands) checks each node with the server permission provider. When there is no decision, player commands fall back to everyone and staff commands to operator level 2. Aliases use the same permission as the original command.
+
+Most nodes follow `necessities.command.<name>`, for example `necessities.command.fly`. [Time and weather](../commands/world-management.mdx) have grouped nodes. Additional checks control [nickname length](../commands/player-management.mdx), [home limits](../features/homes.mdx), [kit cooldowns](../features/kits.mdx) and [access to other inventories](../commands/inventory-utility.mdx). Test any limits on a non-operator account.
+
+## Adjust the defaults
+
+These are the settings in `necessities.yaml`. Weather uses ticks. Teleport delays, cooldowns and request timeouts use seconds.
+
+```yaml title="config/necessities/necessities.yaml"
+general:
+  prefix: ""
+  primaryColor: 2728944
+  maxNickLength: 16
+  allowColorsInNick: true
+  godModeAllow: true
+  flyAllow: true
+commands:
+  weather:
+    sunnyTime: 60000
+    rainyTime: 6000
+    thunderTime: 6000
+  homes:
+    homesLimit: 5
+  teleportation:
+    allowBackOnDeath: true
+    tpaTimeout: 60
+    spawnTeleportDelay: 0
+    spawnCooldown: 0
+    warpTeleportDelay: 0
+    warpCooldown: 0
+    homeTeleportDelay: 0
+    homeCooldown: 0
+    tpaTeleportDelay: 0
+    tpaCooldown: 0
+    backTeleportDelay: 0
+    backCooldown: 0
+  rtp:
+    minRadius: 200
+    maxRadius: 5000
+    cooldown: 60
+    delay: 0
+```
+
+`prefix` takes up to 64 characters. `primaryColor` is an RGB integer from 0 to 16777215. The default is `#29A3F0`. `maxNickLength` accepts 1–32. The two ability switches can prevent even permitted players from toggling flight or god mode.
+
+A delay requires the traveler to stand still before departure. A cooldown limits how soon they can repeat a command. For example, set `homeTeleportDelay` to `3` and `homeCooldown` to `30` to require three seconds of standing still and a thirty-second wait between trips. See [teleportation](../commands/teleportation.mdx) for request timing and the random search area.

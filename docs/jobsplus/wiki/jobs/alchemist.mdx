@@ -1,54 +1,34 @@
 ---
 title: Alchemist
-description: The alchemist is a master of potions and brewing. Use the Alchemist's power-ups to make your potions even stronger!
 ---
 
-import InfoBox from "@site/src/components/ui/info-box";
+Brew a potion, drink one or throw a splash or lingering potion. Each action pays 1–2 XP. Harvesting mature nether wart and crafting supplies such as brewing stands, sugar or blaze powder also pay 1–2.
 
-<InfoBox
-    title="Alchemist"
-    images={["/img/minecraft/items/brewing_stand.png"]}
-    groups={[
-        {
-            title: "General Information",
-            data: [
-                { label: "Price", values: ["10 Coins"] },
-                { label: "Default Job", values: ["Yes"] },
-            ],
-        },
-    ]}
-/>
-
-The alchemist is a master of potions and brewing. Use the Alchemist's power-ups to make your potions even stronger!
-
-## How to Get Experience
-
--   Killing alchemy mobs (phantoms, pufferfish, magma cubes, ghasts, rabbits, spiders, cave spiders, blazes, and witches)
--   Brewing potions
--   Crafting potion ingredients (brewing stands, glistering melon slices, sugar, blaze powder, fermented spider eyes, magma cream, golden carrots, and turtle shells)
--   Throwing potions
--   Drinking potions
--   Harvesting Nether Wart
+Kills of phantoms, pufferfish, magma cubes, ghasts, rabbits, spiders, cave spiders, blazes and witches award between a quarter and half of their maximum health as XP.
 
 ## Power-ups
 
-| Power-Up                    | Description                                                                                                                      | Required Level     | Cost         |
-| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------ | ------------ |
-| Stronger Potions I          | Potions have a 20% chance to become stronger when drunk (for example, drinking speed I has a 20% of giving the player speed II). | Alchemist level 0  | 10 job coins |
-| Stronger Potions II         | Potions have a 40% chance to become stronger when drunk.                                                                         | Alchemist level 10 | 12 job coins |
-| Stronger Potions III        | Potions have a 60% chance to become stronger when drunk.                                                                         | Alchemist level 25 | 14 job coins |
-| Stronger Potions IV         | Potions have a 80% chance to become stronger when drunk.                                                                         | Alchemist level 35 | 16 job coins |
-| Stronger Potions V          | Potions have always become stronger when drunk.                                                                                  | Alchemist level 50 | 18 job coins |
-| Harmful Potion Immunity I   | Become 20% immune to harmful potions.                                                                                            | Alchemist level 0  | 10 job coins |
-| Harmful Potion Immunity II  | Become 40% immune to harmful potions.                                                                                            | Alchemist level 10 | 12 job coins |
-| Harmful Potion Immunity III | Become 60% immune to harmful potions.                                                                                            | Alchemist level 25 | 14 job coins |
-| Harmful Potion Immunity IV  | Become 80% immune to harmful potions.                                                                                            | Alchemist level 35 | 16 job coins |
-| Harmful Potion Immunity V   | Become completely immune to harmful potions.                                                                                     | Alchemist level 50 | 18 job coins |
-| Longer Potions I            | Potions last 20% longer.                                                                                                         | Alchemist level 0  | 10 job coins |
-| Longer Potions II           | Potions last 40% longer.                                                                                                         | Alchemist level 10 | 10 job coins |
-| Longer Potions III          | Potions last 60% longer.                                                                                                         | Alchemist level 20 | 10 job coins |
-| Longer Potions IV           | Potions last 80% longer.                                                                                                         | Alchemist level 30 | 10 job coins |
-| Longer Potions V            | Potions last 2 times as long.                                                                                                    | Alchemist level 40 | 10 job coins |
-| Job Experience I            | Multiply your job experience gain by 1.5x.                                                                                       | Alchemist level 15 | 5 job coins  |
-| Job Experience II           | Multiply your job experience gain by 2x.                                                                                         | Alchemist level 25 | 8 job coins  |
-| Job Experience III          | Multiply your job experience gain by 3x.                                                                                         | Alchemist level 40 | 12 job coins |
+The [job](/projects/jobsplus/wiki/jobs) ID is `jobsplus:alchemist`. Its base price after the free slots is 10 [coins](/projects/jobsplus/wiki/getting-started/coins). These are the default levels and prices before [server adjustments](/projects/jobsplus/wiki/configuration).
+
+| Power-up | Level | Coins | Parent | Effect |
+| --- | ---: | ---: | --- | --- |
+| Harmful Potion Immunity I | 0 | 10 | — | Become 20% immune to harmful potions. |
+| Longer Potions I | 0 | 10 | Harmful Potion Immunity I | Potions last 20% longer. |
+| Stronger Potions I | 0 | 10 | — | Potions have a 20% change to become stronger. |
+| Harmful Potion Immunity II | 10 | 12 | Harmful Potion Immunity I | Become 40% immune to harmful potions. |
+| Longer Potions II | 10 | 10 | Longer Potions I | Potions last 40% longer. |
+| Stronger Potions II | 10 | 12 | Stronger Potions I | Potions have a 40% change to become stronger. |
+| Job Experience I | 15 | 5 | Harmful Potion Immunity I | Multiply your job experience by 1.5x. |
+| Longer Potions III | 20 | 10 | Longer Potions II | Potions last 60% longer. |
+| Harmful Potion Immunity III | 25 | 14 | Harmful Potion Immunity II | Become 60% immune to harmful potions. |
+| Job Experience II | 25 | 8 | Stronger Potions III | Multiply your job experience by 2x. |
+| Stronger Potions III | 25 | 14 | Stronger Potions II | Potions have a 60% change to become stronger. |
+| Longer Potions IV | 30 | 10 | Longer Potions III | Potions last 80% longer. |
+| Harmful Potion Immunity IV | 35 | 16 | Harmful Potion Immunity III | Become 80% immune to harmful potions. |
+| Stronger Potions IV | 35 | 16 | Stronger Potions III | Potions have a 80% change to become stronger. |
+| Job Experience III | 40 | 12 | Longer Potions IV | Multiply your job experience by 3x. |
+| Longer Potions V | 40 | 10 | Longer Potions IV | Potions last 100% longer. |
+| Harmful Potion Immunity V | 50 | 18 | Harmful Potion Immunity IV | Become 100% immune to harmful potions. |
+| Stronger Potions V | 50 | 18 | Stronger Potions IV | Potions have a 100% change to become stronger. |
+
+With [Jobs+ Tools](/projects/jobsplus-tools/wiki/progression), Alchemist levels unlock equipment (wand). To check a missing XP gain, see [experience and HUD](/projects/jobsplus/wiki/getting-started/how_to_get_exp).

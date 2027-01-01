@@ -1,7 +1,36 @@
 ---
-title: Reward Types
+title: Reward types
 ---
 
-import DocCardList from "@theme/DocCardList";
+Place rewards in the `rewards` array of [an action](../actions/index.mdx). Each object selects a registered `type`. The other shared fields are optional.
 
-<DocCardList className="category-list" />
+| Field | Default | Meaning |
+| --- | --- | --- |
+| `chance` | `100` | Percentage from 0 to 100. Each reward rolls separately. |
+| `priority` | `1` | Integer. Higher values run first, preserving file order for ties. |
+
+## Combine rewards
+
+In this action fragment the player always gets two experience points. One in four rolls also grants an emerald. Put a [chance condition](../condition_types/chance.mdx) on the action if both should succeed or fail together.
+
+```json
+{
+  "rewards": [
+    {"type": "arc:exp", "min": 2, "max": 2, "priority": 2},
+    {"type": "arc:item", "item": "minecraft:emerald", "chance": 25}
+  ]
+}
+```
+
+[Cancel action](./cancel_action.mdx) affects the original game event if supported. It does not stop other rewards. Similarly, [Remove item](./items/remove_item.mdx) and [Remove XP](./experience/remove_xp.mdx) cannot guarantee payment before a later credit. Use an explicit [submission objective](/projects/questlines/wiki/objectives) for a quest hand-in.
+
+## Browse by category
+
+- [Blocks](./blocks/index.mdx) (3)
+- [Effects](./effects/index.mdx) (5)
+- [Entities](./entities/index.mdx) (8)
+- [Experience](./experience/index.mdx) (3)
+- [Items](./items/index.mdx) (7)
+- [Players](./players/index.mdx) (7)
+- [Server](./server/index.mdx) (1)
+- [World](./world/index.mdx) (5)

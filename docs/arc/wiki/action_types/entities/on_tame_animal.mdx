@@ -1,53 +1,50 @@
 ---
-title: Tame Animal
+title: Tame animal
 ---
 
-import ActionDataTable from "@site/src/components/wiki/arc/actions/action-data-table";
-import CompatibleConditionTypes from "@site/src/components/wiki/arc/actions/condition-type-list";
-import CompatibleRewardTypes from "@site/src/components/wiki/arc/actions/reward-type-list";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:on_tame_animal` action type is triggered when a player tames an animal.
+`arc:on_tame_animal` · [Action types](/projects/arc/wiki/action_types)
 
-## Action Data
+Fires when an animal is tamed. The player receives a bone for taming a wolf.
 
-When this action is triggered, the following [action data](/docs/arc/wiki/action_data/index.mdx) is made available to be used by conditions and rewards:
+## Example action
 
-<ActionDataTable />
-
-## Example
-
-The following example will rename the wolf closest to the player to "Spiky" every time they tame a wolf.
-
-```json title="data/my_datapack/arc/rename_wolf_on_tame.json"
+```json title="data/example/arc/on_tame_animal.json"
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_tame_animal",
-    "conditions": [
-        {
-            "type": "arc:entity_type",
-            "entity_type": "minecraft:wolf"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:command",
-            "command": "execute as @p[name=%player%] at @s run data modify entity @e[type=wolf,limit=1,sort=nearest] CustomName set value 'Spiky'"
-        }
-    ]
+  "holder": {
+    "type": "arc:player",
+    "id": "arc:player"
+  },
+  "type": "arc:on_tame_animal",
+  "conditions": [
+    {
+      "type": "arc:entity_type",
+      "entity_type": "minecraft:wolf"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "arc:item",
+      "item": "minecraft:bone",
+      "amount": 1
+    }
+  ]
 }
 ```
 
-## Compatible Condition Types
+[Install and test this action](/projects/arc/wiki/actions) · [Entity type condition](/projects/arc/wiki/condition_types/entities/entity_type) · [Item reward](/projects/arc/wiki/reward_types/items/item)
 
-The following condition types can be used with this action type:
+## Event data
 
-<CompatibleConditionTypes />
+These [action data](/projects/arc/wiki/action_data) keys accompany the player when the event fires.
 
-## Compatible Reward Types
+| Key | Value |
+| --- | --- |
+| `arc:entity` | The event target, attacker, projectile or other involved entity, when available. |
+| `arc:block_position` | Block coordinates of the event, sometimes the player or entity position. |
+| `arc:world` | Level in which the event occurs. |
 
-The following reward types can be used with this action type:
+## Related conditions and rewards
 
-<CompatibleRewardTypes />
+<CompatibleTypes />

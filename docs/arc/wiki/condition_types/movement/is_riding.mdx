@@ -1,44 +1,25 @@
 ---
-title: Is Riding
+title: Is riding
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:is_riding` condition type checks if the player is currently riding an entity (horse, boat, minecart, etc.).
+`arc:is_riding` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Checks whether the player is a passenger of any vehicle. To require a particular mount use [Riding entity type](/projects/arc/wiki/condition_types/movement/riding_entity_type).
 
-<ConditionParameterTable />
+This condition takes no extra fields.
 
 ## Example
 
-The following example gives speed when shooting a projectile while riding.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/mounted_archery.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_shoot_projectile",
-    "conditions": [
-        {
-            "type": "arc:is_riding"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:effect",
-            "effect": {
-                "id": "minecraft:speed",
-                "duration": 100
-            }
-        }
-    ]
+  "type": "arc:is_riding"
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

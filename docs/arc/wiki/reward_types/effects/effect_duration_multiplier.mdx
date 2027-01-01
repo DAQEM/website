@@ -1,42 +1,30 @@
 ---
-title: Effect Duration Multiplier
+title: Effect duration multiplier
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/rewards/action-type-list";
-import RewardParameterTable from "@site/src/components/wiki/arc/rewards/reward-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:effect_duration_multiplier` reward type multiplies the duration of an effect a player receives.
+`arc:effect_duration_multiplier` · [Reward types](/projects/arc/wiki/reward_types)
 
-## Parameters
+Multiplies the incoming effect duration in ticks and rounds up. Use a factor below one to shorten it.
 
-<RewardParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `multiplier` | [Number provider](/projects/arc/wiki/number-providers) | `1.0` |
 
 ## Example
 
-The following example will double the duration of any beneficial effect the player receives.
+Use this object in the `rewards` array of [an action](/projects/arc/wiki/actions). See [common reward fields](/projects/arc/wiki/reward_types) for `chance` and `priority`.
 
-```json title="data/my_datapack/arc/extend_buffs.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_add_effect",
-    "conditions": [
-        {
-            "type": "arc:effect_category",
-            "category": "BENEFICIAL"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:effect_duration_multiplier",
-            "multiplier": 2.0
-        }
-    ]
+  "type": "arc:effect_duration_multiplier",
+  "multiplier": 1.5
 }
-
-## Compatible Action Types
-
-<CompatibleActionTypes />
 ```
+
+## Related actions
+
+<CompatibleTypes />

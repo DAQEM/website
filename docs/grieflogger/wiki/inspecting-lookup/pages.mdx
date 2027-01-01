@@ -1,46 +1,14 @@
 ---
-title: Pages
-description: How to navigate multi-page results from GriefLogger's inspect and lookup commands.
+title: "Result pages"
+description: "Read GriefLogger result pages and understand what happens when you run a new search."
 ---
 
-import Admonition from '@theme/Admonition';
+A successful [inspection](./inspect-command.mdx) or [lookup](./lookup-command.mdx) stores a set of pages for you and displays page 1. The default is ten records per page.
 
-# Pages
+- Use the arrows in chat or run `/gl page 2` to open the second page.
+- Use `/gl page 1` to return to the start. Page zero and numbers beyond the final page are invalid. Hover over the relative time on a row to see the timestamp.
+- Clicking coordinates runs `/tp x y z`. This needs permission for Minecraft's teleport command and uses your current dimension. Check the destination before clicking.
 
-When you perform a query with `/gl inspect` or `/gl lookup` that returns more than a few results, GriefLogger automatically organizes the output into **pages**. This keeps your chat from being flooded and allows you to navigate the results systematically.
+The arrows call `/grieflogger page`, so they require [page access](../getting-started/index.mdx). Old arrows refer to your **current** result set. A search with no matches leaves the previous pages in memory. Repeat the original query to include new writes.
 
-### The Page Footer
-
-At the end of each page of results, you will see a footer that looks like this:
-
-`⯇ Page 1/5 ⯈`
-
--   **`⯇` (Left Arrow):** Navigates to the previous page.
--   **`Page 1/5`:** Shows your current page number and the total number of pages.
--   **`⯈` (Right Arrow):** Navigates to the next page.
-
-<Admonition type="tip" title="Clickable Navigation">
-    The arrows in the footer are interactive! Clicking on them in your chat window will automatically execute the correct `/gl page` command to take you to the next or previous page. This is the easiest way to navigate results.
-</Admonition>
-
-### Page Command
-
-If you prefer, you can also navigate manually using the `page` command.
-
-```bash
-/grieflogger page <number>
-```
-**Alias:** `/gl page`
-
--   **Permission:** Requires permission level 2 (standard for most server operators).
--   **Argument:** The page number you wish to view.
-
-**Example:**
-To jump directly to the third page of your last lookup results, you would type:
-```bash
-/gl page 3
-```
-
-### Session-Specific Results
-
-Your lookup results are tied to your player session. This means two administrators can perform lookups at the same time without interfering with or overwriting each other's results. The pages you see are your own.
+Adjust `general.maxPageSize` in the [server configuration](../getting-started/configuration.mdx) to show more or fewer rows in chat.

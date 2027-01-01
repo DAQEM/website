@@ -1,42 +1,31 @@
 ---
-title: Repair All Armor
+title: Repair all armor
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/rewards/action-type-list";
-import RewardParameterTable from "@site/src/components/wiki/arc/rewards/reward-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:repair_all_armor` reward type repairs all equipped armor items.
+`arc:repair_all_armor` · [Reward types](/projects/arc/wiki/reward_types)
 
-## Parameters
+Repairs each damageable piece of worn armor. Set `is_percentage` to apply the amount as a percentage of each piece’s maximum durability.
 
-<RewardParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `amount` | [Number provider](/projects/arc/wiki/number-providers) | `1.0` |
+| `is_percentage` | Boolean | `false` |
 
 ## Example
 
-The following example repairs armor by 10 durability when gaining XP.
+Use this object in the `rewards` array of [an action](/projects/arc/wiki/actions). See [common reward fields](/projects/arc/wiki/reward_types) for `chance` and `priority`.
 
-```json title="data/my_datapack/arc/mending_lite.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_pickup_item",
-    "conditions": [
-        {
-            "type": "arc:entity_type",
-            "entity_type": "minecraft:experience_orb"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:repair_all_armor",
-            "amount": 10
-        }
-    ]
+  "type": "arc:repair_all_armor",
+  "amount": 10
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

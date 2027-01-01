@@ -1,43 +1,30 @@
 ---
 title: Team
-slug: team
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:team` condition type checks if a player is on a specific scoreboard team.
+`arc:team` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Matches the exact name of the player’s vanilla scoreboard team. [Questlines](/projects/questlines) parties can use a separate team provider.
 
-<ConditionParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `team` | String | Required |
 
 ## Example
 
-The following example gives players on the "blue" team a blue wool when they break a block.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/blue_team_reward.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_break_block",
-    "conditions": [
-        {
-            "type": "arc:team",
-            "team": "blue"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:item",
-            "item": { "id": "minecraft:blue_wool" }
-        }
-    ]
+  "type": "arc:team",
+  "team": "blue"
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

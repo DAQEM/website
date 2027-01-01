@@ -1,80 +1,79 @@
 ---
-title: Farm Tiers
-description: Information about the different tiers of Mob Farms
+title: "Farm tiers and recipes"
+description: "Compare the speed, hostile mob support, durability costs and recipes of all eight farms."
 ---
 
-import RecipeGrid from '@site/src/components/minecraft/crafting/recipe-grid';
+import RecipeGrid from "@site/src/components/minecraft/crafting/recipe-grid";
 
-# Farm Tiers
+Hold **Shift** over a farm item to see its settings. Iron is the first default tier for a [lasso](../items/lasso.mdx) marked hostile. Emerald is the first with a chance to avoid wear, and Ultimate never damages the lasso during a cycle.
 
-Tiny Mob Farm Remastered features 8 different tiers of mob farms. Each tier improves upon the last by decreasing the operation time (speed) and reducing the durability damage taken by the Lasso.
+![Ultimate Mob Farm interface showing a captured Iron Golem and drop progress bar](/img/screenshots/tiny-mob-farm-remastered/mob-farm-screen.png)
+
+## Compare the tiers
+
+Times assume 20 ticks per second. Each number in the wear column represents one equally likely result before Unbreaking. For example, a Wooden farm rolls three damage twice as often as two.
+
+| Farm | Seconds per roll | Hostile mobs | Lasso damage rolls |
+| --- | ---: | --- | --- |
+| Wooden | 50 | No | 2, 3, 3 |
+| Stone | 40 | No | 1, 2, 3 |
+| Iron | 30 | Yes | 1, 2 |
+| Golden | 20 | Yes | 1, 1, 2 |
+| Diamond | 10 | Yes | 1 |
+| Emerald | 5 | Yes | 0, 1, 1 |
+| Inferno | 2.5 | Yes | 0, 0, 1 |
+| Ultimate | 0.5 | Yes | 0 |
+
+[Server settings](../configuration/index.mdx) can change the time and hostile mob rules. Check [storage capacity](./automation.mdx) before upgrading a fast farm.
 
 ## Wooden Mob Farm
 
-The starting tier. Very slow and heavy on lasso durability. It cannot capture hostile mobs by default.
-
-*   **Speed:** 50.0 seconds per operation
-*   **Lasso Durability:** High damage (2 or 3 durability per operation)
-*   **Hostile Mobs:** No
+Fill the four corners with bookshelves. Place rotten flesh at the top center and string at the bottom center. The middle row is gunpowder, glass and bone, from left to right.
 
 <RecipeGrid id="tinymobfarm:wood_farm" />
 
+## Upgrade recipes
+
+Every upgrade consumes **two farms of the previous tier**, one immediately left and one immediately right of the center. A single Ultimate farm costs 128 Wooden farms if you craft the whole chain from scratch. Remove any lassos before crafting.
+
 ## Stone Mob Farm
 
-*   **Speed:** 40.0 seconds per operation
-*   **Lasso Durability:** Moderate damage (1, 2, or 3 durability)
-*   **Hostile Mobs:** No
+Use two Wooden farms. Put stone in the corners, obsidian at the top and bottom center, and a bookshelf in the middle.
 
 <RecipeGrid id="tinymobfarm:stone_farm" />
 
 ## Iron Mob Farm
 
-The Iron tier is the first tier capable of processing hostile mobs.
-
-*   **Speed:** 30.0 seconds per operation
-*   **Lasso Durability:** Low damage (1 or 2 durability)
-*   **Hostile Mobs:** Yes
+Use two Stone farms. Put blaze rods in the corners, iron blocks at the top and bottom center, and obsidian in the middle.
 
 <RecipeGrid id="tinymobfarm:iron_farm" />
 
-## Gold Mob Farm
+## Golden Mob Farm
 
-*   **Speed:** 20.0 seconds per operation
-*   **Lasso Durability:** Very low damage (1 or 2 durability, 2 is rare)
-*   **Hostile Mobs:** Yes
+Use two Iron farms. Put Eyes of Ender in the corners, gold blocks at the top and bottom center, and a blaze rod in the middle.
 
 <RecipeGrid id="tinymobfarm:gold_farm" />
 
 ## Diamond Mob Farm
 
-*   **Speed:** 10.0 seconds per operation
-*   **Lasso Durability:** Guaranteed 1 damage per operation
-*   **Hostile Mobs:** Yes
+Use two Golden farms. Put ghast tears in the corners, diamond blocks at the top and bottom center, and an Eye of Ender in the middle.
 
 <RecipeGrid id="tinymobfarm:diamond_farm" />
 
 ## Emerald Mob Farm
 
-*   **Speed:** 5.0 seconds per operation
-*   **Lasso Durability:** Chance to take 1 damage, chance to take 0
-*   **Hostile Mobs:** Yes
+Use two Diamond farms. Put Nether Stars in the corners, emerald blocks at the top and bottom center, and a ghast tear in the middle.
 
 <RecipeGrid id="tinymobfarm:emerald_farm" />
 
 ## Inferno Mob Farm
 
-*   **Speed:** 2.5 seconds per operation
-*   **Lasso Durability:** High chance to take 0 damage
-*   **Hostile Mobs:** Yes
+Use two Emerald farms. Put bottles of Dragon’s Breath in the corners, chorus flowers at the top and bottom center, and a Nether Star in the middle.
 
 <RecipeGrid id="tinymobfarm:inferno_farm" />
 
 ## Ultimate Mob Farm
 
-The pinnacle of mob farming. Lightning fast and completely preserves your Lasso.
-
-*   **Speed:** 0.5 seconds per operation
-*   **Lasso Durability:** 0 damage (Lasso never breaks)
-*   **Hostile Mobs:** Yes
+Use two Inferno farms. Put shulker boxes in the corners, elytra at the top and bottom center, and a bottle of Dragon’s Breath in the middle.
 
 <RecipeGrid id="tinymobfarm:ultimate_farm" />

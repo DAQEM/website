@@ -1,0 +1,38 @@
+---
+title: All conditions (and)
+---
+
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
+
+`arc:and` · [Condition types](/projects/arc/wiki/condition_types)
+
+Requires every child condition to pass. Put an `and` inside [`arc:or`](/projects/arc/wiki/condition_types/or) to accept several different combinations. An empty group passes.
+
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `conditions` | [Condition](/projects/arc/wiki/condition_types) list | Required |
+
+## Example
+
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
+
+```json
+{
+  "type": "arc:and",
+  "conditions": [
+    {
+      "type": "arc:is_sneaking"
+    },
+    {
+      "type": "arc:is_wet",
+      "inverted": true
+    }
+  ]
+}
+```
+
+## Related actions
+
+<CompatibleTypes />

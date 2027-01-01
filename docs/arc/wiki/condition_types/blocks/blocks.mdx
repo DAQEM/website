@@ -1,43 +1,34 @@
 ---
 title: Blocks
-slug: blocks
+slug: /wiki/condition_types/blocks/blocks
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:blocks` condition type checks if a block is one of several specified blocks or belongs to a specified block tag.
+`arc:blocks` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Matches any listed block state or tag. Prefix tag IDs with `#`. Use [Block](/projects/arc/wiki/condition_types/blocks/block) for one exact state.
 
-<ConditionParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `blocks` | [Block](/projects/arc/wiki/json_formats#blocks) list or tags | Required |
 
 ## Example
 
-The following example rewards the player with a diamond when they break any block that is part of the `#minecraft:logs` tag.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/diamond_for_logs.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_break_block",
-    "conditions": [
-        {
-            "type": "arc:blocks",
-            "blocks": ["#minecraft:logs"]
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:item",
-            "item": { "id": "minecraft:diamond" }
-        }
-    ]
+  "type": "arc:blocks",
+  "blocks": [
+    "#minecraft:logs",
+    "minecraft:bamboo_block"
+  ]
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

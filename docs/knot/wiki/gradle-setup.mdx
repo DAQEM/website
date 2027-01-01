@@ -1,14 +1,12 @@
 ---
-title: Gradle Setup
-description: Automatically generate the Gradle code needed to use DAQEM Studios projects as dependencies in your own mods.
+title: "Gradle setup"
+description: "Choose Knot artifacts for common code, Fabric or NeoForge."
 ---
 
 import DependencySetup from "@site/src/components/wiki/DependencySetup";
 
-# Gradle Setup
-
-If you are developing your own Minecraft mod and want to integrate with **Knot+**, you will need to add our mods to your development environment.
-
-Use the interactive tool below to automatically generate the exact `gradle.properties` and `build.gradle` code required for your specific Minecraft version and Mod Loader.
+Use the common module for shared Java sources and the loader artifact in each runnable module. A single-loader project needs only its platform artifact. Target Java 25.
 
 <DependencySetup defaultProject="knot" />
+
+Continue with [project setup](/projects/knot/wiki/getting-started/setup) to declare the runtime dependency and connect the entry points.

@@ -1,15 +1,33 @@
+import Head from "@docusaurus/Head";
+import useBrokenLinks from "@docusaurus/useBrokenLinks";
 import Layout from "@theme/Layout";
 import type { ReactNode } from "react";
 import ProjectCard from "../components/projects/project-card";
 import Anchor from "../components/ui/anchor";
-import { projects } from "../lib/projects";
+import { minecraftVersion, projects } from "../lib/projects";
 
 export default function Home(): ReactNode {
+    useBrokenLinks().collectAnchor("projects");
+    const catalogJsonLd = {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        name: `DAQEM Studios Minecraft ${minecraftVersion} Mods & Multi-Loader Libraries`,
+        itemListElement: projects.map((project, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            name: project.name,
+            description: project.description,
+            url: `https://daqem.com/projects/${project.slug}`,
+        })),
+    };
     return (
         <Layout
-            title="Home - The Best Minecraft Mods"
-            description="DAQEM Studios creates high-quality Minecraft mods like Jobs+ and GriefLogger to enhance your gameplay experience. 5M+ downloads and counting!"
+            title="Home - Minecraft 26.4 Mods & Knot Multi-Loader Library"
+            description="DAQEM Studios builds Minecraft 26.4 mods and multi-loader Fabric & NeoForge libraries including Knot, Questlines, Jobs+, GriefLogger, Arc Lib, YAML Config, and UI Lib."
         >
+            <Head>
+                <script type="application/ld+json">{JSON.stringify(catalogJsonLd)}</script>
+            </Head>
             <div>
                 <div className="bg-gradient-to-t from-blue-400 dark:from-blue-800 via-75% via-header-background to-header-background h-[calc(100vh-80px)] flex items-center">
                     <div className="grid lg:grid-cols-2 gap-8 container">
@@ -33,7 +51,7 @@ export default function Home(): ReactNode {
                             <ul className="flex flex-col gap-1 md:gap-2 list-none p-0 text-xl md:text-2xl font-heading text-heading">
                                 <li className="flex gap-2 items-center">
                                     <Star />
-                                    <span>10+ Unique Mods.</span>
+                                    <span>{projects.length} Minecraft Mods.</span>
                                 </li>
                                 <li className="flex gap-2 items-center">
                                     <Star />
@@ -48,9 +66,10 @@ export default function Home(): ReactNode {
                                     <span>Amazing Discord Support.</span>
                                 </li>
                             </ul>
-                            <Anchor href="/#projects" className="w-max">
-                                View Projects
-                            </Anchor>
+                            <div className="flex flex-wrap items-center gap-6">
+                                <Anchor href="/#projects" className="w-max">View Projects</Anchor>
+                                <Anchor href="/docs/daqem" className="w-max">Browse the wiki</Anchor>
+                            </div>
                         </div>
                         <div className="hidden lg:block">
                             <img

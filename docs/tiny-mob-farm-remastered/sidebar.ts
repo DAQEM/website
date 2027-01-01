@@ -5,83 +5,49 @@ const sidebar: SidebarsConfig = {
         {
             type: "doc",
             id: "index",
-            label: "Tiny Mob Farm",
+            label: "Overview"
         },
         {
             type: "category",
-            label: "🚀 Getting Started",
+            label: "Getting started",
             collapsed: false,
             items: [
-                {
-                    type: "doc",
-                    id: "wiki/getting-started/installation",
-                    label: "Installation",
-                },
-                {
-                    type: "doc",
-                    id: "wiki/getting-started/quick-start",
-                    label: "Quick Start Guide",
-                },
-                {
-                    type: "doc",
-                    id: "wiki/configuration/index",
-                    label: "Configuration",
-                },
-            ],
+                "wiki/getting-started/installation",
+                "wiki/getting-started/quick-start"
+            ]
         },
         {
             type: "category",
-            label: "🧩 Core Mechanics / Features",
+            label: "Guides",
             collapsed: false,
             items: [
-                {
-                    type: "category",
-                    label: "Items & Tools",
-                    collapsed: true,
-                    items: [
-                        {
-                            type: "doc",
-                            id: "wiki/items/lasso",
-                            label: "The Lasso",
-                        },
-                    ],
-                },
-                {
-                    type: "category",
-                    label: "Farms & Mechanics",
-                    collapsed: true,
-                    items: [
-                        {
-                            type: "doc",
-                            id: "wiki/blocks/farm-tiers",
-                            label: "Farm Tiers",
-                        },
-                        {
-                            type: "doc",
-                            id: "wiki/blocks/automation",
-                            label: "Automation & Redstone",
-                        },
-                    ],
-                },
-            ],
+                "wiki/items/lasso",
+                "wiki/blocks/farm-tiers",
+                "wiki/blocks/automation"
+            ]
         },
         {
             type: "category",
-            label: "🛠️ Development / API",
+            label: "Reference",
             collapsed: false,
             items: [
-                {
-                    type: "doc",
-                    id: "wiki/gradle-setup",
-                    label: "Gradle Setup",
-                },
-            ],
+                "wiki/configuration/index"
+            ]
+        },
+        {
+            type: "category",
+            label: "Development",
+            collapsed: false,
+            items: [
+                "wiki/gradle-setup",
+                "wiki/development/api"
+            ]
         },
         {
             type: "link",
-            label: "🆘 Support",
-            href: "/docs/daqem/wiki/support/",
-        },
+            label: "Support",
+            href: "/docs/daqem/wiki/support"
+        }
     ],
 };
 

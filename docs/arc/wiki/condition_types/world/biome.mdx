@@ -2,46 +2,32 @@
 title: Biome
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:biome` condition type checks if the player is in one of the specified biomes.
+`arc:biome` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Checks the player’s current biome against a list of IDs or tags. Include the `#` on biome tags.
 
-<ConditionParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `biomes` | ID list or tags | Required |
 
 ## Example
 
-The following example gives regeneration when standing in a desert.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/desert_regen.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_walk",
-    "conditions": [
-        {
-            "type": "arc:biome",
-            "biomes": [
-                "minecraft:desert"
-            ]
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:effect",
-            "effect": {
-                "id": "minecraft:regeneration",
-                "duration": 20
-            }
-        }
-    ]
+  "type": "arc:biome",
+  "biomes": [
+    "minecraft:desert",
+    "#minecraft:is_badlands"
+  ]
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

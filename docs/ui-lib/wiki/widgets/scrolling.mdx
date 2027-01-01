@@ -1,107 +1,27 @@
 ---
-title: Scroll Containers
-description: Viewports for displaying large lists of content.
+title: "Scroll containers"
+description: "Build a vertical list or a pannable area containing interactive children."
 ---
 
-import Admonition from '@theme/Admonition';
-
-Scroll Containers are specialized widgets that act as a viewport. They render content that is larger than their own bounds and allow the user to pan around using scrollbars or mouse drag.
-
-## `ScrollContainerWidget`
-
-The standard container. Supports **Vertical Scrolling** only.
-
-**Constructor:**
-```java
-// width, height, contentSpacing
-new ScrollContainerWidget(int width, int height, int contentSpacing);
-```
-
-### How to use
-1.  **Add Components:** You add `IComponent` objects to it.
-2.  **Automatic Layout:** The container stacks these components vertically based on their height and the `contentSpacing`.
-3.  **Scroll:** If the total height exceeds the container height, a scrollbar appears.
+`ScrollContainerWidget` stacks components in insertion order. Its constructor takes viewport width, height and optional spacing. Wrap each group of widgets in a component with the height you want the row to occupy.
 
 ```java
-ScrollContainerWidget list = new ScrollContainerWidget(200, 100, 5);
-
-for (int i = 0; i < 20; i++) {
-    // Add components at (0, 0). The container handles the Y offset automatically.
-    list.addComponent(new TextComponent(0, 0, Component.literal("Item " + i)));
+var list = new ScrollContainerWidget(168, 96, 4);
+for (int i = 1; i <= 12; i++) {
+    var row = new EmptyComponent(0, 0, 150, 20);
+    row.addComponent(new TextComponent(4, 5, Component.literal("Entry " + i)));
+    list.addComponent(row);
 }
-
-this.addWidget(list);
+list.setPosition(12, 12);
+addWidget(list);
 ```
 
----
+The container sets each child's Y coordinate while it draws. Calling `list.addWidget(...)` directly throws an exception. Use `row.addWidget(...)` instead.
 
-## `ScrollContainer2DWidget`
+## Scrolling on both axes
 
-An advanced container that supports **Bidirectional Scrolling** (Vertical and Horizontal). This is ideal for node editors, skill trees, or large map displays.
+For content wider than the viewport, use `ScrollContainer2DWidget`. Supply a wide component and add children at local coordinates within it. Use `horizontalScrollAmount()` and `setHorizontalScrollAmount(...)` to read and restore the horizontal offset.
 
-**Constructor:**
-```java
-// width, height, contentSpacing
-new ScrollContainer2DWidget(int width, int height, int contentSpacing);
-```
+Both containers offer wheel input to the hovered child first. A [number field](/projects/ui-lib/wiki/widgets/input) may consume the scroll. Test from an empty part of the row and near the scrollbar as well.
 
-### Features
-*   **Dual Scrollbars:** Renders horizontal and vertical scrollbars only when needed.
-*   **Mouse Drag:** Users can click and drag the background to pan (if components inside capture the click, dragging won't start).
-*   **Mouse Wheel:** Scrolls vertically by default. (Shift+Scroll for horizontal is not standard behavior here, usually handled via drag).
-
-### Adding Content
-Unlike the vertical container, the 2D container **does not** automatically stack items. You must define the X/Y coordinates of your components relative to the container's origin (0,0).
-
-```java
-ScrollContainer2DWidget map = new ScrollContainer2DWidget(300, 200);
-
-// Add a component at a specific position on the virtual canvas
-TextComponent label = new TextComponent(0, 0, Component.literal("Start"));
-label.setX(500); // Far to the right
-label.setY(500); // Far down
-
-map.addComponent(label);
-```
-
-The container calculates the "Content Width" and "Content Height" by finding the furthest component edge.
-
----
-
-## Technical Constraints
-
-<Admonition type="danger" title="Do not add Widgets directly!">
-    You generally **cannot** add an `IWidget` (like a Button) directly to a Scroll Container via `addWidget()`.
-    
-    **Why?**
-    Scroll Containers rely on the `IComponent.setY(...)` method to move elements up and down during rendering. Widgets do not have this relative positioning logic exposed in the same way.
-    
-    **The Solution:**
-    Wrap your widgets inside an `AbstractComponent`.
-</Admonition>
-
-### The Wrapper Pattern
-
-If you need a list of buttons, create a `Component` that holds the button.
-
-```java
-public class ButtonWrapper extends AbstractComponent {
-    public ButtonWrapper(Component label, OnPress action) {
-        super(0, 0, 100, 20); // Define size
-        
-        // Add the widget to this component
-        ButtonWidget btn = new ButtonWidget(0, 0, 100, 20, label, action);
-        this.addWidget(btn);
-    }
-    
-    @Override
-    public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick, int parentWidth, int parentHeight) {
-        // We don't need to render anything ourselves, the button widget handles it.
-        // But we MUST override this to ensure children render.
-        super.render(guiGraphics, mouseX, mouseY, partialTick, parentWidth, parentHeight);
-    }
-}
-
-// Usage
-scrollContainer.addComponent(new ButtonWrapper(Component.literal("Click Me"), ...));
-```
+For thousands of similar rows, [VirtualList](/projects/ui-lib/wiki/widgets/pickers) draws only the visible range.

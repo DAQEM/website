@@ -1,41 +1,25 @@
 ---
-title: Is Blasting Recipe
+title: Is blasting recipe
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:is_blasting_recipe` condition type checks if a recipe is specifically for a blast furnace.
+`arc:is_blasting_recipe` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Matches a blasting recipe or a cooking recipe with a corresponding blasting recipe. Use with [Smelt item](/projects/arc/wiki/action_types/items/on_smelt_item) to filter outputs.
 
-<ConditionParameterTable />
+This condition takes no extra fields.
 
 ## Example
 
-The following example will give the player a piece of coal every time they smelt an item in a blast furnace.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/coal_for_blasting.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_smelt_item",
-    "conditions": [
-        {
-            "type": "arc:is_blasting_recipe"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:item",
-            "item": { "id": "minecraft:coal" }
-        }
-    ]
+  "type": "arc:is_blasting_recipe"
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

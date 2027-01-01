@@ -1,46 +1,33 @@
 ---
-title: Entity Types
+title: Entity types
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:entity_types` condition type checks if an entity is one of several specified types.
+`arc:entity_types` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Accepts any listed entity ID or entity type tag. Include the `#` on tags. Arc 23.4.1 checks tag membership, so a single entry can cover the undead family.
 
-<ConditionParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `entity_types` | ID list or tags | Required |
 
 ## Example
 
-The following example will reward the player with a bone for killing any skeleton-type mob.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/bone_from_skeletons.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_kill_entity",
-    "conditions": [
-        {
-            "type": "arc:entity_types",
-            "entity_types": [
-                "minecraft:skeleton",
-                "minecraft:stray",
-                "minecraft:wither_skeleton"
-            ]
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:item",
-            "item": { "id": "minecraft:bone" }
-        }
-    ]
+  "type": "arc:entity_types",
+  "entity_types": [
+    "#minecraft:undead",
+    "minecraft:creeper"
+  ]
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

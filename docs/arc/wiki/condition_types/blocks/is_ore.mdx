@@ -1,41 +1,25 @@
 ---
-title: Is Ore
+title: Is ore
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:is_ore` condition type checks if a block is considered an ore. This includes blocks in the `forge:ores` and `c:ores` tags, as well as `minecraft:ancient_debris` and blocks that drop experience.
+`arc:is_ore` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Accepts blocks tagged `c:ores` or `forge:ores`, redstone ore, ancient debris and experience-dropping blocks other than sculk. For a strict allowlist, use [Blocks](/projects/arc/wiki/condition_types/blocks/blocks).
 
-<ConditionParameterTable />
+This condition takes no extra fields.
 
 ## Example
 
-The following example doubles the experience dropped when a player breaks any ore.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/double_ore_xp.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_break_block",
-    "conditions": [
-        {
-            "type": "arc:is_ore"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:exp_multiplier",
-            "multiplier": 2
-        }
-    ]
+  "type": "arc:is_ore"
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

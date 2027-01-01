@@ -1,42 +1,30 @@
 ---
-title: Destroy Speed Multiplier
+title: Destroy speed multiplier
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/rewards/action-type-list";
-import RewardParameterTable from "@site/src/components/wiki/arc/rewards/reward-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:destroy_speed_multiplier` reward type modifies the speed at which a player breaks a block.
+`arc:destroy_speed_multiplier` · [Reward types](/projects/arc/wiki/reward_types)
 
-## Parameters
+Scales mining speed during the destroy speed calculation. A factor of two doubles speed, while 0.5 halves it. Put material or tool restrictions in the action’s conditions.
 
-<RewardParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `multiplier` | [Number provider](/projects/arc/wiki/number-providers) | `1.0` |
 
 ## Example
 
-The following example will make the player break obsidian five times faster.
+Use this object in the `rewards` array of [an action](/projects/arc/wiki/actions). See [common reward fields](/projects/arc/wiki/reward_types) for `chance` and `priority`.
 
-```json title="data/my_datapack/arc/fast_obsidian.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_get_destroy_speed",
-    "conditions": [
-        {
-            "type": "arc:block",
-            "block": "minecraft:obsidian"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:destroy_speed_multiplier",
-            "multiplier": 5.0
-        }
-    ]
+  "type": "arc:destroy_speed_multiplier",
+  "multiplier": 2
 }
-
-## Compatible Action Types
-
-<CompatibleActionTypes />
 ```
+
+## Related actions
+
+<CompatibleTypes />

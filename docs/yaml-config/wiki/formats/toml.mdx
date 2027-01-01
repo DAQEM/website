@@ -1,57 +1,21 @@
-# TOML Format
+---
+title: "TOML"
+description: "Use TOML tables and arrays in a registered configuration."
+---
 
-**Extension:** `.toml`
-**Library:** [NightConfig](https://github.com/TheElectronWill/Night-Config)
-
-TOML (Tom's Obvious, Minimal Language) is widely used in the Minecraft modding ecosystem (particularly by NeoForge and Rust projects). It focuses on unambiguous semantics and is easy to parse.
-
-### Features
-
-*   **Table-Based:** Uses `[headers]` to define sections (tables), making flat structures easy to read.
-*   **Strong Typing:** clear distinction between integers, floats, booleans, strings, and datetime arrays.
-*   **Comments:** Uses `#` for comments.
-*   **Standard:** Highly standardized format with strict parsing rules.
-
-### Implementation
-
-To use TOML, use `ConfigExtension.TOML`.
-
-```java
-import com.daqem.yamlconfig.api.config.ConfigExtension;
-import com.daqem.yamlconfig.impl.config.ConfigBuilder;
-
-ConfigBuilder builder = new ConfigBuilder(
-    "my_mod_id",
-    "common-config",
-    ConfigExtension.TOML // <--- Selects .toml format
-);
-```
-
-### Example Output
+A mod using `ConfigExtension.TOML` creates a `.toml` file. Use a table heading for each group. Keys after a heading belong to that table until the next heading.
 
 ```toml
-# General Mod Settings
-[general]
-# Is the mod enabled?
+[hud]
 enabled = true
-version = "1.0.0"
+title = "001"
+colors = ["blue", "green"]
 
-# World Generation Settings
-[world_gen]
-generate_ores = true
-# Frequency of ore generation (0-100)
-ore_frequency = 15
-
-# Nested tables are represented with dots
-[world_gen.biomes]
-allow_desert = true
-allow_forest = true
-
-# Lists look like standard arrays
-[items]
-starting_gear = ["minecraft:stone_sword", "minecraft:bread"]
+[hud.limits]
+pinned = 4
+visible = 2
 ```
 
-### Considerations
+Here `pinned` belongs to `hud.limits`. Put top-level settings above the first table. Quote a literal key containing a dot if it should stay one key. Use `#` for comments.
 
-TOML is excellent for configurations that have many flat key-value pairs grouped into categories. However, deeply nested structures (e.g., a map inside a map inside a map) can become verbose due to the need for repeated headers like `[a.b.c.d]`.
+Saves rebuild the file from registered entries. Keep a backup of custom notes. See the [config builder](/projects/yaml-config/wiki/developer/config-builder) to choose this format and [file management](/projects/yaml-config/wiki/getting-started/file-management) to check a reload.

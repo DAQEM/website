@@ -10,10 +10,7 @@ import clsx from "clsx";
 import { type ReactNode, useState } from "react";
 
 import { Button } from "@/components/ui/button";
-import Link from "@docusaurus/Link";
-import CurseForge from "@site/src/components/icons/curseforge";
-import GitHub from "@site/src/components/icons/github";
-import Modrinth from "@site/src/components/icons/modrinth";
+import ProjectPicker from "@site/src/components/wiki/ProjectPicker";
 import { projectsBySlug } from "@site/src/lib/projects";
 import styles from "./styles.module.css";
 
@@ -39,12 +36,7 @@ export default function DocSidebarDesktopContent({
 }: Props): ReactNode {
     const showAnnouncementBar = useShowAnnouncementBar();
 
-    const sidebarItem = sidebar[0] as { href?: string };
-    const project = sidebarItem.href
-        ? projectsBySlug[
-              sidebarItem.href.replace("/projects/", "").replace("/", "") ?? ""
-          ]
-        : undefined;
+    const project = projectsBySlug[path.split("/")[2]];
 
     return (
         <div
@@ -57,61 +49,10 @@ export default function DocSidebarDesktopContent({
                 top: "var(--ifm-navbar-height)",
             }}
         >
-            {/* Project Info Header (Static) */}
-            {project && (
-                <div className="p-4 bg-card-background grid grid-cols-[64px_1fr] gap-4 shrink-0">
-                    <Link
-                        href={`/projects/${project.slug}`}
-                        className="size-16"
-                    >
-                        <img
-                            src={`/img/projects/${project.slug}.webp`}
-                            alt={project.name}
-                            className="size-16 rounded-lg"
-                        />
-                    </Link>
-                    <div className="flex flex-col justify-between gap-2">
-                        <Link
-                            href={`/projects/${project.slug}`}
-                            className="no-underline"
-                        >
-                            <h3 className="m-0">{project.name}</h3>
-                        </Link>
-                        <div className="flex flex-wrap gap-2">
-                            {project.curseForgeSlug && (
-                                <Link
-                                    href={`https://www.curseforge.com/minecraft/${project.curseForgeSlug}`}
-                                    className="size-4 flex items-center"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    <CurseForge />
-                                </Link>
-                            )}
-                            {project.modrinthSlug && (
-                                <Link
-                                    href={`https://modrinth.com/${project.modrinthSlug}`}
-                                    className="size-4 flex items-center"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    <Modrinth />
-                                </Link>
-                            )}
-                            {project.githubSlug && (
-                                <Link
-                                    href={`https://github.com/${project.githubSlug}`}
-                                    className="size-4 flex items-center"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    <GitHub />
-                                </Link>
-                            )}
-                        </div>
-                    </div>
-                </div>
-            )}
+            <div className="wiki-picker">
+                <ProjectPicker path={path} />
+                <small>Minecraft 26.4{project && ` · ${project.version}`}</small>
+            </div>
 
             {/* Scrollable Navigation Menu */}
             <nav
@@ -155,10 +96,14 @@ export default function DocSidebarDesktopContent({
                     <a
                         href="https://bisecthosting.com/DAQEM?r=Sidebar"
                         target="_blank"
+                        rel="sponsored noopener noreferrer"
                     >
                         Use code <span>'DAQEM'</span> (25% off)
                     </a>
                 </Button>
+                <p className="text-xs text-gray-400 m-0">
+                    Affiliate partner link — supports DAQEM Studios at no extra cost.
+                </p>
             </div>
         </div>
     );

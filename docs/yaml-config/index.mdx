@@ -1,22 +1,28 @@
 ---
-title: YAML Config
-sidebar_position: 1
+title: "YAML Config"
+description: "Edit Minecraft 26.4 mod settings in game, manage server permissions or register a typed configuration."
 hide_title: true
 ---
-import ProjectHeader from "@site/src/components/projects/project-header"
-import { projectsBySlug } from "@site/src/lib/projects"
+
+import ProjectHeader from "@site/src/components/projects/project-header";
+import { projectsBySlug } from "@site/src/lib/projects";
 
 <ProjectHeader {...projectsBySlug["yaml-config"]} />
 
-**YAML Config** is a powerful, multi-format configuration library for Minecraft mods. It provides a robust backend for handling configuration files and a built-in, user-friendly in-game GUI for editing them.
+YAML Config gives mods a shared settings menu and reads their configuration files. Each mod chooses which settings to expose, where to store them and which format to use.
 
-Designed for both **Fabric** and **NeoForge**, YAML Config abstracts away the complexity of file I/O and networking, allowing developers to focus on adding features to their mods.
+![YAML Config All Configs screen listing client, common and server configurations for loaded mods](/img/screenshots/yaml-config/configs-list.png)
 
-### Key Features
+## Change a setting
 
-*   **Multi-Format Support:** Use YAML, JSON5, TOML, or HOCON for your configuration files.
-*   **In-Game GUI:** Press **F12** to open an automatically generated configuration screen. No extra coding required for UI.
-*   **Automatic Syncing:** Server-side configurations are automatically synced to clients upon joining.
-*   **Rich Entry Types:** Supports everything from basic booleans and integers to complex Lists, Maps, Enums, and Minecraft Registries.
-*   **Validation:** Built-in support for minimum/maximum values, regex patterns, and validity checks.
-*   **Hot-Reloading:** Configs can be reloaded on the fly (depending on specific implementation).
+1. [Install the library](/projects/yaml-config/wiki/getting-started/installation) alongside the mod you want to configure.
+2. Enter a world, close other screens and press [F12](/projects/yaml-config/wiki/getting-started/keybindings).
+3. [Edit and save a value](/projects/yaml-config/wiki/getting-started/using-the-gui) or [edit the file directly](/projects/yaml-config/wiki/getting-started/file-management).
+
+For example, you can change how many pinned quests [Questlines](/projects/questlines) displays without changing anyone else's tracker. Server rules use a [different configuration type](/projects/yaml-config/wiki/developer/config-types).
+
+## Add settings to your mod
+
+[Register a config](/projects/yaml-config/wiki/developer/config-builder) with typed defaults and limits. [React to file edits](/projects/yaml-config/wiki/developer/reloading) or [edit YAML documents with Minecraft codecs](/projects/yaml-config/wiki/developer/documents).
+
+The editor uses [UI Lib](/projects/ui-lib) for controls and [Knot](/projects/knot) for permissions, events and networking. For a gameplay example, explore [Jobs+](/projects/jobsplus).

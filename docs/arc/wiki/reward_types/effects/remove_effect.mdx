@@ -1,41 +1,25 @@
 ---
-title: Remove Effect
+title: Remove effect
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/rewards/action-type-list";
-import RewardParameterTable from "@site/src/components/wiki/arc/rewards/reward-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:remove_effect` reward type removes a specified effect from the player.
+`arc:remove_effect` · [Reward types](/projects/arc/wiki/reward_types)
 
-## Parameters
+Cancels the incoming effect and removes an existing instance of the same type. Filter with [Effect category](/projects/arc/wiki/condition_types/effects/effect_category) or a specific effect to avoid cancelling every effect.
 
-<RewardParameterTable />
+This reward takes no extra fields.
 
 ## Example
 
-The following example will instantly remove any Poison effect the player receives.
+Use this object in the `rewards` array of [an action](/projects/arc/wiki/actions). See [common reward fields](/projects/arc/wiki/reward_types) for `chance` and `priority`.
 
-```json title="data/my_datapack/arc/poison_immunity.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_add_effect",
-    "conditions": [
-        {
-            "type": "arc:effect",
-            "effect": "minecraft:poison"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:remove_effect"
-        }
-    ]
+  "type": "arc:remove_effect"
 }
-
-## Compatible Action Types
-
-<CompatibleActionTypes />
 ```
+
+## Related actions
+
+<CompatibleTypes />

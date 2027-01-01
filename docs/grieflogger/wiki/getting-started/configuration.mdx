@@ -1,69 +1,41 @@
 ---
 title: "Configuration"
-description: "Learn how to configure GriefLogger for optimal performance and database management."
+description: "Tune database writes, language and page size for GriefLogger."
 ---
 
-GriefLogger's configuration allows you to manage its database connection, performance, and general settings.
+Edit `config/grieflogger/grieflogger-server.yaml` on the server. [YAML Config](/projects/yaml-config/wiki/getting-started/file-management) creates the file on first launch. Stop the server before changing storage, then restart and verify the database connection.
 
-## Locating the Config File
+## Default settings
 
-After running the server with GriefLogger for the first time, a configuration file will be generated at:
+```yaml
+database:
+  useMysql: false
+  mysqlHost: localhost
+  mysqlPort: 3306
+  mysqlDatabase: database
+  mysqlUsername: username
+  mysqlPassword: password
+  mysqlTimeout: 5000
+  useIndexes: true
+general:
+  maxPageSize: 10
+server:
+  language: en_us
+queue:
+  queueFrequency: 20
+hello:
+  helloFrequency: 600
+```
 
-`config/grieflogger/grieflogger-server.yml`
+## Tune the logger
 
-You can edit this file with any text editor. Remember to restart your server for any changes to take effect.
+| Setting | Range | Effect |
+| --- | --- | --- |
+| `database.useMysql` | Boolean | Select [MySQL](../database/mysql.mdx) when true, [SQLite](../database/sqlite.mdx) when false. |
+| `database.useIndexes` | Boolean | Request coordinate indexes during startup to help searches. Turning this off leaves existing indexes in place. |
+| `general.maxPageSize` | 1–100 | Entries per [page](../inspecting-lookup/pages.mdx). |
+| `server.language` | `en_us`, `nl_nl`, `zh_tw` | Server messages and [time abbreviations](../inspecting-lookup/filters/time-filter.mdx). |
+| `queue.queueFrequency` | 1–100 ticks | How often the server checks for pending writes. The default is about one second at 20 TPS. |
+| `hello.helloFrequency` | 1–1,000 ticks | Database heartbeat and additional queue flush. The scheduler divides by 20, rounds down and waits at least one second. |
 
-## Configuration Options
-
-Here are all the available options in `grieflogger-server.yml`, organized by section.
-
-### Database
-
-This section controls how GriefLogger connects to its database. By default, it uses a local SQLite database, which requires no setup. For larger servers, MySQL/MariaDB is recommended for better performance.
-
-| Key             | Type    | Default       | Description                                                                                                                      |
-| --------------- | ------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `useMysql`      | Boolean | `false`       | Set to `true` to use a MySQL/MariaDB database instead of SQLite.                                                                 |
-| `mysqlHost`     | String  | `"localhost"` | The IP address or hostname of your MySQL server.                                                                                 |
-| `mysqlPort`     | Integer | `3306`        | The port your MySQL server is running on.                                                                                        |
-| `mysqlDatabase` | String  | `"database"`  | The name of the database GriefLogger should use.                                                                                 |
-| `mysqlUsername` | String  | `"username"`  | The username for the MySQL database connection.                                                                                  |
-| `mysqlPassword` | String  | `"password"`  | The password for the MySQL database connection.                                                                                  |
-| `mysqlTimeout`  | Integer | `5000`        | The connection timeout in milliseconds.                                                                                          |
-| `useIndexes`    | Boolean | `true`        | Creates database indexes to significantly speed up lookup and inspection queries. It is highly recommended to keep this enabled. |
-
-:::info
-When `useMysql` is `false`, GriefLogger will automatically create and use a `database.db` file in the `config/grieflogger/` directory. All other `mysql*` settings are ignored in this case.
-:::
-
-### General
-
-General settings for the mod.
-
-| Key           | Type    | Default | Description                                                                                                          |
-| ------------- | ------- | ------- | -------------------------------------------------------------------------------------------------------------------- |
-| `maxPageSize` | Integer | `10`    | The maximum number of log entries to display on a single page when using the `/gl lookup` or `/gl inspect` commands. |
-
-### Server
-
-Settings related to server-side behavior.
-
-| Key                  | Type    | Default | Description                                                                                                                                                                                             |
-| -------------------- | ------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `serverSideOnlyMode` | Boolean | `true`  | This mode ensures that all text components sent by the mod are processed server-side. It prevents issues for vanilla clients who do not have the mod installed. It is recommended to keep this enabled. |
-
-### Queue
-
-Performance settings for the database query queue.
-
-| Key              | Type    | Default | Description                                                                                                                                                                                           |
-| ---------------- | ------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `queueFrequency` | Integer | `20`    | How often (in ticks) the mod sends batches of logged data to the database. `20` ticks is equal to 1 second. Lowering this value writes to the database more frequently, which may impact performance. |
-
-### Hello
-
-Settings for maintaining the database connection.
-
-| Key              | Type    | Default | Description                                                                                                                                                             |
-| ---------------- | ------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `helloFrequency` | Integer | `600`   | How often (in ticks) a "hello" packet is sent to the database to keep the connection alive. This is primarily for preventing MySQL timeouts. `600` ticks is 30 seconds. |
+For a busy server, narrow [lookups](../inspecting-lookup/lookup-command.mdx) before increasing the page size. If new records take time to appear, allow for the queue interval and check the log for write errors.

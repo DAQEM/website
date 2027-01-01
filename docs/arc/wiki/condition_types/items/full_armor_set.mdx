@@ -1,47 +1,37 @@
 ---
-title: Full Armor Set
+title: Full armor set
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:full_armor_set` condition type checks if the player is wearing a specific set of armor in all four slots.
+`arc:full_armor_set` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Requires helmet, chest, leg and boot slots to be filled. Every listed item must occur among those four slots. List all four pieces to require a particular set.
 
-<ConditionParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `items` | [Item](/projects/arc/wiki/json_formats#items) list | Required |
+| `check_components` | `none`, `contains`, `exact` | `exact` |
 
 ## Example
 
-The following example grants resistance when wearing full iron armor.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/iron_resistance.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_get_hurt",
-    "conditions": [
-        {
-            "type": "arc:full_armor_set",
-            "items": [
-                "minecraft:iron_helmet",
-                "minecraft:iron_chestplate",
-                "minecraft:iron_leggings",
-                "minecraft:iron_boots"
-            ]
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:damage_multiplier",
-            "multiplier": 0.5
-        }
-    ]
+  "type": "arc:full_armor_set",
+  "items": [
+    "minecraft:iron_helmet",
+    "minecraft:iron_chestplate",
+    "minecraft:iron_leggings",
+    "minecraft:iron_boots"
+  ],
+  "check_components": "none"
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

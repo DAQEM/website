@@ -1,46 +1,25 @@
-# Config Types & Networking
+---
+title: "Config types and sync"
+description: "Choose where values live, who may edit them and when clients receive updates."
+---
 
-The `ConfigType` enum determines where your config file lives, how it behaves in a multiplayer environment, and whether it automatically synchronizes.
+The `ConfigType` passed to the [builder](/projects/yaml-config/wiki/developer/config-builder) determines the owner of the file.
 
-### 1. `ConfigType.CLIENT`
+| Type | Example | Behavior |
+| --- | --- | --- |
+| `CLIENT` | HUD opacity | Registered in client code. Saves locally and reloads on the client thread. |
+| `COMMON` | A limit shown in a screen and enforced by the server | Register on both sides. The server sends syncable values on join and after accepted changes. |
+| `SERVER` | A server-only command policy | Owned by the server. Authorized users can open it in the server editor. |
 
-**File Location:** `config/` folder on the client.
+For a common config, use identical mod IDs, names, entry paths and value types on each side. The client restores local values on disconnect. A local common file remains eligible for client-side reload only when no integrated server is running and no remote server has synchronized it.
 
-**Behavior:**
-*   Loaded only on the physical client.
-*   Changes made in the GUI are saved immediately to disk.
+## Omit a value from normal synchronization
 
-**NO networking.** The server knows nothing about this config.
+```java
+var builder = new ConfigBuilder("example", "example-common", ConfigType.COMMON);
+var radius = builder.defineInteger("radius", 8, 1, 64);
+var debug = builder.defineBoolean("debug", false).dontSync();
+var config = builder.build();
+```
 
-**Best For:** Rendering settings, GUI positioning, debug overlays, sound volumes.
-
-### 2. `ConfigType.COMMON`
-
-**File Location:** `config/` folder on both Client and Server.
-
-**Behavior:**
-*  **Server Authority:** The server's file is the source of truth.
-*  **Auto-Sync:** When a player joins, the server sends its values to the client via `ClientboundSyncConfigPacket`.
-*  **Client Override:** While connected to a server, the client's local file values are ignored in memory (but the file on disk is not overwritten). The client uses the server's values.
-*  **Editing:** If a player edits this in the GUI:
-    *   If Singleplayer: Saves to disk and updates immediately.
-    *   If Multiplayer (and Operator): Sends a `ServerboundSaveConfigPacket`. The server updates its file, and re-syncs all other players.
-    *   If Multiplayer (not Operator): Editing is disabled.
-
-**Best For:** Gameplay mechanics, recipe definitions, biome generation weights.
-
-### 3. `ConfigType.SERVER`
-
-**File Location:** `config/` folder on the Server (or Singleplayer internal server).
-
-**Behavior:**
-*   Never sent to the client.
-*   Can be edited via GUI by Operators, but the client doesn't hold a copy of the logic.
-
-**Best For:** Database passwords, discord bot tokens, sensitive admin settings, server-side only logic (like chunk loading rates).
-
-### Networking Implementation Details
-
-YAML Config handles the networking automatically.
-
-1.  **On Player Join:** The `PlayerJoinEvent` triggers. It iterates over all registered `COMMON` configs and sends a synchronization packet to the joining player.
+`dontSync()` excludes the entry from the ordinary common sync packet. Authorized editors can still request the configuration. Keep secrets outside editor-accessible files. See [server permissions](/projects/yaml-config/wiki/getting-started/using-the-gui) and [reload behavior](/projects/yaml-config/wiki/developer/reloading).

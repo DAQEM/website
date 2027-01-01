@@ -1,0 +1,62 @@
+---
+title: "Configuration"
+---
+
+Questlines uses [YAML Config](/projects/yaml-config) for both server and client settings. Edit the YAML files directly or open the in-game [config screen](/projects/yaml-config/wiki/getting-started/using-the-gui). Client changes apply immediately on save.
+
+## Server configuration
+
+Stored in `config/questlines/questlines-server.yaml`.
+
+| Section | Key | Default | Effect |
+| --- | --- | --- | --- |
+| `book` | `give_on_first_join` | `false` | Give new players a `questlines:quest_book` item on first join. |
+| `book` | `keep_on_death` | `true` | Keep the Quest Book item in inventory on death. |
+| `editor` | `enabled` | `true` | Allow the in-game editor and playtest mode. Set to `false` in shipped modpacks to lock editing for everyone, including operators and singleplayer owners. |
+| `engine` | `state_check_interval_ticks` | `20` | Tick interval (`1`–`200`) for re-checking state and `condition` objectives per player. |
+| `rewards` | `use_reward_inbox` | `true` | Send overflow item rewards to the Reward Inbox instead of dropping them on the ground. |
+| `reward_crates` | `enabled` | `true` | Enable Reward Crates. When `false`, `crate` rewards roll their table immediately and crates cannot be opened. |
+| `reward_crates` | `mob_drops` | `true` | Allow reward tables with `crate_drops` to drop crates from mobs killed by players. |
+| `teams` | `provider` | `"auto"` | Team provider for `scope: team` quests: `auto`, `party`, `scoreboard`, `opac`, a custom provider name, or `none`. |
+| `teams` | `join_policy` | `"highest"` | Merge rule when joining a team: `highest`, `team` or `player`. |
+| `teams` | `leave_policy` | `"personal"` | Progress kept when leaving a team: `personal` or `copy`. |
+| `blocks` | `quest_board`, `submission_station`, `quest_display`, `quest_barrier`, `quest_detector` | `true` | Enable or disable each [world block](/projects/questlines/wiki/world-blocks). Disabled blocks keep their saved settings in the world but do nothing; disabled barriers remain solid except for players with `questlines.barrier.bypass`. |
+| `stats` | `collect` | `true` | Record per-quest completion rates and unlock-to-complete times for the editor stats overlay and `/questlines stats`. |
+
+## Client configuration
+
+Stored in `config/questlines/questlines-client.yaml`.
+
+| Section | Key | Default | Effect |
+| --- | --- | --- | --- |
+| `hud` | `enabled` | `true` | Show the pinned quests tracker HUD. |
+| `hud` | `anchor` | `TOP_RIGHT` | Screen anchor (`TOP_LEFT`, `TOP_CENTER`, `TOP_RIGHT`, `CENTER_LEFT`, `CENTER`, `CENTER_RIGHT`, `BOTTOM_LEFT`, `BOTTOM_CENTER`, `BOTTOM_RIGHT`). |
+| `hud` | `x_offset`, `y_offset` | `4`, `4` | Pixel offset (`-2000`–`2000`) from the anchor. |
+| `hud` | `scale` | `1.0` | Tracker scale (`0.25`–`4.0`). |
+| `hud` | `background_opacity` | `0.56` | Tracker background opacity (`0.0`–`1.0`). |
+| `hud` | `max_quests` | `4` | Maximum pinned quests shown (`1`–`20`). |
+| `hud` | `show_objectives`, `show_claimable`, `auto_track` | `true` | Show objective lines, keep claimable quests visible, and auto-track recent progress. |
+| `notifications` | `completed_toast`, `unlocked_toast`, `claim_sound`, `progress_actionbar`, `questline_complete_card` | `true` | Toggle toasts, claim sound, hotbar action-bar updates and questline completion cards. |
+| `notifications` | `completed_chat` | `false` | Post a clickable completion message in chat. |
+| `pause_menu` | `quests_button` | `true` | Show the Quests button on the pause screen. |
+| `book` | `show_minimap` | `true` | Show the canvas minimap when a questline extends off screen. |
+| `book` | `theme` | `""` | Override theme ID (`questlines:parchment`, `questlines:dark`, `questlines:vanilla`, `questlines:high_contrast`). Empty uses the pack default. |
+| `accessibility` | `text_scale` | `1.0` | Scale (`0.5`–`2.0`) for quest detail text, list view and HUD independent of GUI scale. |
+| `recipe_viewer` | `quest_rewards_category` | `true` | Show a **Quest rewards** category in JEI or REI (takes effect on recipe reload). |
+
+![Questlines built-in themes: Parchment, Dark, Classic and High Contrast](/img/screenshots/questlines/themes_showcase.png)
+
+## Key bindings
+
+Rebind every shortcut under **Options > Controls > Key Binds > Questlines**. Because vanilla key bindings do not store modifier keys on both loaders, each shortcut's modifier (`NONE`, `ALT`, `CTRL`, `SHIFT`) lives in the `keys` section of `questlines-client.yaml`.
+
+| Shortcut | Default | Shortcut | Default |
+| --- | --- | --- | --- |
+| Open quest book | `K` | Themes | `T` |
+| Fit questline | `F` | History back / forward | `Alt+Left` / `Alt+Right` |
+| Next available quest | `N` | Navigate graph | Arrow keys, `Enter` |
+| Home page | `H` | Editor undo / redo | `Ctrl+Z` / `Ctrl+Y` |
+| Toggle list view | `L` | Editor publish | `Ctrl+S` |
+| Toggle minimap | `M` | Editor duplicate / delete | `Ctrl+D` / `Delete` |
+| Open recipe viewer | `R` | Editor generate / templates | `Ctrl+G` / `Ctrl+T` |
+| Search canvas | `/` | Editor find / stats overlay | `Ctrl+F` / `Ctrl+I` |

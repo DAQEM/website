@@ -1,41 +1,30 @@
 ---
-title: Pull Entity
+title: Pull entity
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/rewards/action-type-list";
-import RewardParameterTable from "@site/src/components/wiki/arc/rewards/reward-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:pull_entity` reward type pulls the target entity towards the player.
+`arc:pull_entity` · [Reward types](/projects/arc/wiki/reward_types)
 
-## Parameters
+Moves the event entity toward the actor. Start with a low force and test on a living target.
 
-<RewardParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `force` | [Number provider](/projects/arc/wiki/number-providers) | `1.0` |
 
 ## Example
 
-The following example pulls enemies closer when hitting them while sneaking.
+Use this object in the `rewards` array of [an action](/projects/arc/wiki/actions). See [common reward fields](/projects/arc/wiki/reward_types) for `chance` and `priority`.
 
-```json title="data/my_datapack/arc/magnet_strike.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_hurt_entity",
-    "conditions": [
-        {
-            "type": "arc:is_sneaking"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:pull_entity",
-            "force": 0.5
-        }
-    ]
+  "type": "arc:pull_entity",
+  "force": 0.5
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

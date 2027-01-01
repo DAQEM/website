@@ -5,177 +5,98 @@ const sidebar: SidebarsConfig = {
         {
             type: "doc",
             id: "index",
-            label: "GriefLogger",
+            label: "Overview"
         },
         {
             type: "category",
-            label: "🚀 Getting Started",
+            label: "Getting started",
             collapsed: false,
-            link: { type: "doc", id: "wiki/getting-started/index" },
+            link: {
+                type: "doc",
+                id: "wiki/getting-started/index"
+            },
             items: [
-                {
-                    type: "doc",
-                    id: "wiki/getting-started/installation",
-                    label: "Installation",
-                },
-                {
-                    type: "doc",
-                    id: "wiki/getting-started/configuration",
-                    label: "Configuration",
-                },
-            ],
+                "wiki/getting-started/installation",
+                "wiki/getting-started/configuration"
+            ]
         },
         {
             type: "category",
-            label: "🧩 Core Mechanics / Features",
+            label: "Investigations",
             collapsed: false,
+            link: {
+                type: "doc",
+                id: "wiki/inspecting-lookup/index"
+            },
             items: [
+                "wiki/inspecting-lookup/inspect-command",
+                "wiki/inspecting-lookup/lookup-command",
+                "wiki/inspecting-lookup/pages",
                 {
                     type: "category",
-                    label: "Player Actions",
-                    collapsed: true,
+                    label: "Filters",
+                    collapsed: false,
                     link: {
                         type: "doc",
-                        id: "wiki/player-actions/index",
+                        id: "wiki/inspecting-lookup/filters/index"
                     },
                     items: [
-                        {
-                            type: "doc",
-                            id: "wiki/player-actions/block-interactions",
-                            label: "Block Interactions",
-                        },
-                        {
-                            type: "doc",
-                            id: "wiki/player-actions/item-usage",
-                            label: "Item Usage",
-                        },
-                        {
-                            type: "doc",
-                            id: "wiki/player-actions/player-sessions",
-                            label: "Player Sessions",
-                        },
-                        {
-                            type: "doc",
-                            id: "wiki/player-actions/chat-commands",
-                            label: "Chat & Commands",
-                        },
-                    ],
-                },
-                {
-                    type: "category",
-                    label: "Inspecting & Lookup",
-                    collapsed: true,
-                    link: {
-                        type: "doc",
-                        id: "wiki/inspecting-lookup/index",
-                    },
-                    items: [
-                        {
-                            type: "doc",
-                            id: "wiki/inspecting-lookup/inspect-command",
-                            label: "Inspect Command",
-                        },
-                        {
-                            type: "doc",
-                            id: "wiki/inspecting-lookup/lookup-command",
-                            label: "Lookup Command",
-                        },
-                        {
-                            type: "category",
-                            label: "Filters",
-                            collapsed: true,
-                            link: {
-                                type: "doc",
-                                id: "wiki/inspecting-lookup/filters/index",
-                            },
-                            items: [
-                                {
-                                    type: "doc",
-                                    id: "wiki/inspecting-lookup/filters/action-filter",
-                                    label: "Action Filter",
-                                },
-                                {
-                                    type: "doc",
-                                    id: "wiki/inspecting-lookup/filters/exclude-filter",
-                                    label: "Exclude Filter",
-                                },
-                                {
-                                    type: "doc",
-                                    id: "wiki/inspecting-lookup/filters/include-filter",
-                                    label: "Include Filter",
-                                },
-                                {
-                                    type: "doc",
-                                    id: "wiki/inspecting-lookup/filters/radius-filter",
-                                    label: "Radius Filter",
-                                },
-                                {
-                                    type: "doc",
-                                    id: "wiki/inspecting-lookup/filters/time-filter",
-                                    label: "Time Filter",
-                                },
-                                {
-                                    type: "doc",
-                                    id: "wiki/inspecting-lookup/filters/user-filter",
-                                    label: "User Filter",
-                                },
-                            ],
-                        },
-                        {
-                            type: "doc",
-                            id: "wiki/inspecting-lookup/pages",
-                            label: "Pages",
-                        },
-                    ],
-                },
-                {
-                    type: "category",
-                    label: "Database",
-                    collapsed: true,
-                    link: { type: "doc", id: "wiki/database/index" },
-                    items: [
-                        {
-                            type: "doc",
-                            id: "wiki/database/sqlite",
-                            label: "SQLite",
-                        },
-                        {
-                            type: "doc",
-                            id: "wiki/database/mysql",
-                            label: "MySQL / MariaDB",
-                        },
-                    ],
-                },
-            ],
+                        "wiki/inspecting-lookup/filters/action-filter",
+                        "wiki/inspecting-lookup/filters/user-filter",
+                        "wiki/inspecting-lookup/filters/radius-filter",
+                        "wiki/inspecting-lookup/filters/time-filter",
+                        "wiki/inspecting-lookup/filters/include-filter",
+                        "wiki/inspecting-lookup/filters/exclude-filter"
+                    ]
+                }
+            ]
         },
         {
             type: "category",
-            label: "🛠️ Development / API",
+            label: "Recorded actions",
             collapsed: false,
-            link: { type: "doc", id: "wiki/development/index" },
+            link: {
+                type: "doc",
+                id: "wiki/player-actions/index"
+            },
             items: [
-                {
-                    type: "doc",
-                    id: "wiki/gradle-setup",
-                    label: "Gradle Setup",
-                },
-                {
-                    type: "link",
-                    href: "/docs/daqem/wiki/development/contributing",
-                    label: "Contributing",
-                },
-                {
-                    type: "doc",
-                    id: "wiki/development/api",
-                    label: "API",
-                },
-            ],
+                "wiki/player-actions/block-interactions",
+                "wiki/player-actions/item-usage",
+                "wiki/player-actions/player-sessions",
+                "wiki/player-actions/chat-commands"
+            ]
+        },
+        {
+            type: "category",
+            label: "Database",
+            collapsed: false,
+            link: {
+                type: "doc",
+                id: "wiki/database/index"
+            },
+            items: [
+                "wiki/database/sqlite",
+                "wiki/database/mysql"
+            ]
+        },
+        {
+            type: "category",
+            label: "Development",
+            collapsed: false,
+            link: {
+                type: "doc",
+                id: "wiki/development/index"
+            },
+            items: [
+                "wiki/gradle-setup",
+                "wiki/development/api"
+            ]
         },
         {
             type: "link",
-            label: "🆘 Support",
-            href: "/docs/daqem/wiki/support/",
-        },
+            label: "Support",
+            href: "/docs/daqem/wiki/support"
+        }
     ],
 };
 

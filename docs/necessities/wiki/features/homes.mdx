@@ -1,26 +1,25 @@
 ---
-title: Homes System
+title: "Homes"
+description: "Save and replace private destinations or change home limits with permission nodes."
 ---
 
-The Homes system allows players to save locations and teleport back to them later.
+A home belongs to one player. For a shared destination, create a [warp](./warps.mdx).
 
-## Commands
+## Save a base and a mine
 
-*   **/sethome [name]**: Saves your current location. If no name is provided, it defaults to "home".
-*   **/home [name]**: Teleports you to the saved home.
-*   **/delhome [name]**: Deletes a saved home.
+1. At your base, stand where you want to arrive and run `/sethome base`.
+2. At the mine entrance, run `/sethome mine`.
+3. Run `/home base` to return. Use Tab after `/home ` to see the saved names.
+4. To move your mine entrance, use `/sethome mine` again. To forget it, run `/delhome mine`.
 
-## Home Limits
+The saved position includes your dimension and facing direction. Reusing an exact name updates that entry even when you have reached the limit. With one saved home, `/home` and `/delhome` work without a name. Bare `/sethome` uses the name `home` when you have zero or one saved home. Use explicit names to avoid creating an unintended second entry.
 
-By default, the number of homes a player can set is defined in `necessities.yml` under `homesLimit`.
+## Permissions and limits
 
-However, you can give specific players or ranks different limits using permissions.
+Everyone can use `necessities.command.sethome`, `necessities.command.home` and `necessities.command.delhome` by default. The server checks limits in this order.
 
-### Permission Nodes
+1. `necessities.home.limit.unlimited` removes the cap.
+2. The highest granted node from `necessities.home.limit.50` down to `necessities.home.limit.1` sets the cap.
+3. Otherwise `commands.homes.homesLimit` in [necessities.yaml](../getting-started/configuration.mdx) applies. It defaults to five. Zero blocks new homes.
 
-The mod checks permissions in a specific order:
-
-1.  **Unlimited:** `necessities.home.limit.unlimited`
-2.  **Specific Count:** `necessities.home.limit.<number>`
-
-You can assign permissions like `necessities.home.limit.10` to VIPs to allow them to set 10 homes, while default players are restricted to the config limit. It supports limits up to 50 via permissions.
+All home destinations share one [teleport cooldown](../commands/teleportation.mdx).

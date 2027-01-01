@@ -1,38 +1,22 @@
 ---
 title: Fisherman
-description: The fisherman is a master of fishing. Use the Fisherman's power-ups to use your fishing rod as a grappling hook!
 ---
 
-import InfoBox from "@site/src/components/ui/info-box";
+Catch fish in the `#minecraft:fishes` tag for 5–10 XP. Swim ten blocks for 1–2 XP between casts.
 
-<InfoBox
-    title="Fisherman"
-    images={["/img/minecraft/items/fishing_rod.png"]}
-    groups={[
-        {
-            title: "General Information",
-            data: [
-                { label: "Price", values: ["10 Coins"] },
-                { label: "Default Job", values: ["Yes"] },
-            ],
-        },
-    ]}
-/>
-
-The fisherman is a master of fishing. Use the Fisherman's power-ups to use your fishing rod as a grappling hook!
-
-## How to Get Experience
-
--   Catching fish and other items
--   Swimming
+The 10–20 XP catch list includes name tags, saddles, bows, fishing rods, books and nautilus shells. Other junk catches can give no job XP.
 
 ## Power-ups
 
-| Power-Up           | Description                                                                              | Required Level     | Cost         |
-| ------------------ | ---------------------------------------------------------------------------------------- | ------------------ | ------------ |
-| Grappling Hook I   | Turns your fishing rod into a grappling hook that can be used to pull you to a location. | Fisherman level 10 | 5 job coins  |
-| Grappling Hook II  | Make your grappling hook pull you further.                                               | Fisherman level 25 | 8 job coins  |
-| Grappling Hook III | Make your grappling hook pull you even further.                                          | Fisherman level 40 | 10 job coins |
-| Job Experience I   | Multiply your job experience gain by 1.5x.                                               | Fisherman level 15 | 5 job coins  |
-| Job Experience II  | Multiply your job experience gain by 2x.                                                 | Fisherman level 25 | 8 job coins  |
-| Job Experience III | Multiply your job experience gain by 3x.                                                 | Fisherman level 40 | 12 job coins |
+The [job](/projects/jobsplus/wiki/jobs) ID is `jobsplus:fisherman`. Its base price after the free slots is 10 [coins](/projects/jobsplus/wiki/getting-started/coins). These are the default levels and prices before [server adjustments](/projects/jobsplus/wiki/configuration).
+
+| Power-up | Level | Coins | Parent | Effect |
+| --- | ---: | ---: | --- | --- |
+| Grappling Hook I | 10 | 5 | — | Turns your fishing rod into a grappling hook that can be used to pull you to a location. |
+| Job Experience I | 15 | 5 | — | Multiply your job experience by 1.5x. |
+| Grappling Hook II | 25 | 8 | Grappling Hook I | Make your grappling hook pull you further. |
+| Job Experience II | 25 | 8 | Job Experience I | Multiply your job experience by 2x. |
+| Grappling Hook III | 40 | 10 | Grappling Hook II | Make your grappling hook pull you even further. |
+| Job Experience III | 40 | 12 | Job Experience II | Multiply your job experience by 3x. |
+
+With [Jobs+ Tools](/projects/jobsplus-tools/wiki/progression), Fisherman levels unlock equipment (fishing rod). To check a missing XP gain, see [experience and HUD](/projects/jobsplus/wiki/getting-started/how_to_get_exp).

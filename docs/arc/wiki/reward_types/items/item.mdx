@@ -2,44 +2,31 @@
 title: Item
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/rewards/action-type-list";
-import RewardParameterTable from "@site/src/components/wiki/arc/rewards/reward-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:item` reward type gives an item to the player.
+`arc:item` · [Reward types](/projects/arc/wiki/reward_types)
 
-## Parameters
+Adds an item stack to the player’s inventory. An explicit `amount` replaces the template count. Use [Drop item](/projects/arc/wiki/reward_types/items/drop_item) to create an item entity at the event instead.
 
-<RewardParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `item` | [Item](/projects/arc/wiki/json_formats#items) | Required |
+| `amount` | [Number provider](/projects/arc/wiki/number-providers) | `item.count` |
 
 ## Example
 
-The following example gives the player 5 Diamonds.
+Use this object in the `rewards` array of [an action](/projects/arc/wiki/actions). See [common reward fields](/projects/arc/wiki/reward_types) for `chance` and `priority`.
 
-```json title="data/my_datapack/arc/give_diamonds.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_advancement",
-    "conditions": [
-        {
-            "type": "arc:advancement",
-            "id": "minecraft:story/mine_diamond"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:item",
-            "item": {
-                "id": "minecraft:diamond",
-                "count": 5
-            }
-        }
-    ]
+  "type": "arc:item",
+  "item": "minecraft:emerald",
+  "amount": 2
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

@@ -1,3 +1,4 @@
+import ProjectPicker from "@site/src/components/wiki/ProjectPicker";
 import React from 'react';
 import clsx from 'clsx';
 import {
@@ -17,6 +18,7 @@ const DocSidebarMobileSecondaryMenu: NavbarSecondaryMenuComponent<Props> = ({
   const mobileSidebar = useNavbarMobileSidebar();
   return (
     <ul className={clsx(ThemeClassNames.docs.docSidebarMenu, 'menu__list')}>
+      <li className="wiki-picker"><ProjectPicker path={path} onNavigate={mobileSidebar.toggle} /></li>
       <DocSidebarItems
         items={sidebar}
         activePath={path}

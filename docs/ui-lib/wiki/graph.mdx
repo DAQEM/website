@@ -1,0 +1,30 @@
+---
+title: "Graph canvas"
+description: "Draw and edit a pannable graph with multiple prerequisites per node."
+---
+
+`com.daqem.uilib.gui.graph.GraphCanvas<K>` uses a stable key per node and a rectangle in graph units. Here, both starting nodes feed one destination. This is useful for dependency diagrams like a [Questlines](/projects/questlines) book.
+
+```java
+var canvas = new GraphCanvas<String>(0, 0, 260, 160, Component.literal("Paths"), Theme.DEFAULT);
+canvas.setGraph(List.of(
+        new GraphCanvas.Node<>("mine", 0, 0, 44, 24),
+        new GraphCanvas.Node<>("craft", 0, 60, 44, 24),
+        new GraphCanvas.Node<>("build", 104, 30, 60, 24)),
+        List.of(new GraphCanvas.Edge<>("mine", "build"),
+                new GraphCanvas.Edge<>("craft", "build")));
+canvas.setGrid(8);
+canvas.fit();
+addComponent(canvas);
+```
+
+Duplicate keys cause an exception. `setGraph` retains selections whose keys survive. Press Home to fit the graph, scroll to zoom at the cursor and use middle drag or Alt + left drag to pan. `setMinimap(false)` hides the overview. `setEditable(false)` makes a read-only viewer.
+
+## Handle edits
+
+- Override `drawNode` and `drawEdge` for custom art. `bounds(node)` converts graph coordinates to GUI bounds. `worldX` and `worldY` perform the reverse conversion.
+- `moved` reports changed nodes. Use `selectionChanged` for an inspector and `activate` for a double-click.
+- Dragging a connection handle invokes `connect(from, to, worldX, worldY)`. The target is optional. Validate the proposal, then pass the accepted links back to `setGraph`.
+- Keep `camera()` and `selection()` in [screen state](/projects/ui-lib/wiki/patterns/screen-state) before rebuilding. Restore them with `setCamera` and `select`.
+
+Add a [dock](/projects/ui-lib/wiki/components/layout) to inspect a selected node, or use a [popup](/projects/ui-lib/wiki/screens/layers) for actions at the cursor.

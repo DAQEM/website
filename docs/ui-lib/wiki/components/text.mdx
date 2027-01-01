@@ -1,114 +1,35 @@
 ---
-title: Text Components
-description: Detailed guide to the advanced text rendering capabilities of UI Lib.
+title: "Text and rich text"
+description: "Choose a label that fits translated text or add a live editor."
 ---
 
-UI Lib provides a suite of text components that extend `AbstractTextComponent`. These handle font rendering, color, shadows, and alignment automatically.
+Use Minecraft `Component` values so translations and styles are preserved. Single-line controls are in `com.daqem.uilib.gui.component.text` and wrapped controls are in its `multiline` package.
 
-## Common Features
-
-All text components share these settings:
-
-### Alignment
-You can align text relative to its insertion point (X, Y).
-
-*   `TextAlign.LEFT` (Default): The text starts at X.
-*   `TextAlign.CENTER`: The text is centered on X. (Effectively draws at `X - (width / 2)`).
-*   `TextAlign.RIGHT`: The text ends at X. (Effectively draws at `X - width`).
+| Component | When to use it |
+| --- | --- |
+| `TextComponent` | A short title with room to grow. |
+| `TruncatedTextComponent` | A fixed-width row with an ellipsis. |
+| `ScrollingTextComponent` | A long label that should eventually be readable in full. |
+| `MultiLineTextComponent` | A paragraph with a fixed maximum width. |
+| `TruncatedMultiLineTextComponent` | A preview with both width and line limits. |
 
 ```java
-component.setTextAlign(TextAlign.CENTER);
+var title = new TextComponent(80, 6, Component.translatable("example.title"));
+title.setTextAlign(TextAlign.CENTER);
+title.setDrawShadow(true);
+panel.addComponent(title);
+panel.addComponent(new TruncatedMultiLineTextComponent(8, 22, 144, 3,
+        Component.translatable("example.description")));
 ```
 
-### Color & Shadow
-*   **Color:** ARGB integer (e.g., `0xFFFFFFFF` for white).
-*   **Shadow:** Boolean to draw the dark drop-shadow behind text.
+Center alignment uses the given X coordinate as the center. Right alignment uses it as the right edge. Change the suffix on truncated labels with `setEllipsis`.
+
+## Edit rich text
 
 ```java
-component.setColor(0xFFFF0000); // Red
-component.setDrawShadow(true);
+var draft = new Field<String>("**Welcome**", value -> {});
+panel.addComponent(new RichTextEditor(font, 280, 120,
+        Component.literal("Introduction"), Theme.DEFAULT, draft));
 ```
 
----
-
-## `TextComponent`
-
-The simplest component. Renders a single line of text. It automatically calculates its `width` and `height` based on the font provided.
-
-**Constructor:**
-```java
-new TextComponent(int x, int y, Component text, int color);
-```
-
-**Use Case:** Labels, Headers, simple value displays.
-
----
-
-## `ScrollingTextComponent`
-
-A "Marquee" style component. If the text is wider than the specified `maxWidth`, it will smoothly scroll back and forth using a sine-wave animation.
-
-**Constructor:**
-```java
-new ScrollingTextComponent(int x, int y, int maxWidth, Component text, int color);
-```
-
-**Technical Details:**
-*   Uses `GuiGraphics.enableScissor` to clip text outside the `maxWidth`.
-*   The animation logic uses `Util.getMillis()` to ensure smooth movement regardless of framerate.
-*   **Debug:** If debug borders are enabled, the scissor area is outlined in Blue.
-
-**Use Case:** Displaying long item names, file paths, or user descriptions in a confined sidebar.
-
----
-
-## `TruncatedTextComponent`
-
-If the text is wider than `maxWidth`, it is cut off and appended with an ellipsis (`...`).
-
-**Constructor:**
-```java
-new TruncatedTextComponent(int x, int y, int maxWidth, Component text, int color);
-```
-
-**Customization:**
-You can change the suffix string (default is `...`).
-```java
-component.setEllipsis(" [more]");
-```
-
-**Use Case:** Leaderboards, player lists, or UI headers where strict layout compliance is required.
-
----
-
-## `MultiLineTextComponent`
-
-Renders text that automatically wraps to a new line if it exceeds `maxWidth`.
-
-**Constructor:**
-```java
-new MultiLineTextComponent(int x, int y, int maxWidth, Component text, int color);
-```
-
-**Technical Details:**
-*   Uses Minecraft's `StringSplitter` to find optimal break points (spaces/hyphens).
-*   The component's **height** is dynamic! It is calculated as `lineHeight * numberOfLines`. Be careful when placing components below this one; you may need to adjust their Y position dynamically.
-
-**Use Case:** Tooltips, lore descriptions, chat logs, or instruction manuals.
-
----
-
-## `TruncatedMultiLineTextComponent`
-
-A combination of MultiLine and Truncated. It wraps text, but only up to a specific number of lines (`maxLines`). If there is still more text after the final line, the last line is truncated with an ellipsis.
-
-**Constructor:**
-```java
-new TruncatedMultiLineTextComponent(int x, int y, int maxWidth, int maxLines, Component text, int color);
-```
-
-**Technical Details:**
-*   The height is fixed to `lineHeight * maxLines` (unless fewer lines are needed).
-*   Logic: It generates all wrapped lines, keeps the top `maxLines`, and if the list was shortened, it forcefully truncates the final visible line to fit the ellipsis.
-
-**Use Case:** Item descriptions in a grid view, blog post previews.
+The editor provides a source box, formatting toolbar and live preview. The default parser supports bold, italic and strikethrough. Supply a custom parser and list of `RichTextEditor.Format` values to match your own file format. Keep the [draft](/projects/ui-lib/wiki/patterns/screen-state) outside `init()` when the text must survive resizing.

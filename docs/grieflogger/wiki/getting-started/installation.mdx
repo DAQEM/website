@@ -1,54 +1,14 @@
 ---
-title: Installation
-description: Instructions for installing GriefLogger on your Minecraft server.
+title: "Installation"
+description: "Install GriefLogger and verify the required libraries for Fabric or NeoForge on Minecraft 26.4."
 ---
 
-import TabItem from '@theme/TabItem';
-import Tabs from '@theme/Tabs';
+Install GriefLogger on the **dedicated server**. Players can use the server's commands without a GriefLogger client jar.
 
-GriefLogger is a server-side mod. It only needs to be installed on the server. Clients do not need to have the mod installed to join.
+1. Choose [Fabric or NeoForge for Minecraft 26.4](/docs/daqem/wiki/platforms). Fabric also needs Fabric API.
+2. Put matching builds of [GriefLogger](/projects/grieflogger), [Knot](/projects/knot), [YAML Config](/projects/yaml-config) and YAML Config's [UI Lib](/projects/ui-lib) dependency in the server's `mods/` folder.
+3. Start the server and look for `Connected to database` and `Database prepared` in the log.
+4. Confirm that `config/grieflogger/grieflogger-server.yaml` exists. [SQLite](../database/sqlite.mdx) is active by default. Switch to [MySQL](../database/mysql.mdx) before opening the server to players if you want external storage.
+5. [Give staff access and verify a placement](./index.mdx).
 
-## Requirements
-Before installing GriefLogger, please ensure you have the following:
-
-*   [Architectury API](https://www.curseforge.com/minecraft/mc-mods/architectury-api)
-*   [Yaml Config](https://www.curseforge.com/minecraft/mc-mods/yaml-config)
-
-## Installation Steps
-
-1.  **Download the Correct Files:**
-Download GriefLogger and its dependencies for your specific mod loader (Fabric or NeoForge) and Minecraft version.
-
-*   **GriefLogger:** [CurseForge](https://www.curseforge.com/minecraft/mc-mods/grieflogger), [Modrinth](https://modrinth.com/mod/8oGVUFuX)
-*   **Architectury API:** [CurseForge](https://www.curseforge.com/minecraft/mc-mods/architectury-api), [Modrinth](https://modrinth.com/mod/architectury-api)
-*   **Yaml Config:** [CurseForge](https://www.curseforge.com/minecraft/mc-mods/yaml-config), [Modrinth](https://modrinth.com/mod/yaml-config)
-
-2.  **Install the Mod Loader:**
-Ensure you have the latest version of Fabric or NeoForge installed on your server.
-
-3.  **Place Files in `mods` Folder:**
-Move the downloaded `.jar` files for GriefLogger, Architectury API, and Yaml Config into your server's `mods` folder. If the folder doesn't exist, create it.
-
-4.  **Start Your Server:**
-Start your server. GriefLogger will generate its configuration file and create the necessary database files on the first run.
-
-<Tabs>
-    <TabItem value="fabric" label="Fabric" default>
-        **Your `mods` folder should look like this for a Fabric server:**
-        ```
-        /mods
-        ├── architectury-x.x.x-fabric.jar
-        ├── grieflogger-x.x.x-fabric.jar
-        └── yaml-config-x.x.x-fabric.jar
-        ```
-    </TabItem>
-    <TabItem value="neoforge" label="NeoForge">
-        **Your `mods` folder should look like this for a NeoForge server:**
-        ```jxs
-        /mods
-        ├── architectury-x.x.x-neoforge.jar
-        ├── grieflogger-x.x.x-neoforge.jar
-        └── yaml-config-x.x.x-neoforge.jar
-        ```
-    </TabItem>
-</Tabs>
+Events are recorded only while the logger is active. Installing it on an existing world cannot recover earlier activity. Review [chat and command logging](../player-actions/chat-commands.mdx) before sharing database access.

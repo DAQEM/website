@@ -1,0 +1,30 @@
+---
+title: "YAML documents and codecs"
+description: "Decode Minecraft data with source locations and save targeted changes."
+---
+
+Use `com.daqem.yamlconfig.api.yaml.YamlDocument` when editing an existing YAML file with its own structure. Unlike a [registered config](/projects/yaml-config/wiki/developer/config-builder), a document can have a map, list or scalar at the root and has no automatic menu.
+
+```java
+var document = YamlDocument.parse("reward.yaml", "count: 2\nlabel: Apple\n");
+var countCodec = YamlOps.located(Codec.intRange(1, 10)).fieldOf("count").codec();
+int count = document.decode(countCodec).getOrThrow();
+document.update(countCodec, Math.min(10, count + 1)).getOrThrow();
+String edited = document.render();
+```
+
+The result updates `count` to three and retains `label`. `YamlOps.INSTANCE` keeps numbers, strings and booleans distinct. A quoted `"2"` fails the integer codec. Use `YamlOps.withRegistries(server.registryAccess())` as the second argument of `decode` or `update` for registry-backed data.
+
+## Show errors to authors
+
+For user input, inspect the `DataResult` before applying or saving changes. Wrap a field codec in `YamlOps.located` before calling `fieldOf` to include its path in validation errors. Syntax errors and duplicate keys throw `YamlDocumentException` with a `mark()`. A node's optional `sourceMark()` refers to the original file, with one-based line and column. Reparse after edits to refresh positions.
+
+## Save a patch
+
+Use `YamlDocument.read(path)` and `document.save(path)` for UTF-8 files. Keep each mutable document on one thread. Failed encodings leave the document untouched.
+
+- `update` and `merge` overlay maps and preserve omitted keys. Call `document.mapping().remove("obsolete")` to remove a key.
+- Lists merge by position and take the new length. Move whole nodes when reordering if their unknown fields and comments must travel with them.
+- Use `YamlDocument.replace(parent, key, node)` for a full field replacement. Formatting may change on save.
+
+For changes outside your editor, see [file watchers](/projects/yaml-config/wiki/developer/reloading). For an example of modpack content stored as YAML, see [Questlines](/projects/questlines).

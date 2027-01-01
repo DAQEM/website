@@ -1,42 +1,30 @@
 ---
-title: Experience Multiplier
+title: XP multiplier
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/rewards/action-type-list";
-import RewardParameterTable from "@site/src/components/wiki/arc/rewards/reward-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:exp_multiplier` reward type multiplies the amount of experience dropped from an action.
+`arc:exp_multiplier` · [Reward types](/projects/arc/wiki/reward_types)
 
-## Parameters
+Spawns the extra experience at the event position. A multiplier of two adds one extra copy of the reported XP. Values below one cannot reduce the original drop.
 
-<RewardParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `multiplier` | [Number provider](/projects/arc/wiki/number-providers) | `1.0` |
 
 ## Example
 
-The following example will double the experience dropped when a player breaks a coal ore block.
+Use this object in the `rewards` array of [an action](/projects/arc/wiki/actions). See [common reward fields](/projects/arc/wiki/reward_types) for `chance` and `priority`.
 
-```json title="data/my_datapack/arc/double_xp_from_coal.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_break_block",
-    "conditions": [
-        {
-            "type": "arc:block",
-            "block": "minecraft:coal_ore"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:exp_multiplier",
-            "multiplier": 2
-        }
-    ]
+  "type": "arc:exp_multiplier",
+  "multiplier": 2
 }
-
-## Compatible Action Types
-
-<CompatibleActionTypes />
 ```
+
+## Related actions
+
+<CompatibleTypes />

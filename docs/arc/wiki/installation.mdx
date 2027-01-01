@@ -1,0 +1,16 @@
+---
+title: Installation
+---
+
+For Minecraft 26.4, use Java 25 and a [Fabric or NeoForge instance](/docs/daqem/wiki/platforms). Install the matching files on the client and the dedicated server. In singleplayer the client installation also runs the integrated server.
+
+1. Download Arc Lib from [Modrinth](https://modrinth.com/mod/arc) or [CurseForge](https://www.curseforge.com/minecraft/mc-mods/arc). Match the game version and loader.
+2. Install [Knot](/projects/knot), [UI Lib](/projects/ui-lib) and [YAML Config](/projects/yaml-config). Fabric also needs Fabric API. A launcher may already have added these dependencies.
+3. Put the jars in the instance’s `mods` folder, then start the game or server. Check the log for missing dependencies before adding a pack.
+4. In a world with commands enabled, try `/arc screen holders`. A fresh installation can have no custom actions. [Create a test action](./actions/index.mdx) to confirm that rewards run.
+
+## Version checks
+
+Arc Lib 23.4.1 includes entity type tag matching in [Entity types](./condition_types/entities/entity_types.mdx). The inventory, statistic, XP, biome and structure events use Knot’s player change hooks. If those events are missing, check the installed Knot version and the [startup log](./troubleshooting.mdx).
+
+For mod development, use the [Gradle setup](./gradle-setup.mdx) and [Java guide](./development.mdx).

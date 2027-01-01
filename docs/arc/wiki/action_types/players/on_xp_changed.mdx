@@ -1,0 +1,57 @@
+---
+title: XP changed
+---
+
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
+
+`arc:on_xp_changed` · [Action types](/projects/arc/wiki/action_types)
+
+Reports the player’s XP before and after the change, including the resulting level and total. Here the cue plays when a change leaves the player at level 30. Changing XP again in this handler can create a loop.
+
+## Example action
+
+```json title="data/example/arc/on_xp_changed.json"
+{
+  "holder": {
+    "type": "arc:player",
+    "id": "arc:player"
+  },
+  "type": "arc:on_xp_changed",
+  "conditions": [
+    {
+      "type": "arc:entity_data",
+      "properties": [
+        {
+          "id": "arc:experience_level",
+          "value": "30"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "arc:play_sound",
+      "sound": "minecraft:entity.player.levelup"
+    }
+  ]
+}
+```
+
+[Install and test this action](/projects/arc/wiki/actions) · [Entity data condition](/projects/arc/wiki/condition_types/entities/entity_data) · [Play sound reward](/projects/arc/wiki/reward_types/world/play_sound)
+
+## Event data
+
+These [action data](/projects/arc/wiki/action_data) keys accompany the player when the event fires.
+
+| Key | Value |
+| --- | --- |
+| `arc:world` | Level in which the event occurs. |
+| `arc:block_position` | Block coordinates of the event, sometimes the player or entity position. |
+| `arc:xp_before` | Player XP snapshot before the change. |
+| `arc:xp_after` | Player XP snapshot after the change. |
+| `arc:xp_level` | Level after the change. |
+| `arc:xp_total` | Total XP after the change. |
+
+## Related conditions and rewards
+
+<CompatibleTypes />

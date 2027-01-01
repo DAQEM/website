@@ -1,42 +1,32 @@
 ---
-title: Experience Level
+title: XP level (legacy)
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:exp_level` condition type checks if the experience level cost of an action matches a specific value.
+`arc:exp_level` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Legacy spelling of [Experience cost](/projects/arc/wiki/condition_types/experience/exp_cost). Existing files still load. Use `arc:exp_cost` for new checks and when reading action data. Both spellings compare the operation’s cost in levels.
 
-<ConditionParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `level` | [Number provider](/projects/arc/wiki/number-providers) | `0.0` |
+| `comparison` | [Comparison](/projects/arc/wiki/json_formats#comparisons) | `==` |
 
 ## Example
 
-The following example gives the player an extra diamond when they perform a level 30 enchantment.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/reward_for_max_enchant.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_enchant_item",
-    "conditions": [
-        {
-            "type": "arc:exp_level",
-            "level": 30
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:item",
-            "item": { "id": "minecraft:diamond" }
-        }
-    ]
+  "type": "arc:exp_level",
+  "level": 3,
+  "comparison": ">="
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

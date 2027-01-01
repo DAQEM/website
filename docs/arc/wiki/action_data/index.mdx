@@ -1,79 +1,61 @@
 ---
-title: Action Data
+title: Action data
 ---
 
-Action Data is a crucial component of the Arc Lib framework, serving as a container for information related to in-game events. When an event is triggered, such as a player eating an item or breaking a block, an `ActionData` object is created to hold the context of that event. This object is then passed to the relevant actions, allowing them to perform checks and grant rewards based on the event's details.
+Arc carries a player and a map of typed values with each event. Look up an [action type](../action_types/index.mdx) to see which keys its handler sets. Some sources can be absent, for example when damage comes from the environment. The values describe one event and are separate from fields in your JSON file.
 
-## Action Data Class
+## Data keys
 
-The `ActionData` class is the default implementation of the `IActionData` interface. It stores the player who triggered the event, the type of action being performed, and a map of `ActionDataType`s to their corresponding data.
+| ID | Meaning |
+| --- | --- |
+| `arc:block_state` | Block and its properties. On a walk event this is the block under the player. |
+| `arc:block_position` | Block coordinates of the event, sometimes the player or entity position. |
+| `arc:exp_drop` | Experience points reported for the drop. |
+| `arc:exp_cost` | Level cost of an enchantment or anvil operation. |
+| `arc:world` | Level in which the event occurs. |
+| `arc:damage_source` | Cause of damage, including any direct entity or attacker. |
+| `arc:entity` | The event target, attacker, projectile or other involved entity, when available. |
+| `arc:damage_amount` | Damage value before Arc’s modifier, including durability damage for items. |
+| `arc:distance_in_cm` | Cumulative distance for the movement type in centimetres. |
+| `arc:item_stack` | Stack with its count and components. |
+| `arc:item` | Item type without stack count or components. |
+| `arc:advancement` | Advancement awarded by the event. |
+| `arc:mob_effect_instance` | Incoming status effect, including duration and amplifier. |
+| `arc:recipe` | Recipe involved in crafting or cooking. |
+| `arc:hand` | Hand used for the interaction. |
+| `arc:fall_distance` | Distance fallen before landing. |
+| `arc:from_dimension` | Dimension key before transfer. |
+| `arc:to_dimension` | Dimension key after transfer. |
+| `arc:trade_offer` | The merchant offer that was accepted. |
+| `arc:is_critical_hit` | Optional critical-hit flag. No built-in 26.4 handler supplies it. |
+| `arc:changed_slots` | Batch of inventory slots changed this tick. |
+| `arc:stat` | Statistic that changed, including its type. |
+| `arc:stat_before` | Previous value of that statistic. |
+| `arc:stat_after` | Updated value of that statistic. |
+| `arc:xp_before` | Player XP snapshot before the change. |
+| `arc:xp_after` | Player XP snapshot after the change. |
+| `arc:xp_level` | Level after the change. |
+| `arc:xp_total` | Total XP after the change. |
+| `arc:biome` | Biome key after entering a new biome. |
+| `arc:entered_structures` | Set of newly entered structure keys. |
 
-## Action Data Type
+## Read a value
 
-An **Action Data Type** is a key that is used to access specific data within an `ActionData` object. Arc Lib provides a variety of default action data types that can be used to get information about the event.
+A [number provider](../number-providers.mdx) can read a numeric key. For example, use the following as a reward amount on [Land](../action_types/movement/on_land.mdx).
 
-### Default Action Data Types
-
-Below is a list of the default `ActionDataType`s provided by Arc Lib:
-
-*   `arc:block_state`: The state of the block involved in the event.
-*   `arc:block_position`: The position of the block involved in the event.
-*   `arc:exp_drop`: The amount of experience dropped.
-*   `arc:exp_level`: The experience level of the player.
-*   `arc:world`: The world in which the event occurred.
-*   `arc:damage_source`: The source of the damage.
-*   `arc:entity`: The entity involved in the event.
-*   `arc:damage_amount`: The amount of damage dealt.
-*   `arc:distance_in_cm`: The distance in centimeters.
-*   `arc:item_stack`: The item stack involved in the event.
-*   `arc:item`: The item involved in the event.
-*   `arc:advancement`: The advancement that was completed.
-*   `arc:mob_effect_instance`: The mob effect instance that was applied.
-*   `arc:recipe`: The recipe that was used.
-
-### Custom Action Data Types
-
-Modders can create their own action data types by implementing the `IActionDataType` interface. This is useful for passing custom data to actions.
-
-```java title="CustomActionDataType.java"
-public interface CustomActionDataType {
-
-    IActionDataType<String> CUSTOM_DATA = ActionDataType.register(ResourceLocation.fromNamespaceAndPath("your_mod_id", "custom_data"));
-}
+```json
+{"type": "arc:action_data", "data": "arc:fall_distance"}
 ```
 
-## Action Data Builder
+For a stack, block or entity, use a [condition](../condition_types/index.mdx) or a provider for its specific property. Supplying an unavailable key to `arc:action_data` returns zero. Use [tracing](../troubleshooting.mdx) to check a real event.
 
-The `ActionDataBuilder` is a utility class that simplifies the process of creating `ActionData` objects. It provides a fluent API for setting the player, action type, and any additional data.
+## Add a key in Java
 
-### Example Usage
-
-Here is an example of how to use the `ActionDataBuilder` to create an `ActionData` object for a custom event:
+Register one shared constant and use the same instance to store and read the value. Registering a key does not populate it automatically.
 
 ```java
-public static void onCustomEvent(ArcServerPlayer player, String customData) {
-    new ActionDataBuilder(player, ActionType.CUSTOM_EVENT)
-            .withData(CustomActionDataType.CUSTOM_DATA, customData)
-            .build()
-            .sendToAction();
-}
+public static final IActionDataType<Integer> STREAK =
+    IActionDataType.register(Identifier.parse("example:streak"));
 ```
 
-## Usage in Events
-
-The primary use of `ActionData` is within event listeners. When an event is fired, a new `ActionData` object is created and populated with the relevant information. This object is then passed to the `sendToAction()` method, which finds all actions of the corresponding type and checks their conditions.
-
-### Example: Player Eating Event
-
-Here is an example of how `ActionData` is used in the `onPlayerEat` event:
-
-```java
-public static void onPlayerEat(ArcServerPlayer player, ItemStack stack) {
-    new ActionDataBuilder(player, ActionType.EAT)
-            .withData(ActionDataType.ITEM_STACK, stack)
-            .build()
-            .sendToAction();
-}
-```
-
-In this example, a new `ActionData` object is created with the `EAT` action type. The `ITEM_STACK` data type is used to store the `ItemStack` that the player has eaten. The `sendToAction()` method then passes this `ActionData` object to all actions with the `EAT` action type, allowing them to check if the player has eaten a specific item and grant rewards accordingly.
+When building a custom event, call `builder.withData(STREAK, currentStreak)` before `build()`. Read the result with `data.getData(STREAK)` and handle missing values. See the [Java integration guide](../development.mdx).

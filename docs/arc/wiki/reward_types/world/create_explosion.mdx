@@ -1,50 +1,34 @@
 ---
-title: Create Explosion
+title: Create explosion
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/rewards/action-type-list";
-import RewardParameterTable from "@site/src/components/wiki/arc/rewards/reward-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:create_explosion` reward type creates an explosion at the player's current location.
+`arc:create_explosion` · [Reward types](/projects/arc/wiki/reward_types)
 
-## Parameters
+Creates an explosion at the player’s position. The `none` block interaction prevents terrain damage but entities can still take damage. Test away from players and builds.
 
-<RewardParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `radius` | [Number provider](/projects/arc/wiki/number-providers) | `1.0` |
+| `causes_fire` | Boolean | `false` |
+| `block_interaction` | Explosion interaction | `none` |
 
 ## Example
 
-The following example creates a small, safe explosion when the player lands after a long fall.
+Use this object in the `rewards` array of [an action](/projects/arc/wiki/actions). See [common reward fields](/projects/arc/wiki/reward_types) for `chance` and `priority`.
 
-```json title="data/my_datapack/arc/explosive_landing.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_land",
-    "conditions": [
-        {
-            "type": "arc:entity_data",
-            "properties": [
-                {
-                    "id": "arc:fall_distance",
-                    "value": "10",
-                    "comparison": ">="
-                }
-            ]
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:create_explosion",
-            "radius": 2.0,
-            "causes_fire": false,
-            "block_interaction": "NONE"
-        }
-    ]
+  "type": "arc:create_explosion",
+  "radius": 1,
+  "causes_fire": false,
+  "block_interaction": "none"
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

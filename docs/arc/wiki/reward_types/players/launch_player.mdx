@@ -1,36 +1,32 @@
 ---
-title: Launch Player
+title: Launch player
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/rewards/action-type-list";
-import RewardParameterTable from "@site/src/components/wiki/arc/rewards/reward-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:launch_player` reward type applies a velocity vector to the player, launching them in a direction.
+`arc:launch_player` · [Reward types](/projects/arc/wiki/reward_types)
 
-## Parameters
+Adds velocity along world axes and syncs the change to the client. A positive Y value launches the player upward. Consider landing damage when choosing a force.
 
-<RewardParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `x` | [Number provider](/projects/arc/wiki/number-providers) | `0.0` |
+| `y` | [Number provider](/projects/arc/wiki/number-providers) | `0.0` |
+| `z` | [Number provider](/projects/arc/wiki/number-providers) | `0.0` |
 
 ## Example
 
-The following example launches the player into the air when they jump.
+Use this object in the `rewards` array of [an action](/projects/arc/wiki/actions). See [common reward fields](/projects/arc/wiki/reward_types) for `chance` and `priority`.
 
-```json title="data/my_datapack/arc/super_jump.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_jump",
-    "rewards": [
-        {
-            "type": "arc:launch_player",
-            "y": 1.0
-        }
-    ]
+  "type": "arc:launch_player",
+  "y": 0.6
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

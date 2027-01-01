@@ -1,0 +1,43 @@
+---
+title: "World blocks and items"
+---
+
+import RecipeGrid from "@site/src/components/minecraft/crafting/recipe-grid";
+
+Questlines adds two items and five optional world blocks. Each block can be toggled individually under `blocks` in `config/questlines/questlines-server.yaml`.
+
+![Questlines world blocks (Quest Detector, Submission Station, Quest Display, Quest Board, Quest Barrier) and Tracked Quests HUD](/img/screenshots/questlines/world_blocks_hud.png)
+
+## Items
+
+- **Quest Book** (`questlines:quest_book`) — opens the quest book on right-click. Optionally granted to new players (`book.give_on_first_join`) and kept on death (`book.keep_on_death`).
+- **Reward Crate** (`questlines:reward_crate`) — holds a roll from a [reward table](/projects/questlines/wiki/rewards). Right-click to open its rolling screen.
+
+## Blocks
+
+| Block | ID | Purpose | Settings (`/questlines block <pos> set ...`) |
+| --- | --- | --- | --- |
+| **Quest Board** | `questlines:quest_board` | Displays a questline or daily quests; right-click opens it. | `mode` (`questline`, `daily`), `questline` |
+| **Submission Station** | `questlines:submission_station` | Accepts items and fluids from hoppers and pipes for `submit_item` and `submit_fluid` objectives. | `binding` (`player`, `team`) |
+| **Quest Display** | `questlines:quest_display` | In-world panel showing live progress for one quest. | `quest`, `width` (`1`–`4`), `height` (`1`–`4`) |
+| **Quest Barrier** | `questlines:quest_barrier` | Passable only after completing a quest or holding a stage (bypassable with `questlines.barrier.bypass`). | `requirement` (`quest`, `stage`), `quest`, `stage` |
+| **Quest Detector** | `questlines:quest_detector` | Emits redstone while a quest is completed (`signal` mode), or advances a `custom` objective on a redstone pulse (`trigger` mode). | `quest`, `target` (`owner`, `nearest`), `radius` (`1`–`32`, default `8`), `mode` (`signal`, `trigger`), `objective` |
+
+### Crafting the Submission Station
+
+The Submission Station is the only world block with a survival recipe (automatically removed when `blocks.submission_station` is `false`). Surround a hopper with gold ingots on the left and right, a book on top, and iron ingots in the remaining slots.
+
+<RecipeGrid id="questlines:submission_station" />
+
+Bind a Submission Station to yourself or your team, then feed items or fluids in with hoppers or pipes (via [Knot's transfer API](/projects/knot/wiki/core-concepts/transfers)).
+
+## Configuring blocks
+
+Operators with `questlines.command.block` can configure any placed block in its screen or by command:
+
+```text
+/questlines block <pos> info
+/questlines block <pos> set <setting> <value>
+/questlines block <pos> clear <setting>
+/questlines block <pos> owner <player>
+```

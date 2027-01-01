@@ -1,57 +1,54 @@
 ---
-title: Throw Item
+title: Throw item
 ---
 
-import ActionDataTable from "@site/src/components/wiki/arc/actions/action-data-table";
-import CompatibleConditionTypes from "@site/src/components/wiki/arc/actions/condition-type-list";
-import CompatibleRewardTypes from "@site/src/components/wiki/arc/actions/reward-type-list";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:on_throw_item` action type is triggered when a player throws an item (e.g. snowball, egg, ender pearl).
+`arc:on_throw_item` · [Action types](/projects/arc/wiki/action_types)
 
-## Action Data
+Fires for a thrown item projectile. Match the projectile’s stack to grant a little speed after a snowball throw.
 
-When this action is triggered, the following [action data](/docs/arc/wiki/action_data/index.mdx) is made available to be used by conditions and rewards:
+## Example action
 
-<ActionDataTable />
-
-## Example
-
-The following example will give the player a Speed II effect every time they throw a snowball.
-
-```json title="data/my_datapack/arc/random_throw.json"
+```json title="data/example/arc/on_throw_item.json"
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_throw_item",
-    "conditions": [
-        {
-            "type": "arc:item",
-            "item": {
-                "id": "minecraft:snowball"
-            }
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:effect",
-            "effect": "minecraft:speed",
-            "duration": 200,
-            "amplifier": 1
-        }
-    ]
+  "holder": {
+    "type": "arc:player",
+    "id": "arc:player"
+  },
+  "type": "arc:on_throw_item",
+  "conditions": [
+    {
+      "type": "arc:item",
+      "item": "minecraft:snowball",
+      "check_components": "none"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "arc:effect",
+      "effect": {
+        "id": "minecraft:speed",
+        "duration": 60
+      }
+    }
+  ]
 }
 ```
 
-## Compatible Condition Types
+[Install and test this action](/projects/arc/wiki/actions) · [Item condition](/projects/arc/wiki/condition_types/items/item) · [Effect reward](/projects/arc/wiki/reward_types/effects/effect)
 
-The following condition types can be used with this action type:
+## Event data
 
-<CompatibleConditionTypes />
+These [action data](/projects/arc/wiki/action_data) keys accompany the player when the event fires.
 
-## Compatible Reward Types
+| Key | Value |
+| --- | --- |
+| `arc:item_stack` | Stack with its count and components. |
+| `arc:entity` | The event target, attacker, projectile or other involved entity, when available. |
+| `arc:item` | Item type without stack count or components. |
+| `arc:world` | Level in which the event occurs. |
 
-The following reward types can be used with this action type:
+## Related conditions and rewards
 
-<CompatibleRewardTypes />
+<CompatibleTypes />

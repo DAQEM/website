@@ -1,48 +1,25 @@
 ---
-title: Is Underwater
+title: Is underwater
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:is_underwater` condition type checks if the player is fully submerged in water.
+`arc:is_underwater` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Checks whether the player is underwater. For water or rain exposure, use [Is wet](/projects/arc/wiki/condition_types/movement/is_wet).
 
-<ConditionParameterTable />
+This condition takes no extra fields.
 
 ## Example
 
-The following example gives water breathing when the player eats kelp underwater.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/kelp_breath.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_eat",
-    "conditions": [
-        {
-            "type": "arc:item",
-            "item": "minecraft:dried_kelp"
-        },
-        {
-            "type": "arc:is_underwater"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:effect",
-            "effect": {
-                "id": "minecraft:water_breathing",
-                "duration": 200
-            }
-        }
-    ]
+  "type": "arc:is_underwater"
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

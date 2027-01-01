@@ -1,7 +1,14 @@
 ---
-title: Entities
+title: Entities · conditions
 ---
 
-import DocCardList from "@theme/DocCardList";
+Browse [condition types](/projects/arc/wiki/condition_types) or open a definition for its fields and an example.
 
-<DocCardList className="category-list" />
+- [`arc:critical_hit`](/projects/arc/wiki/condition_types/entities/critical_hit) — Requires `arc:is_critical_hit` to be true.
+- [`arc:damage_source`](/projects/arc/wiki/condition_types/entities/damage_source) — Matches the damage message ID, such as `fall`, or leaves the source unrestricted with `any`.
+- [`arc:entity_data`](/projects/arc/wiki/condition_types/entities/entity_data) — Requires every property to match.
+- [`arc:entity_in_block`](/projects/arc/wiki/condition_types/entities/entity_in_block) — Checks the block at the event entity’s feet, which may be air.
+- [`arc:entity_type`](/projects/arc/wiki/condition_types/entities/entity_type) — Matches the event entity to a single registered type.
+- [`arc:entity_types`](/projects/arc/wiki/condition_types/entities/entity_types) — Accepts any listed entity ID or entity type tag.
+- [`arc:ready_for_shearing`](/projects/arc/wiki/condition_types/entities/ready_for_shearing) — Passes for a shearable event entity that is ready to be sheared.
+- [`arc:target_health`](/projects/arc/wiki/condition_types/entities/target_health) — Compares the health of the event’s living entity.

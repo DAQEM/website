@@ -1,44 +1,25 @@
 ---
-title: On Fire
+title: On fire
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:on_fire` condition type checks if the player is currently on fire.
+`arc:on_fire` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Checks whether the acting player is burning. Damage from fire and the current burning state are separate checks.
 
-<ConditionParameterTable />
+This condition takes no extra fields.
 
 ## Example
 
-The following example grants fire resistance if the player catches fire.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/auto_extinguish.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_get_hurt",
-    "conditions": [
-        {
-            "type": "arc:on_fire"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:effect",
-            "effect": {
-                "id": "minecraft:fire_resistance",
-                "duration": 200
-            }
-        }
-    ]
+  "type": "arc:on_fire"
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

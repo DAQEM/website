@@ -1,43 +1,32 @@
 ---
-title: Experience Drop
+title: XP drop
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:exp_drop` condition type checks if the amount of experience dropped is within a specified range.
+`arc:exp_drop` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Matches the experience points supplied by the event, including both bounds. Mining does not supply this value in 26.4. Use this for kills, death or grinding.
 
-<ConditionParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `min` | [Number provider](/projects/arc/wiki/number-providers) | `−2147483648` |
+| `max` | [Number provider](/projects/arc/wiki/number-providers) | `2147483647` |
 
 ## Example
 
-The following example will double the experience dropped from killing a mob if the original drop was between 3 and 5 points.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/double_xp_for_mid_mobs.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_kill_entity",
-    "conditions": [
-        {
-            "type": "arc:exp_drop",
-            "min": 3,
-            "max": 5
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:exp_multiplier",
-            "multiplier": 2
-        }
-    ]
+  "type": "arc:exp_drop",
+  "min": 3,
+  "max": 5
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

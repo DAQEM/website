@@ -1,0 +1,40 @@
+---
+title: Stat changed
+---
+
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
+
+`arc:on_stat_changed` · [Action types](/projects/arc/wiki/action_types)
+
+Fires for any updated statistic, including frequent play-time changes. This example is a diagnostic action with no reward. Trace it briefly to count deliveries. Integrations can read the changed statistic and compare the previous and current values.
+
+## Example action
+
+```json title="data/example/arc/on_stat_changed.json"
+{
+  "holder": {
+    "type": "arc:player",
+    "id": "arc:player"
+  },
+  "type": "arc:on_stat_changed",
+  "rewards": []
+}
+```
+
+[Install and test this action](/projects/arc/wiki/actions)
+
+## Event data
+
+These [action data](/projects/arc/wiki/action_data) keys accompany the player when the event fires.
+
+| Key | Value |
+| --- | --- |
+| `arc:world` | Level in which the event occurs. |
+| `arc:block_position` | Block coordinates of the event, sometimes the player or entity position. |
+| `arc:stat` | Statistic that changed, including its type. |
+| `arc:stat_before` | Previous value of that statistic. |
+| `arc:stat_after` | Updated value of that statistic. |
+
+## Related conditions and rewards
+
+<CompatibleTypes />

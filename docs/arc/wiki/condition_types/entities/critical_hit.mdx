@@ -1,41 +1,25 @@
 ---
-title: Critical Hit
+title: Critical hit
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:critical_hit` condition type checks if an attack was a critical hit (e.g. jumping while attacking).
+`arc:critical_hit` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Requires `arc:is_critical_hit` to be true. The built-in 26.4 event handlers do not set this flag. Use this condition only with an [integration](/projects/arc/wiki/development) that supplies it.
 
-<ConditionParameterTable />
+This condition takes no extra fields.
 
 ## Example
 
-The following example multiplies damage by 2 on a critical hit.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/super_crit.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_hurt_entity",
-    "conditions": [
-        {
-            "type": "arc:critical_hit"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:damage_multiplier",
-            "multiplier": 2.0
-        }
-    ]
+  "type": "arc:critical_hit"
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

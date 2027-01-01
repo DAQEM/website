@@ -1,0 +1,87 @@
+---
+title: "Write your first quest"
+---
+
+Create a [data pack](/docs/daqem/wiki/json_formats) named `workshop` in your world's `datapacks` directory. Questlines reads both `.json` and `.yaml` (or `.yml`) files from `data/<namespace>/questlines/` and from `config/questlines/book/<namespace>/`.
+
+## 1. Define a questline
+
+Create a folder for the questline and add `_questline.yaml` (or `_questline.json`) to give it a title, icon and defaults. If you omit `_questline`, Questlines still creates an implicit questline from the folder name.
+
+```yaml title="data/workshop/questlines/quarry/_questline.yaml"
+title: Quarry
+icon: minecraft:stone_pickaxe
+order: 0
+defaults:
+  shape: square
+```
+
+## 2. Create the stone quest
+
+Each file inside the folder becomes a quest whose ID is `<namespace>:<folder>/<file>`. This file defines `workshop:quarry/stone` inside questline `workshop:quarry`.
+
+```json title="data/workshop/questlines/quarry/stone.json"
+{
+  "title": "Break stone",
+  "icon": "minecraft:stone",
+  "position": [0, 0],
+  "description": "Mine three **stone** blocks to unlock the quarry.",
+  "objectives": [
+    {
+      "type": "break_block",
+      "block": "minecraft:stone",
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "type": "item",
+      "item": "minecraft:torch",
+      "count": 16
+    },
+    {
+      "type": "xp",
+      "amount": 25
+    }
+  ]
+}
+```
+
+## 3. Add a follow-up quest
+
+Add a second file in the same folder that requires the first quest. Relative references inside `requires` resolve against the current questline (`stone` resolves to `workshop:quarry/stone`).
+
+```yaml title="data/workshop/questlines/quarry/smelting.yaml"
+title: First furnace
+icon: minecraft:furnace
+position: [3, 0]
+requires:
+  - stone
+description: |
+  Turn cobblestone into a furnace and smelt raw iron.
+  Need more stone? Return to [[stone]].
+objectives:
+  - type: craft
+    item: minecraft:furnace
+    count: 1
+  - type: smelt
+    item: minecraft:iron_ingot
+    count: 4
+rewards:
+  - type: item
+    item: minecraft:coal
+    count: 8
+```
+
+## 4. Reload and test
+
+1. Run `/reload` (or `/questlines reload` to reload only quest files without touching other data packs).
+2. Run `/questlines validate` to check for syntax errors, broken IDs or cycles.
+3. Press **K** to open the book, mine three `minecraft:stone` blocks and claim the reward.
+4. If an objective does not advance as expected, inspect it with `/questlines debug objective @s workshop:quarry/stone`.
+
+## Next steps
+
+- Open the [in-game editor](/projects/questlines/wiki/editor) to lay out quests visually and edit properties with live validation.
+- Gate a crafting recipe behind `workshop:quarry/stone` using [Item Restrictions](/projects/item-restrictions/wiki/examples).
+- Read the full [book format](/projects/questlines/wiki/book-format), [objectives](/projects/questlines/wiki/objectives) and [rewards](/projects/questlines/wiki/rewards) references.

@@ -1,0 +1,29 @@
+---
+title: "Commands and permissions"
+description: "Register 26.4 command requirements and custom arguments on both loaders."
+---
+
+Use a `PermissionProviderCheck` in Brigadier's `requires` method. Minecraft 26.4 expects this type when it builds the command tree. Passing a plain predicate can crash registration.
+
+```java
+Knot.Events.Server.COMMAND_REGISTER.register((dispatcher, registries, environment) -> {
+    dispatcher.register(Commands.literal("bookcheck")
+            .requires(Example.API.requirePermission("command.bookcheck"))
+            .executes(ctx -> {
+                ctx.getSource().sendSuccess(() -> Component.literal("Book ready"), false);
+                return 1;
+            }));
+});
+```
+
+The [Knot instance](/projects/knot/wiki/getting-started/setup) prefixes the node with its mod ID, giving `example.command.bookcheck`. To supply a full node directly, use `Knot.PERMISSIONS.require("example.command.bookcheck")`. For an immediate check, such as a [serverbound request](/projects/knot/wiki/core-concepts/networking), use `Example.API.hasPermission(player, "command.bookcheck")`.
+
+## Fallbacks
+
+The default fallback is `PermissionLevel.GAMEMASTERS` (level 2). Pass a second argument such as `PermissionLevel.ALL` to allow everyone by default. Sources without a player use the fallback. On NeoForge, register nodes before the server starts. A new node introduced by a reload uses its fallback until restart.
+
+Try the command with a regular player, an operator and the console. For separate view and edit permissions, see [YAML Config](/projects/yaml-config/wiki/getting-started/using-the-gui).
+
+## Custom arguments
+
+Register a stateless argument on both peers with `Example.API.registerArgumentType("book", SerializableArgument.singletonType(INSTANCE))`. Return the resulting type from the argument's `type()` and pass `INSTANCE.toBrigadier()` to `Commands.argument`. For arguments with parameters, provide a `SerializableArgument.Type` with both a map codec and a stream codec.

@@ -2,48 +2,37 @@
 title: Item
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:item` condition type checks if an item matches a specific item, including optional checks for count and components.
+`arc:item` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Checks a single stack. By default Arc reads the event item and compares components exactly. Select an equipment target to inspect the player instead. Set `check_count` explicitly when supplying a separate threshold.
 
-<ConditionParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `item` | [Item](/projects/arc/wiki/json_formats#items) | Required |
+| `check_components` | `none`, `contains`, `exact` | `exact` |
+| `check_count` | Boolean | `item.count > 1` |
+| `count` | [Number provider](/projects/arc/wiki/number-providers) | `item.count` |
+| `comparison` | [Comparison](/projects/arc/wiki/json_formats#comparisons) | `==` |
+| `target` | [Item target](/projects/arc/wiki/json_formats#targets) | `action` |
 
 ## Example
 
-The following example gives the player a speed boost when they drink a Potion of Swiftness.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/boost_swiftness_potion.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_drink",
-    "conditions": [
-        {
-            "type": "arc:item",
-            "item": {
-                "id": "minecraft:potion",
-                "components": {
-                    "minecraft:potion_contents": {
-                        "potion": "minecraft:swiftness"
-                    }
-                }
-            }
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:effect_amplifier_addition",
-            "addition": 1
-        }
-    ]
+  "type": "arc:item",
+  "item": "minecraft:stone",
+  "check_count": true,
+  "count": 16,
+  "comparison": ">="
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

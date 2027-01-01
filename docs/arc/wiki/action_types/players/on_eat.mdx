@@ -2,56 +2,53 @@
 title: Eat
 ---
 
-import ActionDataTable from "@site/src/components/wiki/arc/actions/action-data-table";
-import CompatibleConditionTypes from "@site/src/components/wiki/arc/actions/condition-type-list";
-import CompatibleRewardTypes from "@site/src/components/wiki/arc/actions/reward-type-list";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:on_eat` action type is triggered when a player eats an item.
+`arc:on_eat` · [Action types](/projects/arc/wiki/action_types)
 
-## Action Data
+Fires when the player eats. This gives a short burst of water breathing for eating dried kelp.
 
-When this action is triggered, the following [action data](/docs/arc/wiki/action_data/index.mdx) is made available to be used by conditions and rewards:
+## Example action
 
-<ActionDataTable />
-
-## Example
-
-The following example will give the player a Hunger effect for 10 seconds when they eat a Golden Apple.
-
-```json title="data/my_datapack/arc/hunger_on_eat.json"
+```json title="data/example/arc/on_eat.json"
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_eat",
-    "conditions": [
-        {
-            "type": "arc:item",
-            "item": {
-                "id": "minecraft:golden_apple"
-            }
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:effect",
-            "effect": "minecraft:hunger",
-            "duration": 200,
-            "amplifier": 0
-        }
-    ]
+  "holder": {
+    "type": "arc:player",
+    "id": "arc:player"
+  },
+  "type": "arc:on_eat",
+  "conditions": [
+    {
+      "type": "arc:item",
+      "item": "minecraft:dried_kelp",
+      "check_components": "none"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "arc:effect",
+      "effect": {
+        "id": "minecraft:water_breathing",
+        "duration": 200
+      }
+    }
+  ]
 }
 ```
 
-## Compatible Condition Types
+[Install and test this action](/projects/arc/wiki/actions) · [Item condition](/projects/arc/wiki/condition_types/items/item) · [Effect reward](/projects/arc/wiki/reward_types/effects/effect)
 
-The following condition types can be used with this action type:
+## Event data
 
-<CompatibleConditionTypes />
+These [action data](/projects/arc/wiki/action_data) keys accompany the player when the event fires.
 
-## Compatible Reward Types
+| Key | Value |
+| --- | --- |
+| `arc:item_stack` | Stack with its count and components. |
+| `arc:item` | Item type without stack count or components. |
+| `arc:world` | Level in which the event occurs. |
+| `arc:block_position` | Block coordinates of the event, sometimes the player or entity position. |
 
-The following reward types can be used with this action type:
+## Related conditions and rewards
 
-<CompatibleRewardTypes />
+<CompatibleTypes />

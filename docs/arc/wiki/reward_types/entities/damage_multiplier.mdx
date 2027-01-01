@@ -1,36 +1,30 @@
 ---
-title: Damage Multiplier
+title: Damage multiplier
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/rewards/action-type-list";
-import RewardParameterTable from "@site/src/components/wiki/arc/rewards/reward-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:damage_multiplier` reward type multiplies the amount of damage dealt or received.
+`arc:damage_multiplier` · [Reward types](/projects/arc/wiki/reward_types)
 
-## Parameters
+Scales damage during an event that can change it. With [Hurt item](/projects/arc/wiki/action_types/items/on_hurt_item) this affects durability loss. The example halves the incoming amount.
 
-<RewardParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `multiplier` | [Number provider](/projects/arc/wiki/number-providers) | `1.0` |
 
 ## Example
 
-The following example will cause the player to deal double damage to other players.
+Use this object in the `rewards` array of [an action](/projects/arc/wiki/actions). See [common reward fields](/projects/arc/wiki/reward_types) for `chance` and `priority`.
 
-```json title="data/my_datapack/arc/pvp_strength.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_hurt_player",
-    "rewards": [
-        {
-            "type": "arc:damage_multiplier",
-            "multiplier": 2.0
-        }
-    ]
+  "type": "arc:damage_multiplier",
+  "multiplier": 0.5
 }
-
-## Compatible Action Types
-
-<CompatibleActionTypes />
 ```
+
+## Related actions
+
+<CompatibleTypes />

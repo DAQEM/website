@@ -1,19 +1,14 @@
 ---
-title: Chat
+title: "Chat"
+description: "Broadcast server announcements and reply to a direct or team message."
 ---
 
 ## Broadcast
-Sends a message to the entire server with a configured prefix.
 
-*   **Usage:** `/broadcast <message>`
-*   **Alias:** `/bc`
-*   **Permission:** `necessities.command.broadcast`
-*   **Default Level:** 2 (OP)
+Use `/broadcast Market opens in five minutes!` to send a message to everyone online. The built-in alias is `/bc`. This staff command checks `necessities.command.broadcast` and uses the [configured prefix](../getting-started/configuration.mdx). For example, announce a [new warp](../features/warps.mdx) with `/bc Visit the market with /warp market`.
 
 ## Reply
-Quickly replies to the last person who sent you a private message (via vanilla `/msg` or `/tell`).
 
-*   **Usage:** `/reply <message>`
-*   **Alias:** `/r`
-*   **Permission:** `necessities.command.reply`
-*   **Default Level:** 0 (Everyone)
+`/reply On my way` sends a private response to the last incoming direct or team message sender. The recipient must still be online. If there is no sender, start with `/msg Alex On my way`. Everyone has `necessities.command.reply` by default.
+
+Use an explicit recipient when multiple people are messaging you. Servers running [GriefLogger](/projects/grieflogger/wiki/player-actions/chat-commands) may record command text.

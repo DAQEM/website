@@ -1,46 +1,32 @@
-.---
-title: Saturation Level
+---
+title: Saturation level
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:saturation_level` condition type checks the player's current saturation level.
+`arc:saturation_level` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Checks the player’s current saturation, which can fall while the visible food bar stays full.
 
-<ConditionParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `saturation_level` | [Number provider](/projects/arc/wiki/number-providers) | `0.0` |
+| `comparison` | [Comparison](/projects/arc/wiki/json_formats#comparisons) | `==` |
 
 ## Example
 
-The following example gives speed if the player is fully saturated (saturation >= 20).
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/full_belly_run.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_sprint",
-    "conditions": [
-        {
-            "type": "arc:saturation_level",
-            "saturation_level": 20,
-            "comparison": ">="
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:effect",
-            "effect": {
-                "id": "minecraft:speed",
-                "duration": 40
-            }
-        }
-    ]
+  "type": "arc:saturation_level",
+  "saturation_level": 1,
+  "comparison": "<"
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

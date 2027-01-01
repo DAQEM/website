@@ -1,12 +1,14 @@
-# Getting Started
+---
+title: "Getting started"
+description: "Choose between the in-game editor and direct file edits."
+---
 
-Welcome to the **YAML Config** wiki. Whether you are a player trying to tweak some settings or a server administrator managing a modpack, this guide will walk you through everything you need to know.
+The [in-game menu](/projects/yaml-config/wiki/getting-started/keybindings) lists settings registered with YAML Config. It can show client settings alongside server settings when the server supports the menu and grants you access.
 
-YAML Config is a foundational library mod. While it doesn't add new blocks or items itself, it provides the powerful menu system that other mods use to let you configure their features.
+Try changing the [Questlines](/projects/questlines) tracker limit on your own client.
 
-### Quick Links
+1. Open **All Configs** with F12 and choose the Questlines client settings.
+2. Locate the `hud` section. Change `max_quests` from its default of four to two.
+3. Choose **Save Changes**. Open the menu again to check the value. With more than two quests pinned, the tracker shows up to two.
 
-*   [**Installation**](installation.mdx) - Step-by-step instructions for Fabric and NeoForge.
-*   [**Accessing the Menu**](keybindings.mdx) - How to open the configuration screen in-game.
-*   [**Using the Interface**](using-the-gui.mdx) - A comprehensive guide to editing values, lists, and handling errors.
-*   [**File Management**](file-management.mdx) - Where config files are stored and how to edit them manually.
+To undo this change, use **Reset Value** and save again. For a dedicated server without a game client, use [file management](/projects/yaml-config/wiki/getting-started/file-management).

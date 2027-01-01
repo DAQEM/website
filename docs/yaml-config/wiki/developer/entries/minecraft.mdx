@@ -1,49 +1,20 @@
-# Minecraft Types
+---
+title: "Identifiers and registries"
+description: "Store a Minecraft identifier or resolve a concrete registry entry."
+---
 
-These entries integrate directly with Minecraft's data structures, ensuring configuration safety and reducing parsing errors.
-
-### Identifier (ResourceLocation)
-
-Use this instead of a String when you need a `namespace:path`.
-
-```java
-// Default: minecraft:dirt
-IIdentifierConfigEntry blockId = builder.defineIdentifier(
-    "target_block",
-    Identifier.fromNamespaceAndPath("minecraft", "dirt")
-);
-
-// Accessing
-Identifier id = blockId.get();
-if (id.getNamespace().equals("minecraft")) { ... }
-```
-
-**GUI Behavior:** The input field validates that the text follows the `namespace:path` format (lowercase, valid characters).
-
-### Registry Entries
-
-This is a powerful feature that links a config entry directly to a Minecraft Registry (like Items, Blocks, Biomes, SoundEvents, etc.).
-
-It validates that the input string actually exists in the registry.
+Use `defineIdentifier` to retain a resource name as `net.minecraft.resources.Identifier`. Use `defineRegistry` to return the registered object itself.
 
 ```java
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
-
-// Define an entry that returns an Item object
-IRegistryConfigEntry<Item> rewardItem = builder.defineRegistry(
-    "reward_item",
-    Items.DIAMOND,
-    BuiltInRegistries.ITEM
-);
-
-// Usage
-Item item = rewardItem.get(); // Returns actual Item object, not a string
+var texture = builder.defineIdentifier("texture", Identifier.parse("example:guide/cover"));
+var prize = builder.defineRegistry("prize", Items.DIAMOND, BuiltInRegistries.ITEM);
+var target = builder.defineRegistry("target", Blocks.STONE, BuiltInRegistries.BLOCK);
 ```
 
-**Validation:**
-If a user types `minecraft:non_existent_item` in the config file:
-1.  The library attempts to look it up in `BuiltInRegistries.ITEM`.
-2.  It fails to find it.
-3.  A validation error occurs, and it falls back to the default (`Items.DIAMOND`).
+`texture.get()` is an identifier. A valid identifier does not guarantee a corresponding resource exists. `prize.get()` returns an item, so `new ItemStack(prize.get())` can create the configured reward. A registry entry stores the key on disk and looks it up in the supplied registry.
+
+## Try it in the editor
+
+Open [All Configs](/projects/yaml-config/wiki/getting-started/using-the-gui) and choose **Pick** for a registry entry. With [UI Lib 23.2.0](/projects/ui-lib/wiki/widgets/pickers), the picker supports searching by ID. The editor also accepts manual input. If the selected mod is removed, check that its IDs still resolve before applying the config.
+
+For a separate document that needs registry-aware codecs, see [YamlOps](/projects/yaml-config/wiki/developer/documents).

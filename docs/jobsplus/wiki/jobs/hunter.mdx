@@ -1,54 +1,38 @@
 ---
 title: Hunter
-description: The hunter is a master of hunting animals and monsters. Use the Hunter's power-ups to master your sword and bow!
 ---
 
-import InfoBox from "@site/src/components/ui/info-box";
+Kill a mob to earn XP based on its maximum health. A mob with 20 maximum health yields 5–10 base XP.
 
-<InfoBox
-    title="Hunter"
-    images={["/img/minecraft/items/iron_sword.png"]}
-    groups={[
-        {
-            title: "General Information",
-            data: [
-                { label: "Price", values: ["10 Coins"] },
-                { label: "Default Job", values: ["Yes"] },
-            ],
-        },
-    ]}
-/>
-
-The hunter is a master of hunting animals and monsters. Use the Hunter's power-ups to master your sword and bow!
-
-## How to Get Experience
-
--   Cooking meat
--   Killing mobs
+The lower bound is one quarter of maximum health and the upper bound is one half. Smoking recipes give another way to progress, at 2–4 XP per qualifying smelt.
 
 ## Power-ups
 
-| Power-Up             | Description                                          | Required Level  | Cost         |
-| -------------------- | ---------------------------------------------------- | --------------- | ------------ |
-| Sword Unbreaking I   | Swords are 10% less likely to take damage when used. | Hunter level 5  | 5 job coins  |
-| Sword Unbreaking II  | Swords are 20% less likely to take damage when used. | Hunter level 15 | 8 job coins  |
-| Sword Unbreaking III | Swords are 30% less likely to take damage when used. | Hunter level 30 | 10 job coins |
-| Sword Unbreaking IV  | Swords are 40% less likely to take damage when used. | Hunter level 50 | 12 job coins |
-| Sword Unbreaking V   | Swords are 50% less likely to take damage when used. | Hunter level 80 | 15 job coins |
-| Attack Speed I       | 10% faster attack speed.                             | Hunter level 5  | 5 job coins  |
-| Attack Speed II      | 20% faster attack speed.                             | Hunter level 15 | 8 job coins  |
-| Attack Speed III     | 30% faster attack speed.                             | Hunter level 30 | 10 job coins |
-| Attack Speed IV      | 40% faster attack speed.                             | Hunter level 50 | 12 job coins |
-| Attack Speed V       | 50% faster attack speed.                             | Hunter level 80 | 15 job coins |
-| Fire Arrows I        | Arrows have a 25% chance to ignite.                  | Hunter level 5  | 5 job coins  |
-| Fire Arrows II       | Arrows have a 50% chance to ignite.                  | Hunter level 15 | 8 job coins  |
-| Fire Arrows III      | Arrows have a 100% chance to ignite.                 | Hunter level 25 | 10 job coins |
-| Bow Unbreaking I     | Bows are 10% less likely to take damage when used.   | Hunter level 5  | 5 job coins  |
-| Bow Unbreaking II    | Bows are 20% less likely to take damage when used.   | Hunter level 15 | 8 job coins  |
-| Bow Unbreaking III   | Bows are 30% less likely to take damage when used.   | Hunter level 30 | 10 job coins |
-| Bow Unbreaking IV    | Bows are 40% less likely to take damage when used.   | Hunter level 50 | 12 job coins |
-| Bow Unbreaking V     | Bows are 50% less likely to take damage when used.   | Hunter level 80 | 15 job coins |
-| Multiple Arrows I    | Bows have a 10% chance to shoot 3 arrows.            | Hunter level 5  | 5 job coins  |
-| Multiple Arrows II   | Bows have a 25% chance to shoot 3 arrows.            | Hunter level 20 | 8 job coins  |
-| Multiple Arrows III  | Bows have a 25% chance to shoot 5 arrows.            | Hunter level 35 | 10 job coins |
-| Multiple Arrows IV   | Bows have a 50% chance to shoot 5 arrows.            | Hunter level 60 | 15 job coins |
+The [job](/projects/jobsplus/wiki/jobs) ID is `jobsplus:hunter`. Its base price after the free slots is 10 [coins](/projects/jobsplus/wiki/getting-started/coins). These are the default levels and prices before [server adjustments](/projects/jobsplus/wiki/configuration).
+
+| Power-up | Level | Coins | Parent | Effect |
+| --- | ---: | ---: | --- | --- |
+| Attack Speed I | 5 | 5 | — | Increase your attack speed by 10%. |
+| Bow Unbreaking I | 5 | 5 | — | Bows are 10% less likely to take damage when used. |
+| Fire Arrows I | 5 | 5 | — | Arrows have a 25% chance to ignite. |
+| Multiple Arrows I | 5 | 5 | — | Bows have a 10% chance to shoot 3 arrows. |
+| Sword Unbreaking I | 5 | 5 | — | Swords are 10% less likely to take damage when used. |
+| Attack Speed II | 15 | 8 | Attack Speed I | Increase your attack speed by 20%. |
+| Bow Unbreaking II | 15 | 8 | Bow Unbreaking I | Bows are 20% less likely to take damage when used. |
+| Fire Arrows II | 15 | 8 | Fire Arrows I | Arrows have a 50% chance to ignite. |
+| Sword Unbreaking II | 15 | 8 | Sword Unbreaking I | Swords are 20% less likely to take damage when used. |
+| Multiple Arrows II | 20 | 8 | Multiple Arrows I | Bows have a 25% chance to shoot 3 arrows. |
+| Fire Arrows III | 25 | 10 | Fire Arrows II | Arrows have a 100% chance to ignite. |
+| Attack Speed III | 30 | 10 | Attack Speed II | Increase your attack speed by 30%. |
+| Bow Unbreaking III | 30 | 10 | Bow Unbreaking II | Bows are 30% less likely to take damage when used. |
+| Sword Unbreaking III | 30 | 10 | Sword Unbreaking II | Swords are 30% less likely to take damage when used. |
+| Multiple Arrows III | 35 | 10 | Multiple Arrows II | Bows have a 25% chance to shoot 5 arrows. |
+| Attack Speed IV | 50 | 12 | Attack Speed III | Increase your attack speed by 40%. |
+| Bow Unbreaking IV | 50 | 12 | Bow Unbreaking III | Bows are 40% less likely to take damage when used. |
+| Sword Unbreaking IV | 50 | 12 | Sword Unbreaking III | Swords are 40% less likely to take damage when used. |
+| Multiple Arrows IV | 60 | 15 | Multiple Arrows III | Bows have a 50% chance to shoot 5 arrows. |
+| Attack Speed V | 80 | 15 | Attack Speed IV | Increase your attack speed by 50%. |
+| Bow Unbreaking V | 80 | 15 | Bow Unbreaking IV | Bows are 50% less likely to take damage when used. |
+| Sword Unbreaking V | 80 | 15 | Sword Unbreaking IV | Swords are 50% less likely to take damage when used. |
+
+With [Jobs+ Tools](/projects/jobsplus-tools/wiki/progression), Hunter levels unlock equipment (compound bow, longsword). To check a missing XP gain, see [experience and HUD](/projects/jobsplus/wiki/getting-started/how_to_get_exp).

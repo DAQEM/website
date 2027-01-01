@@ -1,0 +1,32 @@
+---
+title: "World data and attachments"
+description: "Save world settings or per-player progress, including progress for offline players."
+---
+
+Use `WorldData<T>` for one value per world and `PlayerAttachment<T>` for one value per player UUID. Both are in `com.daqem.knot.api.data`. Declare a single key for each file and use a codec that can read everything it writes.
+
+```java
+static final WorldData<Integer> REVISION =
+        new WorldData<>(Example.API.getId("revision"), Codec.INT, () -> 0);
+static final PlayerAttachment<Integer> POINTS =
+        new PlayerAttachment<>(Example.API.getId("points"), Codec.INT, () -> 0);
+
+static void grant(MinecraftServer server, UUID recipient) {
+    POINTS.update(server, recipient, old -> old + 1);
+    REVISION.update(server, old -> old + 1);
+}
+```
+
+## Read and update safely
+
+Call these methods on the server thread while world storage is open. `get(player)` and `get(server, uuid)` share a record across respawns and reconnects. `find(server, uuid)` checks without creating a record. `remove` deletes one.
+
+Updates mark storage dirty. If you edit a mutable value in place, call `markDirty(server)`. Keep the static key across worlds and discard references to values when the server stops.
+
+## Verify persistence
+
+Grant a point, save the world and restart. Read the player's UUID before they join. The example creates `data/example/points.dat` and `data/example/revision.dat` under the world directory. Attachments store a UUID map there, leaving player files untouched.
+
+If an existing file cannot be decoded completely, access fails. Back up the file and repair the codec or restore a compatible save before restarting.
+
+See [Questlines](/projects/questlines) for an example of shared progress, or [YAML Config](/projects/yaml-config) for settings an administrator should edit by hand.

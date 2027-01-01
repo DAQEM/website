@@ -1,45 +1,30 @@
 ---
-title: Riding Entity Type
+title: Riding entity type
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:riding_entity_type` condition type checks the type of entity the player is currently riding.
+`arc:riding_entity_type` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Matches the type of the vehicle the player is riding. This uses the player’s mount even if the event concerns another entity.
 
-<ConditionParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `entity_type` | ID | Required |
 
 ## Example
 
-The following example gives speed when riding a pig.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/fast_pig.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_horse_ride",
-    "conditions": [
-        {
-            "type": "arc:riding_entity_type",
-            "entity_type": "minecraft:pig"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:effect",
-            "effect": {
-                "id": "minecraft:speed",
-                "duration": 20
-            }
-        }
-    ]
+  "type": "arc:riding_entity_type",
+  "entity_type": "minecraft:pig"
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

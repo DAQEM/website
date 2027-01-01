@@ -1,22 +1,27 @@
 ---
-title: Commands
-sidebar_position: 6
+title: "Commands"
 ---
 
-There are many commands that will help you progress in your jobs experience the way you want to. Please note that you need OP to use these commands. The commands can be found below.
+## Player commands
 
-**/job set coins [playername] [number of coins]** sets the number of coins for a player.
+| Command | Result |
+| --- | --- |
+| `/jobsplus hud` | Edit the selected status bars. |
+| `/jobsplus itemtag` | Print the main-hand item's tags for [data pack conditions](/projects/arc/wiki/condition_types). |
+| `/jobsplus attributes` | Print synchronized attributes and their modifiers. |
 
-**/job set experience [playername] [job] [amount of experience]** sets the experience for the players job.
+## Game master commands
 
-**/job set level [playername] [job] [level]** sets the job level for the player.
+Use a single online player as the target and a namespaced job ID such as `jobsplus:miner`. The set commands replace values. Check progress before using them on a live server.
 
-**/job set powerup [playername] [job] clear** clears all power-ups for the specified job.
+| Command | Result |
+| --- | --- |
+| `/job debug [player]` | Inspect the target's jobs and actions. Omit the player to inspect yourself in game. |
+| `/job set level <player> <job> <level>` | Set a nonnegative integer level. |
+| `/job set experience <player> <job> <xp>` | Set job experience. |
+| `/job set coins <player> <coins>` | Replace the shared balance. |
+| `/job set powerup <player> <job> <powerup> <state>` | Select a power-up ID and state with command completion. States are ACTIVE, INACTIVE, NOT_OWNED and LOCKED. |
+| `/job set powerup <player> <job> clear` | Clear the job's power-ups. |
+| `/jobsplus toggleexp`, `/jobsplus togglecoins` | Toggle your own XP or coin gains. Run again to reverse the change. |
 
-**/job set powerup [playername] [job] ACTIVE** makes the powerup active.
-
-**/job set powerup [playername] [job] INACTIVE** deactivates the powerup.
-
-**/job set powerup [playername] [job] LOCKED** means you don't have the required level or coins. It can also mean you need to buy the power-up before it first.
-
-**/job set powerup [playername] [job] NOT-OWNED** means you don't own the power-up, but it is available to buy.
+To test the [iron tools](/projects/jobsplus-tools/wiki/progression) on a copy of the world, start Miner and run `/job set level @s jobsplus:miner 40`. Try crafting an iron hammer.

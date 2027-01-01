@@ -1,41 +1,25 @@
 ---
-title: Inventory Full
+title: Inventory full
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:inventory_full` condition type checks if the player's inventory has no empty slots.
+`arc:inventory_full` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Checks for the absence of a free inventory slot. A partially filled stack can still accept more matching items.
 
-<ConditionParameterTable />
+This condition takes no extra fields.
 
 ## Example
 
-The following example warns the player when their inventory is full after picking up an item.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/inventory_full_warn.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_pickup_item",
-    "conditions": [
-        {
-            "type": "arc:inventory_full"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:command",
-            "command": "tellraw %player% {\"text\":\"Your inventory is full!\",\"color\":\"red\"}"
-        }
-    ]
+  "type": "arc:inventory_full"
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

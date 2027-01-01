@@ -1,42 +1,53 @@
 ---
-title: API
-description: Information for developers about the GriefLogger API and how to interact with it.
+title: "History services"
+description: "Read block history asynchronously and log a custom interaction with GriefLogger services."
 ---
 
-import Admonition from '@theme/Admonition';
+GriefLogger 26.4 exposes internal Java services in `com.daqem.grieflogger.database.service.Services`. These have no stable API guarantee. Use a matching [Gradle dependency](../gradle-setup.mdx) and access them only after GriefLogger has successfully initialized the [database](../database/index.mdx).
 
-Currently, GriefLogger **does not provide a formal, stable API** for other mods to interact with. The project is primarily focused on its functionality as a standalone server tool.
+## Read a block's history
 
-### Why is there no API?
+In a permission-checked server callback with a `ServerLevel level` and a `BlockPos pos`, request placement and break history asynchronously. Copy a mutable position before handing it to the worker.
 
--   **Stability:** Providing a stable API requires a significant commitment. The internal structure of the mod is subject to change as new features are added and existing ones are refactored. Exposing these internals as a public API would risk breaking other mods with each update.
--   **Focus:** The development focus is on the core features of logging and data retrieval for server administrators.
-
-### Can I still interact with GriefLogger?
-
-While not officially supported, developers are free to explore the mod's open-source code. If you need to add custom logging from your own mod, you can inspect the `Services` interface (`com.daqem.grieflogger.database.service.Services`) to see how data is inserted into the database.
-
-**Example (for educational purposes only):**
 ```java
-// WARNING: This is NOT a stable API and may break at any time.
 import com.daqem.grieflogger.database.service.Services;
-import com.daqem.grieflogger.model.action.BlockAction;
+import org.slf4j.Logger;
 
-// ...
-
-Services.BLOCK.insertMaterial(
-    player.getUUID(),
-    player.level().dimension().location().toString(),
-    pos,
-    "my_mod:custom_block",
-    BlockAction.INTERACT_BLOCK
-);
+// Inside a server callback with a Logger named logger
+Services.BLOCK.getBlockHistoryAsync(level, pos.immutable(), rows -> {
+    for (var row : rows) {
+        logger.info("{} {} at {}", row.getUser().getName(),
+                row.getAction().name(), row.getTime().time());
+    }
+});
 ```
 
-<Admonition type="danger" title="Use at Your Own Risk">
-    Interacting with the mod's internals this way is not supported. Your mod may break with any GriefLogger update. You will be responsible for maintaining this integration yourself.
-</Admonition>
+The query runs on a worker and GriefLogger dispatches completed callbacks during a server post-tick. `IHistory` also exposes `getPosition()` and `getComponentWithPos()`. Avoid logging sensitive details on public servers.
 
-### The Future of the API
+## Choose the correct service
 
-If you are a developer and have a strong use case for a GriefLogger API, please **[open a feature request](https://github.com/DAQEM/GriefLogger/issues)** on our GitHub repository. Describe what functionality you need and why. If there is sufficient community interest, the development of a formal API may be considered for a future release.
+| Question | Method |
+| --- | --- |
+| Was a block placed or broken? | `Services.BLOCK.getBlockHistoryAsync(level, pos, callback)` |
+| Was a door used? | `Services.BLOCK.getInteractionHistoryAsync(level, positions, callback)` with both positions |
+| What changed inside a container? | `Services.CONTAINER.getHistory(level, pos)`, a synchronous database query |
+
+[Container inspection](../inspecting-lookup/inspect-command.mdx) combines transfers and interactions. Avoid blocking the tick thread with synchronous queries. Service calls bypass command permissions, so check the caller before returning records.
+
+## Record a custom interaction
+
+When a modded block has no existing logging hook, use the registered block ID and the player's current dimension. Verify that a normal click is not already [recorded](../player-actions/block-interactions.mdx) before adding your own event handler.
+
+```java
+import com.daqem.grieflogger.database.service.Services;
+import com.daqem.grieflogger.model.action.BlockAction;
+import net.minecraft.core.registries.BuiltInRegistries;
+
+// Inside a server interaction callback with ServerPlayer player and BlockPos pos
+var level = player.level();
+String id = BuiltInRegistries.BLOCK.getKey(level.getBlockState(pos).getBlock()).toString();
+Services.BLOCK.insertMaterial(player.getUUID(),
+        level.dimension().identifier().toString(), pos, id, BlockAction.INTERACT_BLOCK);
+```
+
+Allow for the [write queue](../getting-started/configuration.mdx) before checking the result with `/gl lookup a.interact_block r.5`.

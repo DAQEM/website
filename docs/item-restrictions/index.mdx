@@ -1,27 +1,18 @@
 ---
-title: Item Restrictions
-sidebar_position: 1
+title: "Item Restrictions"
 hide_title: true
 ---
-import ProjectHeader from "@site/src/components/projects/project-header"
-import { projectsBySlug } from "@site/src/lib/projects"
+
+import ProjectHeader from "@site/src/components/projects/project-header";
+import { projectsBySlug } from "@site/src/lib/projects";
 
 <ProjectHeader {...projectsBySlug["item-restrictions"]} />
 
-**Item Restrictions** is a powerful, data-driven mod that allows server admins and modpack creators to restrict specific interactions with items and blocks based on custom conditions.
+An item can be available in a chest but still be locked for crafting, mining or combat. Each rule names the actions to block and the [Arc conditions](/projects/arc/wiki/condition_types) that must all match.
 
-Whether you want to prevent players from using diamond tools until they reach a certain experience level, stop players from placing lava in the Overworld, or disable crafting of specific endgame items, Item Restrictions handles it all through a simple JSON format.
+![Item Restrictions tooltip explaining locked actions and the Miner level 60 requirement on a Diamond Hammer](/img/screenshots/item-restrictions/restricted-tooltip.png)
 
-## Key Features
-
-*   **Data-Driven:** All restrictions are defined in JSON files. You can add them via **Datapacks** or the global **Config** folder.
-*   **Arc Lib Integration:** Powered by [Arc Lib](/projects/arc), allowing you to use an extensive list of conditions (XP level, dimension, biome, advancements, etc.) to trigger restrictions.
-*   **Granular Control:** Restrict specific actions like Crafting, Smelting, Brewing, Enchanting, Block Breaking, Entity Interaction, and more.
-*   **Client & Server Sync:** Restrictions are synced to the client to provide visual feedback and prevent "ghost" item usage.
-
-## Dependencies
-
-Item Restrictions requires the following mods:
-*   [**Arc Lib**](/projects/arc) - Provides the condition system and data handling.
-*   [**YAML Config**](/projects/yaml-config) - For global configuration.
-*   [**Architectury API**](https://docs.architectury.dev/) - For cross-platform compatibility (Forge/Fabric/NeoForge).
+- **Players** — [read a restriction tooltip](/projects/item-restrictions/wiki/getting-started/installation) or open the [quest](/projects/questlines/wiki/playing) that unlocks an item.
+- **Pack makers** — [write your first rule](/projects/item-restrictions/wiki/creating-restrictions/file-structure), [choose the action](/projects/item-restrictions/wiki/creating-restrictions/restriction-types) and [test a job or quest gate](/projects/item-restrictions/wiki/examples).
+- **Server owners** — [exclude a bundled restriction](/projects/item-restrictions/wiki/getting-started/configuration) without editing a mod jar.
+- **Developers** — [query the active rules and add unlock links](/projects/item-restrictions/wiki/api).

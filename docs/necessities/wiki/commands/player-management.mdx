@@ -1,59 +1,31 @@
 ---
-title: Player Management
+title: "Player management"
+description: "Manage nicknames, flight, invulnerability, game mode, visibility, food and health."
 ---
 
-Commands for managing player states and abilities.
+[Configure access](../getting-started/configuration.mdx) before granting staff commands. Most targetable commands use the same permission for the caller and for changing other players.
 
-## Gamemode
-Change your gamemode.
+## Nicknames
 
-*   **Usage:** `/gamemode <survival|creative|adventure|spectator> [player]`
-*   **Alias:** `/gm` (Default)
-*   **Permission:** `necessities.command.gamemode`
-*   **Default Level:** 2 (OP)
+`/nick River` changes your display name and tab-list name. `/nick` or `/delnick` clears it. Both `necessities.command.nick` and `necessities.command.delnick` default to everyone. Clearing someone else's name with `/delnick Alex` also requires `necessities.command.delnick.others`.
 
-## Fly
-Toggle flight mode.
+`general.maxNickLength` defaults to 16. The highest granted `necessities.nick.length.<number>` from 1 to 32 overrides that setting. `necessities.nick.length.unlimited` allows 256 characters. Formatting codes count toward the length. When `general.allowColorsInNick` is false, nicknames containing an ampersand or section sign are rejected.
 
-*   **Usage:** `/fly [player]`
-*   **Permission:** `necessities.command.fly`
-*   **Default Level:** 2 (OP)
+## Staff commands
 
-## God Mode
-Toggle invincibility. Prevents all incoming damage.
+Without a permission override these require level 2. Omit the target to act on yourself. For commands with `[targets]`, a selector can affect multiple players.
 
-*   **Usage:** `/god [player]`
-*   **Permission:** `necessities.command.god`
-*   **Default Level:** 2 (OP)
+| Command | Permission | Effect |
+| --- | --- | --- |
+| `/gamemode <mode> [targets]` | `necessities.command.gamemode` | Set the game mode. `/gm survival Alex` uses the default alias. |
+| `/fly [targets]` | `necessities.command.fly` | Toggle flight. Turning it off while airborne stops flight immediately. |
+| `/god [player]` | `necessities.command.god` | Toggle invulnerability for yourself or another player by name. |
+| `/heal [targets]` | `necessities.command.heal` | Restore health, food and saturation, extinguish fire and clear all effects, including beneficial ones. |
+| `/feed [targets]` | `necessities.command.feed` | Restore food and saturation without clearing effects. |
+| `/vanish [targets]` | `necessities.command.vanish` | Toggle visibility to regular players. The default alias is `/v`. |
 
-## Heal
-Restores health, saturation, eliminates fire, and removes negative potion effects.
-
-*   **Usage:** `/heal [player]`
-*   **Permission:** `necessities.command.heal`
-*   **Default Level:** 2 (OP)
-
-## Feed
-Restores hunger and saturation levels.
-
-*   **Usage:** `/feed [player]`
-*   **Permission:** `necessities.command.feed`
-*   **Default Level:** 2 (OP)
+Flight and god mode also depend on `general.flyAllow` and `general.godModeAllow`. For inventory access, see [inventory commands](./inventory-utility.mdx).
 
 ## AFK
-Marks you as Away From Keyboard. This status is automatically removed if you move or send a chat message.
 
-*   **Usage:** `/afk`
-*   **Permission:** `necessities.command.afk`
-*   **Default Level:** 0 (Everyone)
-
-## Nickname
-Change your display name in chat and the tab list.
-
-*   **Usage:** `/nick <name>`
-*   **Permission:** `necessities.command.nick`
-*   **Default Level:** 0 (Everyone)
-
-To remove a nickname:
-*   **Usage:** `/delnick [player]`
-*   **Permission:** `necessities.command.delnick` (Self), `necessities.command.delnick.others` (Others)
+The 26.4 build registers `/afk` and its `necessities.command.afk` permission but has no executable action for that command. Enabling the entry alone does not provide a manual AFK toggle.

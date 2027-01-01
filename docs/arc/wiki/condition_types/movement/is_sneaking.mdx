@@ -1,40 +1,25 @@
 ---
-title: Is Sneaking
+title: Is sneaking
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:is_sneaking` condition type checks if the player is crouching/sneaking.
+`arc:is_sneaking` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Tests whether the player is crouching at the moment of the event. Use it to require a sneak interaction.
 
-<ConditionParameterTable />
+This condition takes no extra fields.
 
 ## Example
 
-The following example cancels fall damage if the player lands while sneaking.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/safe_landing.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_land",
-    "conditions": [
-        {
-            "type": "arc:is_sneaking"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:cancel_action"
-        }
-    ]
+  "type": "arc:is_sneaking"
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

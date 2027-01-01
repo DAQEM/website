@@ -1,49 +1,17 @@
 ---
-title: Installation
-description: How to add Knot to your development environment.
+title: "Installation"
+description: "Install Knot 23.6.1 for Minecraft 26.4 and check common loader errors."
 ---
 
-To use Knot in your multi-loader project (Fabric/NeoForge), you need to add it to your `build.gradle` and `gradle.properties`.
+1. Select a Minecraft **26.4** profile running Java 25. Check whether it uses Fabric or NeoForge.
+2. Get the matching **Knot 23.6.1** file from the [project page](/projects/knot). On Fabric, install Fabric API for 26.4 as well.
+3. Put the jar in the profile's `mods` directory. For a dedicated server, use its own `mods` directory. Remove duplicate Knot versions from that instance.
+4. Restart and check the loader log for `knot`. There is no separate setup menu.
 
-### Repositories
+Knot declares Fabric API `0.169.4+26.4` or newer on Fabric. The NeoForge build targets `26.4.0.25-beta`. A consuming mod may require a newer loader.
 
-First, add the DAQEM Studios Maven to your build script.
+## Where to install it
 
-```groovy
-repositories {
-    maven { url "https://maven.daqem.com/releases" }
-}
-```
+Install Knot wherever a mod that requires it runs. For example, [Questlines](/projects/questlines) has both a client interface and server logic. A server using only [GriefLogger](/projects/grieflogger) can keep its logging dependencies on the server.
 
-### Dependencies
-
-Add the dependency for **Knot**.
-
-```groovy
-dependencies {
-    // Replace ${knot_version} with the latest version (e.g. 19.0.0)
-    modImplementation "com.daqem.knot:knot-common:${knot_version}"
-}
-```
-
-If you are using an Architectury-style setup, ensure you add the platform-specific jars to your Fabric and NeoForge subprojects:
-
-**Fabric `build.gradle`:**
-```groovy
-dependencies {
-    modImplementation "com.daqem.knot:knot-fabric:${knot_version}"
-}
-```
-
-**NeoForge `build.gradle`:**
-```groovy
-dependencies {
-    modImplementation "com.daqem.knot:knot-neoforge:${knot_version}"
-}
-```
-
-### Versioning
-
-Knot follows the DAQEM Studios versioning strategy:
-*   **Major Version:** Matches the Minecraft "Game Drop" / Architectury Major version (e.g., `19.x.x` for Minecraft 1.21.11).
-*   **Minor/Patch:** Feature updates and bug fixes.
+If the loader reports a missing dependency after installation, check the file's Minecraft version, loader and minimum version in the error. A `knot-common` Maven artifact is for [compiling shared code](/projects/knot/wiki/gradle-setup).

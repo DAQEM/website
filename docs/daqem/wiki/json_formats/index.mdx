@@ -1,7 +1,32 @@
 ---
-title: JSON Formats
+title: "Create a data pack"
 ---
 
-import DocCardList from "@theme/DocCardList";
+Start with a folder called `workshop` in your world's `datapacks` directory. Put `pack.mcmeta` and `data` directly inside it. If you distribute a ZIP, open it and check that those two entries are at the root.
 
-<DocCardList className="category-list" />
+```json title="pack.mcmeta"
+{
+  "pack": {
+    "description": "Workshop progression",
+    "min_format": 129,
+    "max_format": 129
+  }
+}
+```
+
+## Choose a namespace
+
+Use a lowercase namespace such as `workshop` for files you own. A colon separates it from the path in an ID. For example, `data/workshop/jobsplus/jobs/mason.json` defines `workshop:mason`. Subdirectories become part of the path.
+
+| Task | Path under `data/workshop/` |
+| --- | --- |
+| [Reward an event](/projects/arc/wiki/actions) | `arc/stone_bonus.json` |
+| [Define a job](/projects/jobsplus/wiki/custom-jobs) | `jobsplus/jobs/mason.json` |
+| [Write a quest](/projects/questlines/wiki/first-quest) | `questlines/quarry/stone.json` |
+| [Restrict an item](/projects/item-restrictions/wiki/creating-restrictions/file-structure) | `itemrestrictions/restrictions/pickaxe.json` |
+
+Use [block IDs](/docs/daqem/wiki/json_formats/block) or item IDs in fields that ask for them. A leading `#` means a tag only where that field accepts tags. JSON strings need double quotes. Leave comments and trailing commas out of JSON.
+
+## Test one file at a time
+
+Run `/reload` with operator access. Check `/datapack list enabled` and the first error in `logs/latest.log`. If a valid file has no effect, check the namespace, directory spelling, mod installation and whether a higher-priority pack replaces the same file. Questlines also provides [validation and debugging](/projects/questlines/wiki/commands).

@@ -1,0 +1,42 @@
+---
+title: "Create a job"
+---
+
+Make a [26.4 data pack](/docs/daqem/wiki/json_formats). These two files add a job and a way to earn XP in it. The path gives the job its ID.
+
+```json title="data/workshop/jobsplus/jobs/mason.json"
+{"price": 10, "color": "#BFA485", "icon": {"id": "minecraft:bricks"}}
+```
+
+```json title="data/workshop/arc/mason/place_bricks.json"
+{
+  "holder": {"type": "jobsplus:job", "id": "workshop:mason"},
+  "type": "arc:on_place_block",
+  "conditions": [{"type": "arc:block", "block": "minecraft:bricks"}],
+  "rewards": [{"type": "jobsplus:job_exp", "min": 2, "max": 2}]
+}
+```
+
+Run `/reload`, start the job and place bricks. The [action holder](/projects/arc/wiki/action_holders) directs the two base XP to Mason. For a translated name, put the following strings in a client resource pack.
+
+```json title="assets/jobsplus/lang/en_us.json"
+{
+  "jobsplus.job.workshop.mason.name": "Mason",
+  "jobsplus.job.workshop.mason.description": "Place bricks to gain experience.",
+  "jobsplus.powerup.workshop.mason.bonus.name": "Brick bonus",
+  "jobsplus.powerup.workshop.mason.bonus.description": "Earn one extra XP for placing bricks."
+}
+```
+
+## Add a power-up
+
+```json title="data/workshop/jobsplus/powerups/mason/bonus.json"
+{
+  "job": "workshop:mason", "price": 3, "required_level": 5,
+  "icon": {"id": "minecraft:brick"}
+}
+```
+
+The node defines a purchase. Give it an effect in a **second** action file. Copy `place_bricks.json` to `bonus.json` in the same Arc folder, set both XP bounds to 1 and append `{"type":"jobsplus:has_powerup_activated","powerup":"workshop:mason/bonus"}` to its conditions. Buy the node and compare gains with the node on and off.
+
+Use `parent` for a prerequisite power-up ID and `type` for `basic`, `advanced` or `mastery`. See the [integration reference](/projects/jobsplus/wiki/integrations) for more triggers and rewards.

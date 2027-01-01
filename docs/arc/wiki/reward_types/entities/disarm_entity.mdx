@@ -1,41 +1,32 @@
 ---
-title: Disarm Entity
+title: Disarm entity
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/rewards/action-type-list";
-import RewardParameterTable from "@site/src/components/wiki/arc/rewards/reward-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:disarm_entity` reward type causes the target entity to drop an item from a specific slot.
+`arc:disarm_entity` · [Reward types](/projects/arc/wiki/reward_types)
 
-## Parameters
+Drops equipment from the event’s living target and clears that slot. `item_target` selects the slot and `position_target` specifies where the stack lands.
 
-<RewardParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `item_target` | [Item target](/projects/arc/wiki/json_formats#targets) | `main_hand` |
+| `position_target` | `player`, `entity`, `block` | `entity` |
 
 ## Example
 
-The following example disarms the opponent's main hand when dealing a critical hit.
+Use this object in the `rewards` array of [an action](/projects/arc/wiki/actions). See [common reward fields](/projects/arc/wiki/reward_types) for `chance` and `priority`.
 
-```json title="data/my_datapack/arc/crit_disarm.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_hurt_entity",
-    "conditions": [
-        {
-            "type": "arc:critical_hit"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:disarm_entity",
-            "item_target": "MAIN_HAND"
-        }
-    ]
+  "type": "arc:disarm_entity",
+  "item_target": "main_hand",
+  "position_target": "entity"
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

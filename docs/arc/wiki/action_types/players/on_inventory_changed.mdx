@@ -1,0 +1,52 @@
+---
+title: Inventory changed
+---
+
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
+
+`arc:on_inventory_changed` · [Action types](/projects/arc/wiki/action_types)
+
+Batches changed slots once per tick. The slot list is available to integrations. This checks the current inventory for a diamond and adds glow when it changes. Avoid rewards that modify the inventory and trigger another change.
+
+## Example action
+
+```json title="data/example/arc/on_inventory_changed.json"
+{
+  "holder": {
+    "type": "arc:player",
+    "id": "arc:player"
+  },
+  "type": "arc:on_inventory_changed",
+  "conditions": [
+    {
+      "type": "arc:item_in_inventory",
+      "item": "minecraft:diamond"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "arc:effect",
+      "effect": {
+        "id": "minecraft:glowing",
+        "duration": 60
+      }
+    }
+  ]
+}
+```
+
+[Install and test this action](/projects/arc/wiki/actions) · [Item in inventory condition](/projects/arc/wiki/condition_types/items/item_in_inventory) · [Effect reward](/projects/arc/wiki/reward_types/effects/effect)
+
+## Event data
+
+These [action data](/projects/arc/wiki/action_data) keys accompany the player when the event fires.
+
+| Key | Value |
+| --- | --- |
+| `arc:world` | Level in which the event occurs. |
+| `arc:block_position` | Block coordinates of the event, sometimes the player or entity position. |
+| `arc:changed_slots` | Batch of inventory slots changed this tick. |
+
+## Related conditions and rewards
+
+<CompatibleTypes />

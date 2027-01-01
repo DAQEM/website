@@ -1,53 +1,53 @@
 ---
-title: Get Destroy Speed
+title: Calculate mining speed
 ---
 
-import ActionDataTable from "@site/src/components/wiki/arc/actions/action-data-table";
-import CompatibleConditionTypes from "@site/src/components/wiki/arc/actions/condition-type-list";
-import CompatibleRewardTypes from "@site/src/components/wiki/arc/actions/reward-type-list";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:on_get_destroy_speed` action type is triggered when a player is determining how quickly they can break a block. This action type allows you to modify the destroy speed based on various conditions.
+`arc:on_get_destroy_speed` · [Action types](/projects/arc/wiki/action_types)
 
-## Action Data
+Runs when Minecraft calculates mining speed. The game can ask for this value repeatedly. Use a speed modifier and avoid issuing items here. This example doubles speed on logs.
 
-When this action is triggered, the following [action data](/docs/arc/wiki/action_data/index.mdx) is made available to be used by conditions and rewards:
+## Example action
 
-<ActionDataTable />
-
-## Example
-
-The following example will double the player's destroy speed when they are breaking a diamond block.
-
-```json title="data/my_datapack/arc/double_speed_for_diamond_block.json"
+```json title="data/example/arc/on_get_destroy_speed.json"
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_get_destroy_speed",
-    "conditions": [
-        {
-            "type": "arc:block",
-            "block": "minecraft:diamond_block"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:destroy_speed_multiplier",
-            "multiplier": 2.0
-        }
-    ]
+  "holder": {
+    "type": "arc:player",
+    "id": "arc:player"
+  },
+  "type": "arc:on_get_destroy_speed",
+  "conditions": [
+    {
+      "type": "arc:blocks",
+      "blocks": [
+        "#minecraft:logs"
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "arc:destroy_speed_multiplier",
+      "multiplier": 2
+    }
+  ]
 }
 ```
 
-## Compatible Condition Types
+[Install and test this action](/projects/arc/wiki/actions) · [Blocks condition](/projects/arc/wiki/condition_types/blocks/blocks) · [Destroy speed multiplier reward](/projects/arc/wiki/reward_types/blocks/destroy_speed_multiplier)
 
-The following condition types can be used with this action type:
+## Event data
 
-<CompatibleConditionTypes />
+These [action data](/projects/arc/wiki/action_data) keys accompany the player when the event fires.
 
-## Compatible Reward Types
+| Key | Value |
+| --- | --- |
+| `arc:block_state` | Block and its properties. On a walk event this is the block under the player. |
+| `arc:block_position` | Block coordinates of the event, sometimes the player or entity position. |
+| `arc:item_stack` | Stack with its count and components. |
+| `arc:item` | Item type without stack count or components. |
+| `arc:world` | Level in which the event occurs. |
 
-The following reward types can be used with this action type:
+## Related conditions and rewards
 
-<CompatibleRewardTypes />
+<CompatibleTypes />

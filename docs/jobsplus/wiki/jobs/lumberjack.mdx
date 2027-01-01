@@ -1,45 +1,29 @@
 ---
 title: Lumberjack
-description: The lumberjack is a master of chopping wood. Use the Lumberjack's power-ups to chop wood faster and receive more drops!
 ---
 
-import InfoBox from "@site/src/components/ui/info-box";
+Strip logs for 2–4 XP. Break axe-mineable blocks with a hardness of at least 2 for 2–4 XP.
 
-<InfoBox
-    title="Lumberjack"
-    images={["/img/minecraft/items/golden_axe.png"]}
-    groups={[
-        {
-            title: "General Information",
-            data: [
-                { label: "Price", values: ["10 Coins"] },
-                { label: "Default Job", values: ["Yes"] },
-            ],
-        },
-    ]}
-/>
-
-The lumberjack is a master of chopping wood. Use the Lumberjack's power-ups to chop wood faster and receive more drops!
-
-## How to Get Experience
-
--   Breaking wooden blocks
--   Stripping logs
+Try stripping an oak log before cutting it down. Soft decorations can break quickly with an axe but miss the hardness check.
 
 ## Power-ups
 
-| Power-Up           | Description                                                   | Required Level      | Cost         |
-| ------------------ | ------------------------------------------------------------- | ------------------- | ------------ |
-| Axe Unbreaking I   | Axes are 10% less likely to take damage when used.            | Lumberjack level 5  | 5 job coins  |
-| Axe Unbreaking II  | Axes are 20% less likely to take damage when used.            | Lumberjack level 15 | 8 job coins  |
-| Axe Unbreaking III | Axes are 30% less likely to take damage when used.            | Lumberjack level 30 | 10 job coins |
-| Axe Unbreaking IV  | Axes are 40% less likely to take damage when used.            | Lumberjack level 50 | 12 job coins |
-| Axe Unbreaking V   | Axes are 50% less likely to take damage when used.            | Lumberjack level 80 | 15 job coins |
-| Axe Efficiency I   | Axes chop 10% faster.                                         | Lumberjack level 5  | 5 job coins  |
-| Axe Efficiency II  | Axes chop 20% faster.                                         | Lumberjack level 15 | 8 job coins  |
-| Axe Efficiency III | Axes chop 30% faster.                                         | Lumberjack level 30 | 10 job coins |
-| Axe Efficiency IV  | Axes chop 40% faster.                                         | Lumberjack level 50 | 12 job coins |
-| Axe Efficiency V   | Axes chop 50% faster.                                         | Lumberjack level 80 | 15 job coins |
-| Double Drops I     | Grants a 5% chance to get double drops when harvesting wood.  | Lumberjack level 10 | 5 job coins  |
-| Double Drops II    | Grants a 10% chance to get double drops when harvesting wood. | Lumberjack level 25 | 10 job coins |
-| Double Drops III   | Grants a 20% chance to get double drops when harvesting wood. | Lumberjack level 50 | 15 job coins |
+The [job](/projects/jobsplus/wiki/jobs) ID is `jobsplus:lumberjack`. Its base price after the free slots is 10 [coins](/projects/jobsplus/wiki/getting-started/coins). These are the default levels and prices before [server adjustments](/projects/jobsplus/wiki/configuration).
+
+| Power-up | Level | Coins | Parent | Effect |
+| --- | ---: | ---: | --- | --- |
+| Axe Efficiency I | 5 | 5 | — | Axes chop 10% faster. |
+| Axe Unbreaking I | 5 | 5 | — | Axes are 10% less likely to take damage when used. |
+| Double Drops I | 10 | 5 | — | Grants a 5% chance to get double drops when chopping wood. |
+| Axe Efficiency II | 15 | 8 | Axe Efficiency I | Axes chop 20% faster. |
+| Axe Unbreaking II | 15 | 8 | Axe Unbreaking I | Axes are 20% less likely to take damage when used. |
+| Double Drops II | 25 | 10 | Double Drops I | Grants a 10% chance to get double drops when chopping wood. |
+| Axe Efficiency III | 30 | 10 | Axe Efficiency II | Axes chop 30% faster. |
+| Axe Unbreaking III | 30 | 10 | Axe Unbreaking II | Axes are 30% less likely to take damage when used. |
+| Axe Efficiency IV | 50 | 12 | Axe Efficiency III | Axes chop 40% faster. |
+| Axe Unbreaking IV | 50 | 12 | Axe Unbreaking III | Axes are 40% less likely to take damage when used. |
+| Double Drops III | 50 | 15 | Double Drops II | Grants a 20% chance to get double drops when chopping wood. |
+| Axe Efficiency V | 80 | 15 | Axe Efficiency IV | Axes chop 50% faster. |
+| Axe Unbreaking V | 80 | 15 | Axe Unbreaking IV | Axes are 50% less likely to take damage when used. |
+
+With [Jobs+ Tools](/projects/jobsplus-tools/wiki/progression), Lumberjack levels unlock equipment (hatchet). To check a missing XP gain, see [experience and HUD](/projects/jobsplus/wiki/getting-started/how_to_get_exp).

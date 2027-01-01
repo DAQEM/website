@@ -1,43 +1,33 @@
 ---
-title: Cleanse Effects
+title: Cleanse effects
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/rewards/action-type-list";
-import RewardParameterTable from "@site/src/components/wiki/arc/rewards/reward-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:cleanse_effects` reward type removes specific categories of potion effects from the player.
+`arc:cleanse_effects` · [Reward types](/projects/arc/wiki/reward_types)
 
-## Parameters
+Clears active effects in selected categories. Defaults remove harmful effects. To reject one incoming effect use [Remove effect](/projects/arc/wiki/reward_types/effects/remove_effect).
 
-<RewardParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `remove_positive` | Boolean | `false` |
+| `remove_negative` | Boolean | `true` |
+| `remove_neutral` | Boolean | `false` |
 
 ## Example
 
-The following example removes all negative effects when drinking milk.
+Use this object in the `rewards` array of [an action](/projects/arc/wiki/actions). See [common reward fields](/projects/arc/wiki/reward_types) for `chance` and `priority`.
 
-```json title="data/my_datapack/arc/milk_cleanse.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_drink",
-    "conditions": [
-        {
-            "type": "arc:item",
-            "item": "minecraft:milk_bucket"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:cleanse_effects",
-            "remove_negative": true,
-            "remove_positive": false
-        }
-    ]
+  "type": "arc:cleanse_effects",
+  "remove_negative": true,
+  "remove_neutral": true
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

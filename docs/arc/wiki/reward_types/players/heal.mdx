@@ -2,35 +2,30 @@
 title: Heal
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/rewards/action-type-list";
-import RewardParameterTable from "@site/src/components/wiki/arc/rewards/reward-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:heal` reward type restores health points to the player.
+`arc:heal` · [Reward types](/projects/arc/wiki/reward_types)
 
-## Parameters
+Restores health points. Four points restore two hearts. With `is_percentage` enabled the amount instead specifies a percentage of maximum health.
 
-<RewardParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `amount` | [Number provider](/projects/arc/wiki/number-providers) | `1.0` |
+| `is_percentage` | Boolean | `false` |
 
 ## Example
 
-The following example heals the player for 2 hearts (4 points) when killing a mob.
+Use this object in the `rewards` array of [an action](/projects/arc/wiki/actions). See [common reward fields](/projects/arc/wiki/reward_types) for `chance` and `priority`.
 
-```json title="data/my_datapack/arc/lifesteal.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_kill_entity",
-    "rewards": [
-        {
-            "type": "arc:heal",
-            "amount": 4.0
-        }
-    ]
+  "type": "arc:heal",
+  "amount": 4
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

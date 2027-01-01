@@ -1,58 +1,58 @@
 ---
-title: Interact With Entity
+title: Interact entity
 ---
 
-import ActionDataTable from "@site/src/components/wiki/arc/actions/action-data-table";
-import CompatibleConditionTypes from "@site/src/components/wiki/arc/actions/condition-type-list";
-import CompatibleRewardTypes from "@site/src/components/wiki/arc/actions/reward-type-list";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:on_interact_entity` action type is triggered when a player interacts with an entity, such as right-clicking it.
+`arc:on_interact_entity` · [Action types](/projects/arc/wiki/action_types)
 
-## Action Data
+Fires when the player interacts with an entity. This checks both the clicked sheep and whether it is ready to shear before displaying a hint.
 
-When this action is triggered, the following [action data](/docs/arc/wiki/action_data/index.mdx) is made available to be used by conditions and rewards:
+## Example action
 
-<ActionDataTable />
-
-## Example
-
-The following example will give the player a diamond every time they shear a sheep.
-
-```json title="data/my_datapack/arc/diamond_for_shearing_sheep.json"
+```json title="data/example/arc/on_interact_entity.json"
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
+  "holder": {
+    "type": "arc:player",
+    "id": "arc:player"
+  },
+  "type": "arc:on_interact_entity",
+  "conditions": [
+    {
+      "type": "arc:entity_type",
+      "entity_type": "minecraft:sheep"
     },
-    "type": "arc:on_interact_entity",
-    "conditions": [
-        {
-            "type": "arc:entity_type",
-            "entity_type": "minecraft:sheep"
-        },
-        {
-            "type": "arc:ready_for_shearing"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:item",
-            "item": {
-                "id": "minecraft:diamond"
-            }
-        }
-    ]
+    {
+      "type": "arc:ready_for_shearing"
+    },
+    {
+      "type": "arc:hand",
+      "hand": "main_hand"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "arc:command",
+      "command": "tell %player% This sheep is ready for shearing."
+    }
+  ]
 }
 ```
 
-## Compatible Condition Types
+[Install and test this action](/projects/arc/wiki/actions) · [Entity type condition](/projects/arc/wiki/condition_types/entities/entity_type) · [Ready for shearing condition](/projects/arc/wiki/condition_types/entities/ready_for_shearing) · [Hand condition](/projects/arc/wiki/condition_types/players/hand) · [Command reward](/projects/arc/wiki/reward_types/server/command)
 
-The following condition types can be used with this action type:
+## Event data
 
-<CompatibleConditionTypes />
+These [action data](/projects/arc/wiki/action_data) keys accompany the player when the event fires.
 
-## Compatible Reward Types
+| Key | Value |
+| --- | --- |
+| `arc:item_stack` | Stack with its count and components. |
+| `arc:item` | Item type without stack count or components. |
+| `arc:hand` | Hand used for the interaction. |
+| `arc:entity` | The event target, attacker, projectile or other involved entity, when available. |
+| `arc:world` | Level in which the event occurs. |
 
-The following reward types can be used with this action type:
+## Related conditions and rewards
 
-<CompatibleRewardTypes />
+<CompatibleTypes />

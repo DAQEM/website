@@ -1,67 +1,37 @@
 ---
-title: Registration
-description: Unified registration for Blocks, Items, Entities, and more.
+title: "Registry entries"
+description: "Register items and blocks with their resource keys on both loaders."
 ---
 
-Knot provides a wrapper around vanilla registries that works seamlessly across Fabric and NeoForge.
-
-### Creating a Registry
-
-Use `Knot.REGISTRAR` (or `API.register(...)`) to create a wrapper for a vanilla registry.
+Create a registry from [your Knot instance](/projects/knot/wiki/getting-started/setup). Import `Registry` and `RegistryEntry` from `com.daqem.knot.registry` and `BuiltInRegistries` from `net.minecraft.core.registries`.
 
 ```java
-public class MyItems {
-    // Create a registry wrapper for Items
-    public static final KnotRegistry<Item> ITEMS = MyMod.API.register(BuiltInRegistries.ITEM);
-
-    // ... registration entries ...
+public final class ExampleItems {
+    static final Registry<Item> ITEMS =
+            Example.API.createRegistry(BuiltInRegistries.ITEM);
+    public static final RegistryEntry<Item> TOKEN =
+            ITEMS.register("token", key -> new Item(new Item.Properties().setId(key)));
 
     public static void register() {
-        // Finalize registration
         ITEMS.register();
     }
 }
 ```
 
-### Registering Entries
+Call `ExampleItems.register()` once from `Example.init()`. The factory receives the resource key before construction so the item can derive its default components. To check registration, run `/give @s example:token` in a world with commands enabled. The item still needs its client model, texture and translation.
 
-There are two ways to register entries.
+## Blocks and their items
 
-#### 1. Standard Supplier
-Useful for objects that do not require their own ResourceKey during construction.
-
-```java
-public static final RegistryEntry<Item> MY_ITEM = ITEMS.register("my_item",
-    () -> new Item(new Item.Properties()));
-```
-
-#### 2. Key-Aware Function (1.21.2+)
-Modern Minecraft Blocks and Items often require their `ResourceKey` (ID) to be set in properties. Knot facilitates this.
+Register the block registry before the items that refer to it. Declare the block and its inventory representation separately.
 
 ```java
-public static final RegistryEntry<Block> MY_BLOCK = BLOCKS.register("my_block",
-    key -> new Block(BlockBehaviour.Properties.of().setId(key))
-);
+static final Registry<Block> BLOCKS = Example.API.createRegistry(BuiltInRegistries.BLOCK);
+static final RegistryEntry<Block> TILE = BLOCKS.register("tile",
+        key -> new Block(BlockBehaviour.Properties.of().setId(key)));
+static final RegistryEntry<Item> TILE_ITEM = ITEMS.register("tile",
+        key -> new BlockItem(TILE.get(), new Item.Properties().setId(key)));
 ```
 
-### Registering Entity Attributes
+`getId()` returns an `Identifier` and `getKey()` returns a typed resource key. Use these when building references early. `get()` requires the registry to have bound the entry. Use `getOrNull()` if absence is expected during startup.
 
-Registering Entity Attributes (like max health or speed) is notoriously different between loaders. Knot unifies this:
-
-```java
-public static void registerAttributes() {
-    MyMod.API.registerAttribute(
-        MyEntityTypes.MY_ENTITY,
-        MyEntity::createAttributes
-    );
-}
-```
-
-### Accessing Entries
-
-The `RegistryEntry<T>` object works like a Supplier.
-
-```java
-Item item = MyItems.MY_ITEM.get();
-ResourceLocation id = MyItems.MY_ITEM.getId();
-```
+For an object that needs no key, use the supplier overload shown in [creative tabs](/projects/knot/wiki/core-concepts/creative-tabs).

@@ -1,6 +1,11 @@
 User-agent: *
 Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
 Sitemap: https://daqem.com/sitemap.xml
+# AI agent documentation index: https://daqem.com/llms.txt
+# Complete AI documentation bundle: https://daqem.com/llms-full.txt
+# Knot multi-loader AI bundle: https://daqem.com/projects/knot/llms-full.txt
 content-signal: search=yes
 content-signal: ai-input=yes
 content-signal: ai-train=yes

@@ -1,42 +1,30 @@
 ---
-title: Teleport Player
+title: Teleport player
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/rewards/action-type-list";
-import RewardParameterTable from "@site/src/components/wiki/arc/rewards/reward-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:teleport_player` reward type teleports the player randomly within a specified radius.
+`arc:teleport_player` · [Reward types](/projects/arc/wiki/reward_types)
 
-## Parameters
+Teleports the player with random offsets on all three axes. Always supply a positive radius of at least one block. The zero default gives an invalid random bound. Arc does not check the destination for solid blocks or a safe landing.
 
-<RewardParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `radius` | [Number provider](/projects/arc/wiki/number-providers) | `0` |
 
 ## Example
 
-The following example randomly teleports the player when they eat a Chorus Fruit.
+Use this object in the `rewards` array of [an action](/projects/arc/wiki/actions). See [common reward fields](/projects/arc/wiki/reward_types) for `chance` and `priority`.
 
-```json title="data/my_datapack/arc/chorus_teleport.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_eat",
-    "conditions": [
-        {
-            "type": "arc:item",
-            "item": "minecraft:chorus_fruit"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:teleport_player",
-            "radius": 16
-        }
-    ]
+  "type": "arc:teleport_player",
+  "radius": 3
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

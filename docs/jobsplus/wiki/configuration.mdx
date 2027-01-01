@@ -1,0 +1,32 @@
+---
+title: "Configuration"
+---
+
+[YAML Config](/projects/yaml-config) generates files in `config/jobsplus/`. Edit the existing keys. The following excerpt shows the nesting in `jobsplus-common.yaml`.
+
+```yaml
+jobs:
+  amount_of_free_jobs: 2
+  max_jobs: 1000
+  excluded_jobs: []
+  experience_formula: "100 + level * level * 0.5791"
+  max_level: 10000
+  job_price_multiplier: 1.0
+  powerups:
+    powerup_price_multiplier: 1.0
+    excluded_powerups: []
+  coins:
+    coins_per_level_up: 1
+  experience:
+    experience_multiplier: 1.0
+    lose_exp_on_death: false
+    exp_loss_percentage: 0.25
+```
+
+For a specialist server, try `amount_of_free_jobs: 1` and `max_jobs: 3`. Exclusions take IDs such as `jobsplus:miner` or `jobsplus:miner/double_drops_iii`. Check [tool restrictions](/projects/jobsplus-tools/wiki/progression) before excluding a job. Set both the death switch and loss fraction to enable a penalty. A fraction of `0.25` means 25%.
+
+Use `display.coin_format` and `display.exp_format` for number formatting. `messages.send_job_level_up_messages` controls server announcements.
+
+## Client display
+
+In `jobsplus-client.yaml` put IDs such as `["jobsplus:miner"]` in `status_bar.jobs`. The [HUD editor](/projects/jobsplus/wiki/getting-started/how_to_get_exp) saves alignment, offsets, scale (0.25–4), opacity (0–1) and visibility. `chat` controls the action bar, chat and unlock toasts. `sound` controls the level-up sound and volume. `tooltips` controls the job restriction hint.

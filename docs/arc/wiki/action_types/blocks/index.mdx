@@ -1,15 +1,13 @@
 ---
-title: Block Action Types
+title: Blocks · actions
 ---
 
-import DocCardList from "@theme/DocCardList";
+Browse [action types](/projects/arc/wiki/action_types) or open a definition for its fields and an example.
 
-Action types are the core of Arc Lib's functionality. They define the events that can trigger rewards and conditions in your datapack. Each action type corresponds to a specific event or state in the game, such as a player sprinting, taking damage, or placing a block.
-
-:::tip[Can't find what you're looking for?]
-If you can't find the action type you're looking for, it may be because it hasn't been implemented yet. If you think an action type should be added, feel free to open an issue on the [GitHub repository](https://github.com/DAQEM/ArcLib/issues) to suggest it.
-:::
-
-## Action Type Categories
-
-<DocCardList className="category-list" />
+- [`arc:on_break_block`](/projects/arc/wiki/action_types/blocks/on_break_block) — Fires when a player breaks a block.
+- [`arc:on_get_destroy_speed`](/projects/arc/wiki/action_types/blocks/on_get_destroy_speed) — Runs when Minecraft calculates mining speed.
+- [`arc:on_harvest_crop`](/projects/arc/wiki/action_types/blocks/on_harvest_crop) — Fires when the crop harvest handler runs.
+- [`arc:on_interact_block`](/projects/arc/wiki/action_types/blocks/on_interact_block) — Fires on a right-click against a block.
+- [`arc:on_place_block`](/projects/arc/wiki/action_types/blocks/on_place_block) — Fires on block placement.
+- [`arc:on_plant_crop`](/projects/arc/wiki/action_types/blocks/on_plant_crop) — Fires when a player plants a crop.
+- [`arc:on_till_soil`](/projects/arc/wiki/action_types/blocks/on_till_soil) — Fires when a hoe tills soil.

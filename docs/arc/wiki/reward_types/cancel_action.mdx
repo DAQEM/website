@@ -1,41 +1,25 @@
 ---
-title: Cancel Action
+title: Cancel action
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/rewards/action-type-list";
-import RewardParameterTable from "@site/src/components/wiki/arc/rewards/reward-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:cancel_action` reward type prevents the default outcome of a triggered action.
+`arc:cancel_action` · [Reward types](/projects/arc/wiki/reward_types)
 
-## Parameters
+Requests cancellation of the triggering event. Only handlers that inspect the cancellation result can honor it. Other rewards on the same action still run. For ongoing equipment rules see [Item Restrictions](/projects/item-restrictions).
 
-<RewardParameterTable />
+This reward takes no extra fields.
 
 ## Example
 
-The following example prevents the player from breaking diamond ore.
+Use this object in the `rewards` array of [an action](/projects/arc/wiki/actions). See [common reward fields](/projects/arc/wiki/reward_types) for `chance` and `priority`.
 
-```json title="data/my_datapack/arc/prevent_breaking_diamond_ore.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_break_block",
-    "conditions": [
-        {
-            "type": "arc:block",
-            "block": "minecraft:diamond_ore"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:cancel_action"
-        }
-    ]
+  "type": "arc:cancel_action"
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

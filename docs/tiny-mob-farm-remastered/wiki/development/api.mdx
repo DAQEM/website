@@ -1,0 +1,44 @@
+---
+title: "Farm IDs and lasso data"
+description: "Identify farm recipes and check captured mob components in Java."
+---
+
+After [adding the mod to your workspace](../gradle-setup.mdx), use the registered component to check for a captured mob. These names match the 26.4 implementation. Check the source when moving to another version.
+
+## Read the captured mob
+
+This helper accepts any stack and returns true only for a lasso holding a cow. Use it after [registry initialization](/projects/knot/wiki/core-concepts/registration).
+
+```java
+import com.daqem.tinymobfarm.TinyMobFarm;
+import com.daqem.tinymobfarm.item.TinyMobFarmItems;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.ItemStack;
+
+class FarmChecks {
+    static boolean holdsCow(ItemStack stack) {
+        if (!stack.is(TinyMobFarmItems.LASSO.get())) return false;
+        var data = stack.get(TinyMobFarm.LASSO_DATA.get());
+        return data != null && data.mobId().equals(Identifier.parse("minecraft:cow"));
+    }
+}
+```
+
+An empty [lasso](../items/lasso.mdx) lacks `tinymobfarm:lasso_data`. The component stores these values for filled lassos.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `mobId` | Identifier | Entity type, such as `minecraft:cow` |
+| `mobName` | String | Name at capture time |
+| `mobData` | Compound tag | Saved entity data for release and loot generation |
+| `mobHealth`, `mobMaxHealth` | Floats | Current and maximum health at capture |
+| `mobHostile` | Boolean | Whether the mob was a `Monster` when captured |
+| `mobLootTableLocation` | Identifier | Loot table recorded at capture |
+
+Use `mobId` for type checks because two cows may have different names, health and saved data. Treat the captured tag as read-only. In [Questlines](/projects/questlines/wiki/objectives), use a partial component match when only a subset of this data matters.
+
+## Farm IDs
+
+The [eight tiers](../blocks/farm-tiers.mdx) have matching item, block and recipe IDs. The namespace is `tinymobfarm` and the paths are `wood_farm`, `stone_farm`, `iron_farm`, `gold_farm`, `diamond_farm`, `emerald_farm`, `inferno_farm` and `ultimate_farm`. For example, a data pack can replace the Iron recipe at `data/tinymobfarm/recipe/iron_farm.json`.
+
+The farm slot accepts a filled lasso. To check whether a tier can run it, use `MobFarmType.IRON.isLassoValid(stack)` from `com.daqem.tinymobfarm.MobFarmType`. This checks captured data and the [hostile mob setting](../configuration/index.mdx). A powered farm still resets its progress. See [output and redstone](../blocks/automation.mdx) for operating conditions.

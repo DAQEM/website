@@ -1,49 +1,52 @@
 ---
-title: Grind Item
+title: Grind item
 ---
 
-import ActionDataTable from "@site/src/components/wiki/arc/actions/action-data-table";
-import CompatibleConditionTypes from "@site/src/components/wiki/arc/actions/condition-type-list";
-import CompatibleRewardTypes from "@site/src/components/wiki/arc/actions/reward-type-list";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:on_grind_item` action type is triggered when a player grinds an item.
+`arc:on_grind_item` · [Action types](/projects/arc/wiki/action_types)
 
-## Action Data
+Fires for a grindstone operation. Use the reported XP amount to reward disenchanting items that yield at least one XP point.
 
-When this action is triggered, the following [action data](/docs/arc/wiki/action_data/index.mdx) is made available to be used by conditions and rewards:
+## Example action
 
-<ActionDataTable />
-
-## Example
-
-The following example will give the player an emerald every time they grind an item.
-
-```json title="data/my_datapack/arc/grind_for_emerald.json"
+```json title="data/example/arc/on_grind_item.json"
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_grind_item",
-    "rewards": [
-        {
-            "type": "arc:item",
-            "item": {
-                "id": "minecraft:emerald"
-            }
-        }
-    ]
+  "holder": {
+    "type": "arc:player",
+    "id": "arc:player"
+  },
+  "type": "arc:on_grind_item",
+  "conditions": [
+    {
+      "type": "arc:exp_drop",
+      "min": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "arc:item",
+      "item": "minecraft:lapis_lazuli",
+      "amount": 1
+    }
+  ]
 }
 ```
 
-## Compatible Condition Types
+[Install and test this action](/projects/arc/wiki/actions) · [XP drop condition](/projects/arc/wiki/condition_types/experience/exp_drop) · [Item reward](/projects/arc/wiki/reward_types/items/item)
 
-The following condition types can be used with this action type:
+## Event data
 
-<CompatibleConditionTypes />
+These [action data](/projects/arc/wiki/action_data) keys accompany the player when the event fires.
 
-## Compatible Reward Types
+| Key | Value |
+| --- | --- |
+| `arc:item_stack` | Stack with its count and components. |
+| `arc:item` | Item type without stack count or components. |
+| `arc:world` | Level in which the event occurs. |
+| `arc:block_position` | Block coordinates of the event, sometimes the player or entity position. |
+| `arc:exp_drop` | Experience points reported for the drop. |
 
-The following reward types can be used with this action type:
+## Related conditions and rewards
 
-<CompatibleRewardTypes />
+<CompatibleTypes />

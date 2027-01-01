@@ -1,46 +1,37 @@
 ---
-title: Play Sound
+title: Play sound
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/rewards/action-type-list";
-import RewardParameterTable from "@site/src/components/wiki/arc/rewards/reward-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:play_sound` reward type plays a specific sound event at a target location.
+`arc:play_sound` · [Reward types](/projects/arc/wiki/reward_types)
 
-## Parameters
+Plays a registered sound at a target position. Adjust `volume` and `pitch` independently. The player’s sound-category volume also affects playback.
 
-<RewardParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `sound` | ID | Required |
+| `volume` | [Number provider](/projects/arc/wiki/number-providers) | `1.0` |
+| `pitch` | [Number provider](/projects/arc/wiki/number-providers) | `1.0` |
+| `position` | `player`, `entity`, `block` | `player` |
+| `sound_source` | Sound category | `players` |
 
 ## Example
 
-The following example plays a level-up sound when the player gains experience.
+Use this object in the `rewards` array of [an action](/projects/arc/wiki/actions). See [common reward fields](/projects/arc/wiki/reward_types) for `chance` and `priority`.
 
-```json title="data/my_datapack/arc/ding.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_pickup_item",
-    "conditions": [
-        {
-            "type": "arc:entity_type",
-            "entity_type": "minecraft:experience_orb"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:play_sound",
-            "sound": "minecraft:entity.player.levelup",
-            "volume": 0.5,
-            "pitch": 1.0,
-            "position": "PLAYER",
-            "sound_source": "PLAYERS"
-        }
-    ]
+  "type": "arc:play_sound",
+  "sound": "minecraft:entity.player.levelup",
+  "volume": 0.5,
+  "pitch": 1,
+  "position": "player"
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

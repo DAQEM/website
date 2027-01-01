@@ -1,45 +1,25 @@
 ---
-title: Is Smoking Recipe
+title: Is smoking recipe
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:is_smoking_recipe` condition type checks if a recipe is specifically for a smoker.
+`arc:is_smoking_recipe` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Matches a smoking recipe or a cooking recipe with a corresponding smoking recipe. Add an item filter to select a particular food.
 
-<ConditionParameterTable />
+This condition takes no extra fields.
 
 ## Example
 
-The following example will give the player an extra cooked beef every time they smelt beef in a smoker.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/extra_beef_from_smoker.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_smelt_item",
-    "conditions": [
-        {
-            "type": "arc:is_smoking_recipe"
-        },
-        {
-            "type": "arc:item",
-            "item": { "id": "minecraft:cooked_beef" }
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:item",
-            "item": { "id": "minecraft:cooked_beef" }
-        }
-    ]
+  "type": "arc:is_smoking_recipe"
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

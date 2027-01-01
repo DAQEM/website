@@ -2,42 +2,31 @@
 title: Feed
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/rewards/action-type-list";
-import RewardParameterTable from "@site/src/components/wiki/arc/rewards/reward-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:feed` reward type restores hunger and saturation to the player.
+`arc:feed` · [Reward types](/projects/arc/wiki/reward_types)
 
-## Parameters
+Adds food points and passes the saturation value to Minecraft’s food calculation. The food bar has a maximum of 20 points.
 
-<RewardParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `food_level` | [Number provider](/projects/arc/wiki/number-providers) | `0` |
+| `saturation` | [Number provider](/projects/arc/wiki/number-providers) | `0.0` |
 
 ## Example
 
-The following example feeds the player 2 hunger points when they kill an animal.
+Use this object in the `rewards` array of [an action](/projects/arc/wiki/actions). See [common reward fields](/projects/arc/wiki/reward_types) for `chance` and `priority`.
 
-```json title="data/my_datapack/arc/carnivore.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_kill_entity",
-    "conditions": [
-        {
-            "type": "arc:entity_types",
-            "entity_types": ["minecraft:pig", "minecraft:cow", "minecraft:chicken"]
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:feed",
-            "food_level": 2,
-            "saturation": 1.0
-        }
-    ]
+  "type": "arc:feed",
+  "food_level": 2,
+  "saturation": 0.5
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

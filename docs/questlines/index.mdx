@@ -1,9 +1,24 @@
 ---
-title: Questlines
-sidebar_position: 1
+title: "Questlines"
 hide_title: true
 ---
-import ProjectHeader from "@site/src/components/projects/project-header"
-import { projectsBySlug } from "@site/src/lib/projects"
+
+import ProjectHeader from "@site/src/components/projects/project-header";
+import { projectsBySlug } from "@site/src/lib/projects";
 
 <ProjectHeader {...projectsBySlug["questlines"]} />
+
+Press **K** to open the quest book. Quests live as small YAML or JSON files in data packs, [Knot](/projects/knot) global packs, or `config/questlines/book/`, and the in-game editor writes directly to those same files. Progress can be tracked per player, per team or across the entire server.
+
+![Questlines quest book showing a branching questline graph and sidebar](/img/screenshots/questlines/quest_book_overview.png)
+
+## Start here
+
+- **Players** — [open the quest book](/projects/questlines/wiki/playing), pin quests to the HUD and [join a party](/projects/questlines/wiki/teams-and-stages).
+- **Pack makers** — [write your first quest](/projects/questlines/wiki/first-quest), [build branching graphs in game](/projects/questlines/wiki/editor) and browse [objectives](/projects/questlines/wiki/objectives), [rewards](/projects/questlines/wiki/rewards) and [world blocks](/projects/questlines/wiki/world-blocks).
+- **Server admins** — [configure server and client options](/projects/questlines/wiki/configuration), [manage progress and backups](/projects/questlines/wiki/commands) and [import from FTB Quests](/projects/questlines/wiki/integrations).
+- **Developers** — [set up Gradle](/projects/questlines/wiki/gradle-setup) and [register custom types, events or team providers](/projects/questlines/wiki/api).
+
+## Connect with other DAQEM mods
+
+Questlines registers its own [Arc Lib](/projects/arc) action, conditions and rewards so quests can react to or drive other mods. Pair it with [Item Restrictions](/projects/item-restrictions/wiki/examples) to lock items until a quest completes and jump straight to that quest from the tooltip, or with [Jobs+](/projects/jobsplus/wiki/integrations) to require job levels and award job XP.

@@ -1,55 +1,52 @@
 ---
-title: Drop Item
+title: Drop item
 ---
 
-import ActionDataTable from "@site/src/components/wiki/arc/actions/action-data-table";
-import CompatibleConditionTypes from "@site/src/components/wiki/arc/actions/condition-type-list";
-import CompatibleRewardTypes from "@site/src/components/wiki/arc/actions/reward-type-list";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:on_drop_item` action type is triggered when a player drops an item.
+`arc:on_drop_item` · [Action types](/projects/arc/wiki/action_types)
 
-## Action Data
+Fires when the player drops a stack. The event entity is the dropped item entity. Use a message to remind a player who drops a recovery compass.
 
-When this action is triggered, the following [action data](/docs/arc/wiki/action_data/index.mdx) is made available to be used by conditions and rewards:
+## Example action
 
-<ActionDataTable />
-
-## Example
-
-The following example will kill the dropped stone item every time a player drops a stone item.
-
-```json title="data/my_datapack/arc/kill_dropped_stone.json"
+```json title="data/example/arc/on_drop_item.json"
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_drop_item",
-    "conditions": [
-        {
-            "type": "arc:item",
-            "item": {
-                "id": "minecraft:stone"
-            }
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:command",
-            "command": "execute as @p[name=%player%] at @s run kill @e[type=item,sort=nearest,limit=1,nbt={Item:{id:\"minecraft:stone\"}}]"
-        }
-    ]
+  "holder": {
+    "type": "arc:player",
+    "id": "arc:player"
+  },
+  "type": "arc:on_drop_item",
+  "conditions": [
+    {
+      "type": "arc:item",
+      "item": "minecraft:recovery_compass",
+      "check_components": "none"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "arc:command",
+      "command": "tell %player% You dropped your recovery compass."
+    }
+  ]
 }
 ```
 
-## Compatible Condition Types
+[Install and test this action](/projects/arc/wiki/actions) · [Item condition](/projects/arc/wiki/condition_types/items/item) · [Command reward](/projects/arc/wiki/reward_types/server/command)
 
-The following condition types can be used with this action type:
+## Event data
 
-<CompatibleConditionTypes />
+These [action data](/projects/arc/wiki/action_data) keys accompany the player when the event fires.
 
-## Compatible Reward Types
+| Key | Value |
+| --- | --- |
+| `arc:entity` | The event target, attacker, projectile or other involved entity, when available. |
+| `arc:item` | Item type without stack count or components. |
+| `arc:item_stack` | Stack with its count and components. |
+| `arc:world` | Level in which the event occurs. |
+| `arc:block_position` | Block coordinates of the event, sometimes the player or entity position. |
 
-The following reward types can be used with this action type:
+## Related conditions and rewards
 
-<CompatibleRewardTypes />
+<CompatibleTypes />

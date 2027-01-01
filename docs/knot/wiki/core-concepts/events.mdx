@@ -1,44 +1,43 @@
 ---
-title: Events
-description: Hooking into game logic using the Knot Event Bus.
+title: "Events and player changes"
+description: "Choose an event, understand cancellation and observe player state without polling."
 ---
 
-Knot abstracts common game events so you don't have to write Mixins for basic interactions.
-
-### Registering a Listener
-
-Events are accessed via static fields in event classes.
+Register listeners once in [common initialization](/projects/knot/wiki/getting-started/setup). The following example protects diamond blocks. Import `com.daqem.knot.events.EventResult`.
 
 ```java
-// Listen for a player jumping
-KnotPlayerEvent.JUMP.register(player -> {
-    MyMod.API.info(player.getName().getString() + " jumped!");
-});
+Knot.Events.Block.BREAK_BLOCK.register((level, pos, state, player) ->
+        state.is(Blocks.DIAMOND_BLOCK) ? EventResult.INTERRUPT_FALSE : EventResult.PASS);
 ```
 
-### Event Result
+## What a result means
 
-Some events are cancellable or require a return value. These return an `EventResult`.
+| Result | Effect |
+| --- | --- |
+| `PASS` | Continue to the next listener. |
+| `INTERRUPT` | Stop dispatch without a boolean decision. |
+| `INTERRUPT_TRUE` | Stop dispatch with a true result. |
+| `INTERRUPT_FALSE` | Stop dispatch with a false result. For a block break, this cancels the break. |
 
-*   `EventResult.PASS`: Continue processing other listeners/vanilla logic.
-*   `EventResult.INTERRUPT`: Stop processing (Cancel the event).
-*   `EventResult.INTERRUPT_TRUE` / `INTERRUPT_FALSE`: Stop processing and return a specific boolean value (e.g., for interaction results).
+A listener returning `void` observes an event. Use `PLACE_BLOCK_POST` to count successful placement. In Knot 23.6.1 a tool that calls `BlockItem.place` three times in one use triggers three placements on both loaders. A bed or door still counts as one placement.
+
+## React to changes
 
 ```java
-// Prevent breaking diamond blocks
-KnotBlockEvent.BREAK_BLOCK.register((level, pos, state, player, xp) -> {
-    if (state.is(Blocks.DIAMOND_BLOCK)) {
-        return EventResult.INTERRUPT; // Cancel break
+Knot.Events.Player.INVENTORY_CHANGED.register((player, slots) -> {
+    for (var slot : slots) {
+        Example.API.info("Slot {} changed from {} to {}", slot.index(), slot.before(), slot.after());
     }
-    return EventResult.PASS;
 });
+Knot.Events.Player.XP_CHANGED.register((player, before, after) ->
+        Example.API.info("Level {} to {}", before.level(), after.level()));
 ```
 
-### Available Event Categories
+These callbacks run on the logical server. Joining sets the baseline. Inventory and XP compare the final state each tick, so a change undone within that tick is invisible. The slot snapshots include equipment and component changes. Treat the stacks as read-only.
 
-*   **`KnotTickEvent`**: Server, Level, and Player ticks.
-*   **`KnotBlockEvent`**: Break, Place, Right-Click, Crop Harvest/Plant, Farmland Tilling.
-*   **`KnotPlayerEvent`**: Jump, Death, Respawn, Dimension Change, Sleep, Eat/Drink.
-*   **`KnotEntityEvent`**: Hurt, Death, Interaction, Taming, Breeding.
-*   **`KnotItemEvent`**: Craft, Smelt, Drop, Pickup, Use.
-*   **`KnotMovementEvent`**: Walk, Sprint, Swim, Elytra, Horse Riding (with distance calculations).
+- `STAT_CHANGED` reports each changed value, including resets.
+- `BIOME_CHANGED` and `STRUCTURE_CHANGED` compare locations when a player enters a new block or dimension. Stationary players see edits on their next move. Dimension travel can trigger a biome event with the same biome key.
+- `Knot.Events.Movement` exposes start, ongoing and stop events for walking, sprinting, swimming, crouching, elytra flight and horse riding.
+- `Knot.Events.Item`, `Entity` and `Menu` cover crafting, damage, trades and menu operations. The [event interfaces](https://github.com/DAQEM/Knot/tree/26.4/common/events/src/main/java/com/daqem/knot/events) contain the callback signatures.
+
+For data-driven conditions and rewards, see [Arc Lib](/projects/arc). To save counters, use [attachments](/projects/knot/wiki/core-concepts/storage).

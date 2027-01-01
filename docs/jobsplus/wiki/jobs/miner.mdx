@@ -1,45 +1,29 @@
 ---
 title: Miner
-description: The miner is a master of mining ores and stone. Use the Miner's power-ups to mine faster and receive more drops!
 ---
 
-import InfoBox from "@site/src/components/ui/info-box";
+Mine common rock such as stone, granite, deepslate or netherrack for 0–2 XP. Other eligible pickaxe blocks pay 2–4 XP.
 
-<InfoBox
-    title="Miner"
-    images={["/img/minecraft/items/diamond_pickaxe.png"]}
-    groups={[
-        {
-            title: "General Information",
-            data: [
-                { label: "Price", values: ["10 Coins"] },
-                { label: "Default Job", values: ["Yes"] },
-            ],
-        },
-    ]}
-/>
-
-The miner is a master of mining ores and stone. Use the Miner's power-ups to mine faster and receive more drops!
-
-## How to Get Experience
-
--   Mining ores
--   Mining stone-type blocks
+Regular ores pay 4–6 XP. Diamond and emerald ores (including deepslate variants) and ancient debris pay 6–8. The ore actions check the Arc block position cache to exclude placed ore.
 
 ## Power-ups
 
-| Power-Up               | Description                                                 | Required Level | Cost         |
-| ---------------------- | ----------------------------------------------------------- | -------------- | ------------ |
-| Pickaxe Efficiency I   | Pickaxes dig 10% faster.                                    | Miner level 5  | 5 job coins  |
-| Pickaxe Efficiency II  | Pickaxes dig 20% faster.                                    | Miner level 15 | 8 job coins  |
-| Pickaxe Efficiency III | Pickaxes dig 30% faster.                                    | Miner level 30 | 10 job coins |
-| Pickaxe Efficiency IV  | Pickaxes dig 40% faster.                                    | Miner level 50 | 12 job coins |
-| Pickaxe Efficiency V   | Pickaxes dig 50% faster.                                    | Miner level 80 | 15 job coins |
-| Pickaxe Unbreaking I   | Pickaxes are 10% less likely to take damage when used.      | Miner level 5  | 5 job coins  |
-| Pickaxe Unbreaking II  | Pickaxes are 20% less likely to take damage when used.      | Miner level 15 | 8 job coins  |
-| Pickaxe Unbreaking III | Pickaxes are 30% less likely to take damage when used.      | Miner level 30 | 10 job coins |
-| Pickaxe Unbreaking IV  | Pickaxes are 40% less likely to take damage when used.      | Miner level 50 | 12 job coins |
-| Pickaxe Unbreaking V   | Pickaxes are 50% less likely to take damage when used.      | Miner level 80 | 15 job coins |
-| Double Drops I         | Grants a 5% chance to get double drops when mining blocks.  | Miner level 10 | 5 job coins  |
-| Double Drops II        | Grants a 10% chance to get double drops when mining blocks. | Miner level 25 | 10 job coins |
-| Double Drops III       | Grants a 20% chance to get double drops when mining blocks. | Miner level 50 | 15 job coins |
+The [job](/projects/jobsplus/wiki/jobs) ID is `jobsplus:miner`. Its base price after the free slots is 10 [coins](/projects/jobsplus/wiki/getting-started/coins). These are the default levels and prices before [server adjustments](/projects/jobsplus/wiki/configuration).
+
+| Power-up | Level | Coins | Parent | Effect |
+| --- | ---: | ---: | --- | --- |
+| Pickaxe Efficiency I | 5 | 5 | — | Pickaxes mine 10% faster. |
+| Pickaxe Unbreaking I | 5 | 5 | — | Pickaxes are 10% less likely to take damage when used. |
+| Double Drops I | 10 | 5 | Pickaxe Unbreaking I | Grants a 5% chance to get double drops when mining. |
+| Pickaxe Efficiency II | 15 | 8 | Pickaxe Efficiency I | Pickaxes mine 20% faster. |
+| Pickaxe Unbreaking II | 15 | 8 | Pickaxe Unbreaking I | Pickaxes are 20% less likely to take damage when used. |
+| Double Drops II | 25 | 10 | Pickaxe Efficiency III | Grants a 10% chance to get double drops when mining. |
+| Pickaxe Efficiency III | 30 | 10 | Pickaxe Efficiency II | Pickaxes mine 30% faster. |
+| Pickaxe Unbreaking III | 30 | 10 | Pickaxe Unbreaking II | Pickaxes are 30% less likely to take damage when used. |
+| Double Drops III | 50 | 15 | Pickaxe Unbreaking IV | Grants a 20% chance to get double drops when mining. |
+| Pickaxe Efficiency IV | 50 | 12 | Pickaxe Efficiency III | Pickaxes mine 40% faster. |
+| Pickaxe Unbreaking IV | 50 | 12 | Pickaxe Unbreaking III | Pickaxes are 40% less likely to take damage when used. |
+| Pickaxe Efficiency V | 80 | 15 | Pickaxe Efficiency IV | Pickaxes mine 50% faster. |
+| Pickaxe Unbreaking V | 80 | 15 | Pickaxe Unbreaking IV | Pickaxes are 50% less likely to take damage when used. |
+
+With [Jobs+ Tools](/projects/jobsplus-tools/wiki/progression), Miner levels unlock equipment (hammer). To check a missing XP gain, see [experience and HUD](/projects/jobsplus/wiki/getting-started/how_to_get_exp).

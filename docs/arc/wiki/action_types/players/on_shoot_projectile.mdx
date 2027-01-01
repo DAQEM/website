@@ -1,53 +1,49 @@
 ---
-title: Shoot Projectile
+title: Shoot projectile
 ---
 
-import ActionDataTable from "@site/src/components/wiki/arc/actions/action-data-table";
-import CompatibleConditionTypes from "@site/src/components/wiki/arc/actions/condition-type-list";
-import CompatibleRewardTypes from "@site/src/components/wiki/arc/actions/reward-type-list";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:on_shoot_projectile` action type is triggered when a player shoots a projectile, such as an arrow or a snowball.
+`arc:on_shoot_projectile` · [Action types](/projects/arc/wiki/action_types)
 
-## Action Data
+Fires for an arrow projectile and exposes the projectile entity. The example shoots two extra arrows when the player uses a bow while crouching.
 
-When this action is triggered, the following [action data](/docs/arc/wiki/action_data/index.mdx) is made available to be used by conditions and rewards:
+## Example action
 
-<ActionDataTable />
-
-## Example
-
-The following example will set any arrow shot by the player on fire for 2000 ticks (100 seconds).
-
-```json title="data/my_datapack/arc/set_arrow_on_fire.json"
+```json title="data/example/arc/on_shoot_projectile.json"
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_shoot_projectile",
-    "conditions": [
-        {
-            "type": "arc:entity_type",
-            "entity_type": "minecraft:arrow"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:entity_on_fire",
-            "ticks": 2000
-        }
-    ]
+  "holder": {
+    "type": "arc:player",
+    "id": "arc:player"
+  },
+  "type": "arc:on_shoot_projectile",
+  "conditions": [
+    {
+      "type": "arc:is_sneaking"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "arc:multiple_arrows",
+      "amount": 2
+    }
+  ]
 }
 ```
 
-## Compatible Condition Types
+[Install and test this action](/projects/arc/wiki/actions) · [Is sneaking condition](/projects/arc/wiki/condition_types/movement/is_sneaking) · [Multiple arrows reward](/projects/arc/wiki/reward_types/entities/multiple_arrows)
 
-The following condition types can be used with this action type:
+## Event data
 
-<CompatibleConditionTypes />
+These [action data](/projects/arc/wiki/action_data) keys accompany the player when the event fires.
 
-## Compatible Reward Types
+| Key | Value |
+| --- | --- |
+| `arc:item_stack` | Stack with its count and components. |
+| `arc:entity` | The event target, attacker, projectile or other involved entity, when available. |
+| `arc:world` | Level in which the event occurs. |
+| `arc:block_position` | Block coordinates of the event, sometimes the player or entity position. |
 
-The following reward types can be used with this action type:
+## Related conditions and rewards
 
-<CompatibleRewardTypes />
+<CompatibleTypes />

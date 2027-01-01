@@ -1,29 +1,14 @@
 ---
-title: Inspecting & Lookup
-description: In-game tools for querying GriefLogger's database to investigate player actions and incidents.
+title: "Investigate a report"
+description: "Trace missing items by comparing chest transfers, block breaks and player sessions."
 ---
 
-GriefLogger is more than just a data recorder; it provides powerful in-game tools to access and analyze the logs without ever having to leave Minecraft. This allows for rapid investigation of incidents as they happen.
+Suppose a player found an empty chest near the market. Ask where the chest was, what is missing and when they last saw it. Go to the reported dimension before searching.
 
-There are two primary methods for querying the database in-game:
+1. [Inspect](./inspect-command.mdx) the chest to see transfers and interactions. If the chest is gone, inspect the empty position.
+2. Search the nearby area with `/gl lookup radius.8 time.2h action.remove_item include.diamond`. These [filters](./filters/index.mdx) use English time units.
+3. Record the names, coordinates and times. Use [page controls](./pages.mdx) before starting another search.
+4. Run `/gl lookup radius.8 time.2h action.break_block include.chest`. Breaking a chest can record item removals too.
+5. Check [session history](../player-actions/player-sessions.mdx) or a narrower [lookup](./lookup-command.mdx) to corroborate the timeline.
 
-### The Inspector Tool
-
--   **Command:** `/gl inspect`
--   **Purpose:** A simple, intuitive tool for quickly checking the history of a specific block or container.
--   **How it works:** After enabling the inspector, you simply left-click or right-click on blocks in the world to retrieve their history. It's perfect for quick, localized investigations.
-
-### The Lookup Command
-
--   **Command:** `/gl lookup`
--   **Purpose:** An advanced, filter-based search engine for the entire log database.
--   **How it works:** You provide a set of search criteria, called "filters," to find all log entries that match your query. This is the tool for complex investigations, such as finding all actions a specific player has taken within a certain time frame and area.
-
----
-
-This section will guide you through the details of each command, the powerful filtering system, and how to navigate the results.
-
-*   **[Inspect Command](./inspect-command.mdx)**: Learn how to use the simple point-and-click inspection tool.
-*   **[Lookup Command](./lookup-command.mdx)**: Master the advanced search command for complex queries.
-*   **[Filters](./filters/index.mdx)**: Discover all the available filters to narrow down your search results.
-*   **[Pages](./pages.mdx)**: Understand how to navigate through multi-page search results.
+An interaction alone does not establish a transfer. Containers record changes over the time a menu was open, so check for hoppers or other players who could have changed the same inventory.

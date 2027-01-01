@@ -1,80 +1,41 @@
-# The Config Builder
+---
+title: "Build a config"
+description: "Declare typed entries, group settings and register one file per builder."
+---
 
-The `ConfigBuilder` is the entry point for creating configurations. It handles the definition of keys, default values, file generation, and registration with the internal `ConfigManager`.
-
-### Initialization Lifecycle
-
-You should build your config during your mod's **initialization phase** (e.g., `onInitialize` in Fabric or the constructor/`FMLCommonSetupEvent` in NeoForge).
-
-When `builder.build()` is called:
-
-1.  The file is loaded from the disk (if it exists).
-2.  If keys are missing, defaults are populated.
-3.  The file is saved back to disk (ensuring new keys are written).
-4.  The config is registered to the `ConfigManager` for the in-game GUI.
-
-### Code Example
+After [Gradle setup](/projects/yaml-config/wiki/gradle-setup), call `GuideConfig.init()` once from your client initializer. This example creates `config/example-client.yaml`.
 
 ```java
-package com.example.mymod.config;
-
-import com.daqem.yamlconfig.impl.config.ConfigBuilder;
 import com.daqem.yamlconfig.api.config.ConfigType;
-import com.daqem.yamlconfig.api.config.ConfigExtension;
-import com.daqem.yamlconfig.api.config.entry.IBooleanConfigEntry;
+import com.daqem.yamlconfig.api.config.IConfig;
+import com.daqem.yamlconfig.api.config.entry.IConfigEntry;
+import com.daqem.yamlconfig.impl.config.ConfigBuilder;
 
-public class MyModConfig {
+public final class GuideConfig {
+    public static final IConfig CONFIG;
+    public static final IConfigEntry<Boolean> SHOW_TIPS;
+    public static final IConfigEntry<Integer> MAX_TIPS;
 
-    // Hold static references to your entries to access them globally
-    public static IBooleanConfigEntry IS_ENABLED;
-
-    public static void init() {
-        // 1. Create the builder
-        ConfigBuilder builder = new ConfigBuilder(
-            "my_mod_id",       // Your Mod ID
-            "general-config",  // File name (without extension)
-            ConfigExtension.YAML,
-            ConfigType.COMMON
-        );
-
-        // 2. Define Entries
-        IS_ENABLED = builder.defineBoolean("enabled", true)
-            .withComments("Set to false to disable all mod features.");
-
-        // 3. Category Stacking
-        builder.push("mechanics"); // Start 'mechanics' section
-
-            builder.push("movement"); // Start 'mechanics.movement'
-                builder.defineFloat("speed_modifier", 1.5f);
-            builder.pop(); // End 'movement'
-
-            builder.defineInteger("max_health", 20);
-
-        builder.pop(); // End 'mechanics'
-
-        // 4. Build and Load
-        builder.build();
+    static {
+        var builder = new ConfigBuilder("example", "example-client", ConfigType.CLIENT);
+        builder.push("hud").withComments("On-screen tips");
+        SHOW_TIPS = builder.defineBoolean("enabled", true);
+        MAX_TIPS = builder.defineInteger("max_tips", 4, 1, 20)
+                .withComments("Maximum number of tips visible at once.");
+        builder.pop();
+        CONFIG = builder.build();
     }
+
+    public static void init() {}
 }
 ```
 
-### The Stack System (`push` / `pop`)
+Calling `init()` triggers class initialization. Read `GuideConfig.MAX_TIPS.get()` when rendering the [HUD](/projects/ui-lib/wiki/hud). Keeping the entry reference lets you see future edits. A number copied once at startup would stay unchanged.
 
-YAML Config uses a stack to determine the current nesting level.
+## Builder rules
 
-- **`push(String key)`**: Creates a new category (or "Map Node") under the current context and makes it the active context.
-- **`pop()`**: Returns to the parent context.
+- Supply the mod ID and filename stem separately. The config manager identifies a file by the pair of mod ID and name. Give client, common and server files distinct names.
+- `new ConfigBuilder("example")` defaults to a common YAML file named `example.yaml`. To choose another format, pass `ConfigExtension.TOML`, `JSON5`, `HOCON` or `YAML` before the [config type](/projects/yaml-config/wiki/developer/config-types). An optional final `Path` sets the directory.
+- Match every `push` with `pop`. `build()` takes the current context as the root, loads existing values, saves the result and registers the config. Define entries and choose [watch behavior](/projects/yaml-config/wiki/developer/reloading) before calling it. Reusing the builder after that fails.
 
-:::danger[Important]
-Always ensure you have an equal number of `push` and `pop` calls. If you call `pop()` on the root level, an exception will be thrown.
-:::
-
-### Accessing Values
-
-Once built, you can access values anywhere in your code using the entry reference:
-
-```java
-if (MyModConfig.IS_ENABLED.get()) {
-    // execute logic
-}
-```
+Open [All Configs](/projects/yaml-config/wiki/getting-started/using-the-gui) and try setting `max_tips` to 21. The editor should prevent the save.

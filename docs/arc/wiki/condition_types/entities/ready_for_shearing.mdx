@@ -1,45 +1,25 @@
 ---
-title: Ready For Shearing
+title: Ready for shearing
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:ready_for_shearing` condition type checks if a shearable entity is ready to be sheared.
+`arc:ready_for_shearing` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Passes for a shearable event entity that is ready to be sheared. Use it on an interaction to distinguish a woolly sheep from one already sheared.
 
-<ConditionParameterTable />
+This condition takes no extra fields.
 
 ## Example
 
-The following example will reward the player with a diamond when they shear a sheep.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/diamond_for_shearing.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_interact_entity",
-    "conditions": [
-        {
-            "type": "arc:entity_type",
-            "entity_type": "minecraft:sheep"
-        },
-        {
-            "type": "arc:ready_for_shearing"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:item",
-            "item": { "id": "minecraft:diamond" }
-        }
-    ]
+  "type": "arc:ready_for_shearing"
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

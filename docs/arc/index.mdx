@@ -8,16 +8,19 @@ import { projectsBySlug } from "@site/src/lib/projects";
 
 <ProjectHeader {...projectsBySlug["arc"]} />
 
-Arc is a data-driven action mod library specifically designed for mod developers in Minecraft. This library enables developers to incorporate actions, conditions, and rewards into their own mods, providing a seamless and customizable experience for players.
+Give a miner extra XP for finding ore, grant fire resistance on entering the Nether or unlock a reward after a player crosses a boundary. In Arc, an **action** listens for an event, **conditions** decide when it counts and **rewards** change the game.
 
-With Arc, mod developers can easily implement the Action, Reward, and Condition (ARC) framework into their mods, enabling them to create complex gameplay mechanics and immersive features. By leveraging this library, developers can add a layer of interactivity and progression to their mods, enhancing the overall player experience.
+## Start here
 
-The core functionality of Arc revolves around the ARC framework, which allows mod developers to define and configure actions, conditions, and rewards based on specific in-game events and criteria. This powerful system enables the creation of unique gameplay elements, where actions trigger rewards when the associated conditions are met.
+- [Install Arc Lib](./wiki/installation.mdx) for Minecraft 26.4 or check which libraries a pack needs.
+- [Write your first action](./wiki/actions/index.mdx) and test it by breaking stone.
+- [Trace a missing reward](./wiki/troubleshooting.mdx) on a live event.
+- [Use the Java API](./wiki/development.mdx) to read definitions, preview conditions and register custom types.
 
-For example, a mod developer utilizing Arc can define an action such as "On Block Place." They can then set the condition to specific blocks like "Stone" or "Dirt." Finally, they can assign a reward, such as "1 Diamond," which will be granted to the player upon meeting the condition.
+## Build a rule
 
-The library provides a wide range of customizable options for actions, conditions, and rewards. Developers can define actions based on various in-game events, including interactions with entities, block placements, item usage, mob defeats, and much more. Conditions can be set using criteria such as block types, item properties, entity attributes, player location, game time, or any other relevant game state. Rewards can be tailored to include items, experience points, buffs, or any other desired benefits.
+Choose an [event](./wiki/action_types/index.mdx), check which [data](./wiki/action_data/index.mdx) it supplies, then select [conditions](./wiki/condition_types/index.mdx) and [rewards](./wiki/reward_types/index.mdx). The [JSON formats](./wiki/json_formats/index.mdx) and [number providers](./wiki/number-providers.mdx) explain the values each field accepts.
 
-Arc offers a developer-friendly interface, making it easy to integrate the library into existing mods and modify existing gameplay systems. It provides comprehensive documentation, examples, and code snippets, enabling mod developers to quickly grasp and utilize the full potential of the ARC framework.
+## Use Arc with another mod
 
-Empower your mod development journey with Arc - the ultimate data-driven action mod library for Minecraft. Harness the power of dynamic actions, conditions, and rewards, and elevate your modding experience to new heights.
+[Jobs+](/projects/jobsplus) uses [action holders](./wiki/action_holders/index.mdx) to give job XP only to players with the right job. [Questlines](/projects/questlines) can count events as objectives and use conditions to control progression. [Item Restrictions](/projects/item-restrictions) checks conditions when a player tries to use an item.

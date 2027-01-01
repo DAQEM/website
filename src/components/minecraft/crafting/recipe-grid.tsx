@@ -3,10 +3,25 @@ import clsx from "clsx";
 import React, { useEffect, useState } from "react";
 import { MinecraftItem } from "../minecraft-item";
 
+const TAG_FALLBACKS: Record<string, { item: string; label: string }> = {
+    "#minecraft:planks": { item: "minecraft:oak_planks", label: "Any Planks" },
+    "#minecraft:logs": { item: "minecraft:oak_log", label: "Any Log" },
+    "#minecraft:stone_tool_materials": {
+        item: "minecraft:cobblestone",
+        label: "Stone Tool Material",
+    },
+    "#minecraft:wooden_tool_materials": {
+        item: "minecraft:oak_planks",
+        label: "Any Planks",
+    },
+};
+
 // Helper to format item ID into a readable name for tooltips
 const formatItemName = (itemId: string): string => {
     if (!itemId) return "";
-    const path = itemId.split(":")[1] || itemId;
+    if (itemId in TAG_FALLBACKS) return TAG_FALLBACKS[itemId].label;
+    const cleaned = itemId.startsWith("#") ? itemId.slice(1) : itemId;
+    const path = cleaned.split(":")[1] || cleaned;
     return path
         .split("_")
         .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
@@ -16,8 +31,29 @@ const formatItemName = (itemId: string): string => {
 // Represents a single item in the grid
 interface GridItem {
     id: string;
+    label?: string;
     count?: number;
 }
+
+const resolveIngredient = (entry: any): GridItem | null => {
+    if (!entry) return null;
+    const first = Array.isArray(entry) ? entry[0] : entry;
+    const rawId =
+        typeof first === "string"
+            ? first
+            : "item" in first
+              ? first.item
+              : "tag" in first
+                ? `#${first.tag.replace(/^#/, "")}`
+                : "id" in first
+                  ? first.id
+                  : null;
+    if (!rawId) return null;
+    if (rawId in TAG_FALLBACKS) {
+        return { id: TAG_FALLBACKS[rawId].item, label: TAG_FALLBACKS[rawId].label };
+    }
+    return { id: rawId };
+};
 
 // Props for the component
 interface RecipeGridProps {
@@ -127,22 +163,9 @@ const RecipeGrid: React.FC<RecipeGridProps> = ({ id }) => {
                 const char = row[colIndex];
                 if (char !== " " && key[char]) {
                     const gridIndex = rowIndex * 3 + colIndex;
-                    let keyEntry = key[char];
-                    if (Array.isArray(keyEntry)) {
-                        keyEntry = keyEntry[0];
-                    }
-                    const itemId =
-                        typeof keyEntry === "string"
-                            ? keyEntry
-                            : "item" in keyEntry
-                              ? keyEntry.item
-                              : "tag" in keyEntry
-                                ? keyEntry.tag
-                                : "id" in keyEntry
-                                  ? keyEntry.id
-                                  : null;
-                    if (itemId) {
-                        gridItems[gridIndex] = { id: itemId };
+                    const resolved = resolveIngredient(key[char]);
+                    if (resolved) {
+                        gridItems[gridIndex] = resolved;
                     }
                 }
             }
@@ -154,22 +177,9 @@ const RecipeGrid: React.FC<RecipeGridProps> = ({ id }) => {
         const { ingredients } = recipe;
         ingredients.forEach((ingredient: any, index: number) => {
             if (index < 9) {
-                let ing = ingredient;
-                if (Array.isArray(ing)) {
-                    ing = ing[0];
-                }
-                const itemId =
-                    typeof ing === "string"
-                        ? ing
-                        : "item" in ing
-                          ? ing.item
-                          : "tag" in ing
-                            ? ing.tag
-                            : "id" in ing
-                              ? ing.id
-                              : null;
-                if (itemId) {
-                    gridItems[index] = { id: itemId };
+                const resolved = resolveIngredient(ingredient);
+                if (resolved) {
+                    gridItems[index] = resolved;
                 }
             }
         });
@@ -189,7 +199,7 @@ const RecipeGrid: React.FC<RecipeGridProps> = ({ id }) => {
         className?: string,
         itemClassName?: string,
     ) => (
-        <Tooltip text={item ? formatItemName(item.id) : ""}>
+        <Tooltip text={item ? (item.label ?? formatItemName(item.id)) : ""}>
             <div
                 className={clsx(
                     "size-10 mc-card-reversed p-0 m-1 flex items-center justify-center relative",
@@ -212,6 +222,30 @@ const RecipeGrid: React.FC<RecipeGridProps> = ({ id }) => {
             </div>
         </Tooltip>
     );
+
+    if (type === "minecraft:smithing_transform") {
+        const templateItem = resolveIngredient(recipe.template);
+        const baseItem = resolveIngredient(recipe.base);
+        const additionItem = resolveIngredient(recipe.addition);
+        return (
+            <div className="flex flex-wrap items-center justify-center gap-3 my-4 mc-card w-fit">
+                <div className="flex items-center gap-1">
+                    {renderSlot(templateItem)}
+                    {renderSlot(baseItem)}
+                    <span className="text-xl font-bold text-gray-300 px-1">+</span>
+                    {renderSlot(additionItem)}
+                </div>
+                <div className="size-12">
+                    <img
+                        src="/img/crafting/arrow.png"
+                        alt="Smithing Arrow"
+                        className="size-12"
+                    />
+                </div>
+                {renderSlot(resultItem, "size-14", "size-10")}
+            </div>
+        );
+    }
 
     return (
         <div className="flex items-center justify-center gap-6 my-4 mc-card w-fit">

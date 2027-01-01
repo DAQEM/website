@@ -1,0 +1,32 @@
+---
+title: Remove XP
+---
+
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
+
+`arc:remove_xp` · [Reward types](/projects/arc/wiki/reward_types)
+
+Takes experience points or whole levels if the player has enough. The rounded amount must be positive. Payment failure leaves experience untouched and other rewards can still run. Check [tryRemove](/projects/arc/wiki/development) before issuing credit.
+
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `amount` | [Number provider](/projects/arc/wiki/number-providers) | `1` |
+| `levels` | Boolean | `false` |
+
+## Example
+
+Use this object in the `rewards` array of [an action](/projects/arc/wiki/actions). See [common reward fields](/projects/arc/wiki/reward_types) for `chance` and `priority`.
+
+```json
+{
+  "type": "arc:remove_xp",
+  "amount": 2,
+  "levels": true
+}
+```
+
+## Related actions
+
+<CompatibleTypes />

@@ -1,49 +1,52 @@
 ---
-title: Item Break
+title: Item break
 ---
 
-import ActionDataTable from "@site/src/components/wiki/arc/actions/action-data-table";
-import CompatibleConditionTypes from "@site/src/components/wiki/arc/actions/condition-type-list";
-import CompatibleRewardTypes from "@site/src/components/wiki/arc/actions/reward-type-list";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:on_item_break` action type is triggered when a tool or armor piece loses all durability and breaks.
+`arc:on_item_break` · [Action types](/projects/arc/wiki/action_types)
 
-## Action Data
+Fires when a tool or other damageable item breaks. The example returns two sticks for a broken iron pickaxe.
 
-When this action is triggered, the following [action data](/docs/arc/wiki/action_data/index.mdx) is made available:
+## Example action
 
-<ActionDataTable />
-
-## Example
-
-The following example gives the player two sticks when a wooden pickaxe breaks.
-
-```json title="data/my_datapack/arc/sticks_refund.json"
+```json title="data/example/arc/on_item_break.json"
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_item_break",
-    "conditions": [
-        {
-            "type": "arc:item",
-            "item": "minecraft:wooden_pickaxe"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:item",
-            "item": { "id": "minecraft:stick", "count": 2 }
-        }
-    ]
+  "holder": {
+    "type": "arc:player",
+    "id": "arc:player"
+  },
+  "type": "arc:on_item_break",
+  "conditions": [
+    {
+      "type": "arc:item",
+      "item": "minecraft:iron_pickaxe",
+      "check_components": "none"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "arc:item",
+      "item": "minecraft:stick",
+      "amount": 2
+    }
+  ]
 }
 ```
 
-## Compatible Condition Types
+[Install and test this action](/projects/arc/wiki/actions) · [Item condition](/projects/arc/wiki/condition_types/items/item) · [Item reward](/projects/arc/wiki/reward_types/items/item)
 
-<CompatibleConditionTypes />
+## Event data
 
-## Compatible Reward Types
+These [action data](/projects/arc/wiki/action_data) keys accompany the player when the event fires.
 
-<CompatibleRewardTypes />
+| Key | Value |
+| --- | --- |
+| `arc:item_stack` | Stack with its count and components. |
+| `arc:item` | Item type without stack count or components. |
+| `arc:block_position` | Block coordinates of the event, sometimes the player or entity position. |
+| `arc:world` | Level in which the event occurs. |
+
+## Related conditions and rewards
+
+<CompatibleTypes />

@@ -1,53 +1,37 @@
 ---
-title: Or
+title: Any condition (or)
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:or` condition type is met if at least one of its nested conditions is met.
+`arc:or` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Passes as soon as one child passes. Set `inverted` on the group to require that none pass. An empty group fails.
 
-<ConditionParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `conditions` | [Condition](/projects/arc/wiki/condition_types) list | Required |
 
 ## Example
 
-The following example will reward the player with a diamond if they break either a stone block or a dirt block.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/diamond_for_stone_or_dirt.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
+  "type": "arc:or",
+  "conditions": [
+    {
+      "type": "arc:is_wet"
     },
-    "type": "arc:on_break_block",
-    "conditions": [
-        {
-            "type": "arc:or",
-            "conditions": [
-                {
-                    "type": "arc:block",
-                    "block": "minecraft:stone"
-                },
-                {
-                    "type": "arc:block",
-                    "block": "minecraft:dirt"
-                }
-            ]
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:item",
-            "item": {
-                "id": "minecraft:diamond"
-            }
-        }
-    ]
+    {
+      "type": "arc:is_underwater"
+    }
+  ]
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

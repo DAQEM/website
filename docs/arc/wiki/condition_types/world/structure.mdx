@@ -2,42 +2,29 @@
 title: Structure
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:structure` condition type checks if the player is inside a specific structure.
+`arc:structure` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Checks for a structure piece at the player’s position using a structure tag. Enter the tag ID without the leading `#` in this field.
 
-<ConditionParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `structure` | Structure tag ID | Required |
 
 ## Example
 
-The following example gives a reward for entering a village.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/village_reward.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_walk",
-    "conditions": [
-        {
-            "type": "arc:structure",
-            "structure": "minecraft:village"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:exp",
-            "min": 1,
-            "max": 1
-        }
-    ]
+  "type": "arc:structure",
+  "structure": "minecraft:village"
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

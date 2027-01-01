@@ -1,47 +1,37 @@
 ---
-title: Entity Data
+title: Entity data
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:entity_data` condition type checks specific properties of an entity using registered data resolvers.
+`arc:entity_data` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Requires every property to match. Supply a registered [property ID](/projects/arc/wiki/number-providers#entity-properties), a string `value` and an optional `comparison` (default `==`). Select `entity` for the event target or `player` for the actor.
 
-<ConditionParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `properties` | Object list | Required |
+| `target` | `player`, `entity` | `player` |
 
 ## Example
 
-The following example checks if the target entity is a baby.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/no_harm_babies.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_hurt_entity",
-    "conditions": [
-        {
-            "type": "arc:entity_data",
-            "target": "entity",
-            "properties": [
-                {
-                    "id": "arc:is_baby",
-                    "value": "true"
-                }
-            ]
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:cancel_action"
-        }
-    ]
+  "type": "arc:entity_data",
+  "target": "entity",
+  "properties": [
+    {
+      "id": "arc:is_baby",
+      "value": "true"
+    }
+  ]
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

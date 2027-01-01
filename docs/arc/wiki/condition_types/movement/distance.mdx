@@ -2,42 +2,29 @@
 title: Distance
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:distance` condition type checks if the player has traveled a certain distance while performing a continuous movement action (e.g., walking, swimming, sprinting).
+`arc:distance` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Passes when the player accumulates another interval of this movement type. Enter a positive distance in blocks. Arc uses the cumulative centimetre counter, retains the remainder and passes at most once per event. Put other filters first so a failed filter does not consume an interval.
 
-<ConditionParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `distance_in_blocks` | [Number provider](/projects/arc/wiki/number-providers) | `1.0` |
 
 ## Example
 
-The following example will give the player an experience point every 100 blocks they walk.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/xp_for_walking.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_walk",
-    "conditions": [
-        {
-            "type": "arc:distance",
-            "distance_in_blocks": 100
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:exp",
-            "min": 1,
-            "max": 1
-        }
-    ]
+  "type": "arc:distance",
+  "distance_in_blocks": 100
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

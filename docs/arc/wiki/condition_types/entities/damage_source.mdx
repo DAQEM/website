@@ -1,41 +1,33 @@
 ---
-title: Damage Source
+title: Damage source
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:damage_source` condition type checks the source of damage.
+`arc:damage_source` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Matches the damage message ID, such as `fall`, or leaves the source unrestricted with `any`. A projectile is the direct entity and its shooter is the causing entity. Both entity filters require an actual entity of that type.
 
-<ConditionParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `source` | String | `any` |
+| `direct_entity_type` | ID | Optional |
+| `causing_entity_type` | ID | Optional |
 
 ## Example
 
-The following example will prevent the player from taking fall damage.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/no_fall_damage.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_get_hurt",
-    "conditions": [
-        {
-            "type": "arc:damage_source",
-            "source": "fall"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:cancel_action"
-        }
-    ]
+  "type": "arc:damage_source",
+  "direct_entity_type": "minecraft:arrow",
+  "causing_entity_type": "minecraft:skeleton"
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

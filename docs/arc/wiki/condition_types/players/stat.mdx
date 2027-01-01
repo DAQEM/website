@@ -1,0 +1,36 @@
+---
+title: Stat
+---
+
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
+
+`arc:stat` · [Condition types](/projects/arc/wiki/condition_types)
+
+Compares the player’s current statistic total with a threshold. A custom statistic uses `minecraft:custom`. For a mined block count, use `minecraft:mined` with a block ID. This checks the total even when a different statistic triggered the event.
+
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `stat_type` | ID | `minecraft:custom` |
+| `stat` | ID | Required |
+| `value` | [Number provider](/projects/arc/wiki/number-providers) | `1` |
+| `comparison` | [Comparison](/projects/arc/wiki/json_formats#comparisons) | `>=` |
+
+## Example
+
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
+
+```json
+{
+  "type": "arc:stat",
+  "stat_type": "minecraft:mined",
+  "stat": "minecraft:stone",
+  "comparison": ">=",
+  "value": 64
+}
+```
+
+## Related actions
+
+<CompatibleTypes />

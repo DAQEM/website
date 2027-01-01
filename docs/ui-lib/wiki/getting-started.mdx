@@ -1,113 +1,17 @@
 ---
-title: Getting Started
-description: How to add UI Lib to your development environment.
+title: "Installation"
+description: "Install UI Lib for Minecraft 26.4 or prepare a client development project."
 ---
 
-import TabItem from '@theme/TabItem';
-import Tabs from '@theme/Tabs';
+## Players and server owners
 
-To start building GUIs with UI Lib, you need to add the library to your project's dependencies.
+1. Check your Minecraft instance and [loader](/docs/daqem/wiki/platforms). UI Lib 23.2.0 targets Minecraft 26.4 and Java 25.
+2. Get the matching Fabric or NeoForge file from the [project page](/projects/ui-lib). Fabric also requires Fabric API.
+3. Put the jar in the instance's `mods` folder. Install it wherever a dependent mod requires it, including a dedicated server if its loader requests `uilib`.
+4. Restart and open the dependent mod's interface. UI Lib does not add a standalone menu.
 
-## Dependency Setup
+For the generated settings menu, see [YAML Config](/projects/yaml-config/wiki/getting-started/keybindings).
 
-UI Lib is hosted on the DAQEM Studios Maven.
+## Developers
 
-### 1. Add Repository
-
-Add the following maven repository to your `build.gradle` file:
-
-```groovy
-repositories {
-    maven {
-        name = "DAQEM Studios Maven"
-        url = "https://maven.daqem.com/releases"
-    }
-}
-```
-
-### 2. Add Dependencies
-
-Add the dependency corresponding to your loader. Replace `${uilib_version}` with the latest version found on the [Project Page](/projects/ui-lib) or Maven.
-
-<Tabs>
-    <TabItem value="fabric" label="Fabric" default>
-
-        ```groovy
-        dependencies {
-            // UI Lib Fabric
-            modImplementation "com.daqem.uilib:uilib-fabric:${uilib_version}"
-        }
-        ```
-
-    </TabItem>
-    <TabItem value="neoforge" label="NeoForge (1.21+)">
-
-        ```groovy
-        dependencies {
-            // UI Lib NeoForge
-            modImplementation "com.daqem.uilib:uilib-neoforge:${uilib_version}"
-        }
-        ```
-
-    </TabItem>
-    <TabItem value="forge" label="Forge (1.20.1-)">
-
-        ```groovy
-        dependencies {
-            // UI Lib Forge
-            modImplementation "com.daqem.uilib:uilib-forge:${uilib_version}"
-        }
-        ```
-
-    </TabItem>
-    <TabItem value="common" label="Common">
-
-        ```groovy
-        dependencies {
-            // UI Lib Common
-            modImplementation "com.daqem.uilib:uilib-common:${uilib_version}"
-        }
-        ```
-
-    </TabItem>
-</Tabs>
-
-## Basic Concepts
-
-UI Lib introduces a few core interfaces that you should be familiar with:
-
-1.  **`IScreen`**: The root of any UI. It holds a list of components and widgets.
-2.  **`IComponent`**: A visual element that can contain other components. It handles relative positioning (`parentX + x`).
-3.  **`IWidget`**: An interactive element (buttons, text fields) that usually extends standard Minecraft widgets but implements UI Lib positioning logic.
-4.  **`IBackground`**: A dedicated renderer for the screen background (blur, color, gradient).
-
-### Your First Screen
-
-To create a screen, extend `AbstractScreen`.
-
-```java
-public class MyFirstScreen extends AbstractScreen {
-
-    public MyFirstScreen() {
-        super(Component.literal("My First Screen"));
-    }
-
-    @Override
-    protected void init() {
-        // Create a text component at 10, 10
-        TextComponent hello = new TextComponent(10, 10, Component.literal("Hello World"));
-
-        // Add it to the screen
-        this.addComponent(hello);
-
-        // Add a standard button
-        ButtonWidget button = new ButtonWidget(10, 30, 100, 20, Component.literal("Click Me"), (btn) -> {
-            System.out.println("Clicked!");
-        });
-
-        this.addWidget(button);
-
-        super.init();
-    }
-}
-```
+Follow [Gradle setup](/projects/ui-lib/wiki/gradle-setup) and create your [first screen](/projects/ui-lib/wiki/screens/abstract-screen). Keep classes that import `net.minecraft.client` in client code. UI Lib's test mod uses Knot for its examples. The UI Lib jar itself does not require Knot.

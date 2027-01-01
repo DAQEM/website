@@ -1,38 +1,34 @@
 ---
-title: Set Block
+title: Set block
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/rewards/action-type-list";
-import RewardParameterTable from "@site/src/components/wiki/arc/rewards/reward-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:set_block` reward type places a specific block at a target location.
+`arc:set_block` · [Reward types](/projects/arc/wiki/reward_types)
 
-## Parameters
+Places a block at the chosen position. Property assignments must use equality. With `place_as_player` enabled the placement fires a placement event. Disable it when needed to prevent an action from triggering itself.
 
-<RewardParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `block` | [Block](/projects/arc/wiki/json_formats#blocks) | Required |
+| `target` | `player`, `entity`, `block` | `block` |
+| `place_as_player` | Boolean | `true` |
 
 ## Example
 
-The following example turns the block under the player into ice when they walk.
+Use this object in the `rewards` array of [an action](/projects/arc/wiki/actions). See [common reward fields](/projects/arc/wiki/reward_types) for `chance` and `priority`.
 
-```json title="data/my_datapack/arc/frost_walker.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_walk",
-    "rewards": [
-        {
-            "type": "arc:set_block",
-            "block": "minecraft:ice",
-            "target": "PLAYER",
-            "place_as_player": false
-        }
-    ]
+  "type": "arc:set_block",
+  "block": "minecraft:ice",
+  "target": "block",
+  "place_as_player": false
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

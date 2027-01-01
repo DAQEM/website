@@ -1,42 +1,32 @@
 ---
-title: Give Recipes
+title: Give recipes
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/rewards/action-type-list";
-import RewardParameterTable from "@site/src/components/wiki/arc/rewards/reward-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:give_recipes` reward type unlocks specific crafting recipes for the player.
+`arc:give_recipes` · [Reward types](/projects/arc/wiki/reward_types)
 
-## Parameters
+Unlocks the listed recipe IDs for the player. Check the recipe ID separately from its output item, especially when several recipes craft the same item.
 
-<RewardParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `recipes` | ID list | Required |
 
 ## Example
 
-The following example unlocks the iron pickaxe recipe when obtaining an iron ingot.
+Use this object in the `rewards` array of [an action](/projects/arc/wiki/actions). See [common reward fields](/projects/arc/wiki/reward_types) for `chance` and `priority`.
 
-```json title="data/my_datapack/arc/unlock_iron.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_pickup_item",
-    "conditions": [
-        {
-            "type": "arc:item",
-            "item": "minecraft:iron_ingot"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:give_recipes",
-            "recipes": ["minecraft:iron_pickaxe"]
-        }
-    ]
+  "type": "arc:give_recipes",
+  "recipes": [
+    "minecraft:iron_pickaxe"
+  ]
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

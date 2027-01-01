@@ -1,62 +1,45 @@
 ---
-title: Brew Potion
+title: Brew potion
 ---
 
-import ActionDataTable from "@site/src/components/wiki/arc/actions/action-data-table";
-import CompatibleConditionTypes from "@site/src/components/wiki/arc/actions/condition-type-list";
-import CompatibleRewardTypes from "@site/src/components/wiki/arc/actions/reward-type-list";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:on_brew_potion` action type is triggered when a player brews a potion.
+`arc:on_brew_potion` · [Action types](/projects/arc/wiki/action_types)
 
-## Action Data
+Fires for a brewed potion. The location refers to the brewing stand. The example plays a short cue at that station.
 
-When this action is triggered, the following [action data](/docs/arc/wiki/action_data/index.mdx) is made available to be used by conditions and rewards:
+## Example action
 
-<ActionDataTable />
-
-## Example
-
-The following example will give the player a Night Vision effect for 10 seconds when they brew a Potion of Swiftness.
-
-```json title="data/my_datapack/arc/night_vision_on_brew_swiftness_potion.json"
+```json title="data/example/arc/on_brew_potion.json"
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_brew_potion",
-    "conditions": [
-        {
-            "type": "arc:item",
-            "item": {
-                "id": "minecraft:potion",
-                "components": {
-                    "minecraft:potion_contents": {
-                        "potion": "minecraft:swiftness"
-                    }
-                }
-            }
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:effect",
-            "effect": "minecraft:night_vision",
-            "duration": 200,
-            "amplifier": 0
-        }
-    ]
+  "holder": {
+    "type": "arc:player",
+    "id": "arc:player"
+  },
+  "type": "arc:on_brew_potion",
+  "rewards": [
+    {
+      "type": "arc:play_sound",
+      "sound": "minecraft:block.brewing_stand.brew",
+      "position": "block"
+    }
+  ]
 }
 ```
 
-## Compatible Condition Types
+[Install and test this action](/projects/arc/wiki/actions) · [Play sound reward](/projects/arc/wiki/reward_types/world/play_sound)
 
-The following condition types can be used with this action type:
+## Event data
 
-<CompatibleConditionTypes />
+These [action data](/projects/arc/wiki/action_data) keys accompany the player when the event fires.
 
-## Compatible Reward Types
+| Key | Value |
+| --- | --- |
+| `arc:item_stack` | Stack with its count and components. |
+| `arc:block_position` | Block coordinates of the event, sometimes the player or entity position. |
+| `arc:block_state` | Block and its properties. On a walk event this is the block under the player. |
+| `arc:world` | Level in which the event occurs. |
 
-The following reward types can be used with this action type:
+## Related conditions and rewards
 
-<CompatibleRewardTypes />
+<CompatibleTypes />

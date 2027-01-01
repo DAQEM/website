@@ -1,112 +1,165 @@
+export const minecraftVersion = "26.4";
+export const groups = ["Gameplay", "Server tools", "Libraries"] as const;
+
 export type Project = {
     name: string;
     description: string;
     slug: string;
-    curseForgeSlug?: string;
-    modrinthSlug?: string;
-    githubSlug?: string;
+    group: (typeof groups)[number];
+    version: string;
+    dependencies: string[];
+    githubSlug: string;
+    curseForgeSlug: string;
+    modrinthSlug: string;
+    image?: string;
 };
-export const projectsBySlug: Record<string, Project> = {
-    "item-restrictions": {
-        name: "Item Restrictions",
-        description: "Data driven item restriction library based on Arc Lib.",
-        slug: "item-restrictions",
-        curseForgeSlug: "mc-mods/item-restrictions",
-        modrinthSlug: "mod/item-restrictions",
-        githubSlug: "DAQEM/ItemRestrictions",
+
+// Keep the catalog, wiki, dependency examples and project links on the same release.
+export const projects: Project[] = [
+    {
+        name: "Questlines",
+        slug: "questlines",
+        group: "Gameplay",
+        description: "Follow a quest book, build branching quests in game and share progress with a party.",
+        version: "23.0.0",
+        dependencies: ["arc"],
+        githubSlug: "DAQEM/Questlines",
+        curseForgeSlug: "mc-mods/questlines",
+        modrinthSlug: "mod/questlines",
     },
-    grieflogger: {
-        name: "Grief Logger",
-        description:
-            "A fast mod that uses SQLite or MySQL to log player interactions.",
-        slug: "grieflogger",
-        curseForgeSlug: "mod-mods/grieflogger",
-        modrinthSlug: "mod/grieflogger",
-        githubSlug: "DAQEM/GriefLogger",
-    },
-    // challenges: {
-    //     name: "Challenges",
-    //     description: "A library mod that adds challenges to Minecraft.",
-    //     slug: "challenges",
-    //     curseForgeSlug: "mc-mods/challenges",
-    //     modrinthSlug: "mod/challenges",
-    //     githubSlug: "DAQEM/Challenges",
-    // },
-    arc: {
-        name: "Arc Lib",
-        description: "Data driven action, reward, condition library.",
-        slug: "arc",
-        curseForgeSlug: "mc-mods/arc",
-        modrinthSlug: "mod/arc",
-        githubSlug: "DAQEM/ArcLib",
-    },
-    // questlines: {
-    //     name: "Questlines",
-    //     description: "Adds data-driven quest lines to the game.",
-    //     slug: "questlines",
-    //     curseForgeSlug: "mc-mods/questlines",
-    //     modrinthSlug: "mod/questlines",
-    //     githubSlug: "DAQEM/Questlines",
-    // },
-    jobsplus: {
+    {
         name: "Jobs+",
-        description:
-            "Adds 10 jobs to Minecraft. You can now add your own jobs!",
         slug: "jobsplus",
-        curseForgeSlug: "mc-mods/jobs-remastered",
-        modrinthSlug: "mod/jobs-remastered",
-        githubSlug: "DAQEM/JobsPlusRemastered",
+        group: "Gameplay",
+        description: "Choose a job, earn coins and unlock power-ups as you mine, build, farm or explore.",
+        version: "23.3.0",
+        dependencies: ["item-restrictions"],
+        githubSlug: "DAQEM/JobsPlus",
+        curseForgeSlug: "mc-mods/jobsplus",
+        modrinthSlug: "mod/jobsplus",
     },
-    knot: {
-        name: "Knot",
-        description:
-            "A lightweight unified API tying Fabric and NeoForge together.",
-        slug: "knot",
-        curseForgeSlug: "mc-mods/knot",
-        modrinthSlug: "mod/knot",
-        githubSlug: "DAQEM/Knot",
+    {
+        name: "Jobs+ Tools",
+        slug: "jobsplus-tools",
+        group: "Gameplay",
+        description: "Mine a tunnel with a hammer, build with a trowel or store experience in a jar.",
+        version: "23.1.1",
+        dependencies: ["knot"],
+        image: "/img/jobsplus-tools/diamond_hammer.png",
+        githubSlug: "DAQEM/JobsPlusTools",
+        curseForgeSlug: "mc-mods/jobsplustools",
+        modrinthSlug: "mod/jobsplustools",
     },
-    "tiny-mob-farm-remastered": {
+    {
         name: "Tiny Mob Farm Remastered",
-        description:
-            "Single-block size mob farms that makes mob farming neater and easier.",
         slug: "tiny-mob-farm-remastered",
+        group: "Gameplay",
+        description: "Capture a mob with a lasso and collect its drops from a single-block farm.",
+        version: "23.1.1",
+        dependencies: ["yaml-config"],
+        githubSlug: "DAQEM/TinyMobFarmRemastered",
         curseForgeSlug: "mc-mods/tiny-mob-farm-remastered",
         modrinthSlug: "mod/tiny-mob-farm-remastered",
-        githubSlug: "DAQEM/TinyMobFarmRemastered",
     },
-    necessities: {
+    {
+        name: "Item Restrictions",
+        slug: "item-restrictions",
+        group: "Gameplay",
+        description: "Control who can craft and use items with rules based on quests, jobs or other conditions.",
+        version: "23.3.0",
+        dependencies: ["arc"],
+        githubSlug: "DAQEM/ItemRestrictions",
+        curseForgeSlug: "mc-mods/item-restrictions",
+        modrinthSlug: "mod/item-restrictions",
+    },
+    {
+        name: "GriefLogger",
+        slug: "grieflogger",
+        group: "Server tools",
+        description: "Inspect a block or search the server history to find out who changed it and when.",
+        version: "23.1.1",
+        dependencies: ["yaml-config"],
+        githubSlug: "DAQEM/GriefLogger",
+        curseForgeSlug: "mc-mods/grieflogger",
+        modrinthSlug: "mod/grieflogger",
+    },
+    {
         name: "Necessities",
-        description:
-            "Essentials like teleportation, time, weather, nicknames, and more.",
         slug: "necessities",
-        curseForgeSlug: "mc-mods/necessities",
-        modrinthSlug: "mod/necessities",
+        group: "Server tools",
+        description: "Manage homes, warps, kits and everyday server tasks with commands and permissions.",
+        version: "23.1.1",
+        dependencies: ["yaml-config"],
         githubSlug: "DAQEM/Necessities",
+        curseForgeSlug: "mc-mods/necessities",
+        modrinthSlug: "mod/necessities-mod",
     },
-    "yaml-config": {
-        name: "YAML Config",
-        description: "Config library with GUI based on the YAML format.",
-        slug: "yaml-config",
-        curseForgeSlug: "mc-mods/yaml-config",
-        modrinthSlug: "mod/yaml-config",
-        githubSlug: "DAQEM/YAMLConfig",
+    {
+        name: "Arc Lib",
+        slug: "arc",
+        group: "Libraries",
+        description: "Connect game events to conditions and rewards in a data pack or mod.",
+        version: "23.4.1",
+        dependencies: ["yaml-config"],
+        githubSlug: "DAQEM/ArcLib",
+        curseForgeSlug: "mc-mods/arc",
+        modrinthSlug: "mod/arc",
     },
-    "ui-lib": {
+    {
+        name: "Knot",
+        slug: "knot",
+        group: "Libraries",
+        description: "Share registration, networking, events and game data between Fabric and NeoForge.",
+        version: "23.6.1",
+        dependencies: [],
+        githubSlug: "DAQEM/Knot",
+        curseForgeSlug: "mc-mods/knot",
+        modrinthSlug: "mod/knot",
+    },
+    {
         name: "UI Lib",
-        description: "A user interface library for Minecraft modding.",
         slug: "ui-lib",
+        group: "Libraries",
+        description: "Build Minecraft screens, widgets and movable HUD elements.",
+        version: "23.2.0",
+        dependencies: [],
+        githubSlug: "DAQEM/UILib",
         curseForgeSlug: "mc-mods/ui",
         modrinthSlug: "mod/ui-lib",
-        githubSlug: "DAQEM/UILib",
     },
-    "x-life": {
-        name: "X-Life",
-        description: "Health mod for the X Life SMP series.",
-        slug: "x-life",
-        curseForgeSlug: "mc-mods/x-life-health-mod",
-        modrinthSlug: "mod/x-life-health-mod",
-        githubSlug: "DAQEM/X-LifeMod",
+    {
+        name: "YAML Config",
+        slug: "yaml-config",
+        group: "Libraries",
+        description: "Define settings, validate values and give players an in-game configuration screen.",
+        version: "23.4.0",
+        dependencies: ["knot", "ui-lib"],
+        githubSlug: "DAQEM/YamlConfig",
+        curseForgeSlug: "mc-mods/yaml-config",
+        modrinthSlug: "mod/yaml-config",
     },
-};
-export const projects: Project[] = Object.values(projectsBySlug);
+];
+
+export const projectsBySlug: Record<string, Project> = Object.fromEntries(
+    projects.map(project => [project.slug, project]),
+);
+
+export function projectImage(project: Project) {
+    return project.image ?? `/img/projects/${project.slug}.webp`;
+}
+
+// Include transitive requirements once, in installation order.
+export function dependenciesFor(project: Project): Project[] {
+    const required = new Set<Project>();
+    function visit(current: Project) {
+        for (const slug of current.dependencies) {
+            const dependency = projectsBySlug[slug];
+            if (!required.has(dependency)) {
+                visit(dependency);
+                required.add(dependency);
+            }
+        }
+    }
+    visit(project);
+    return [...required];
+}

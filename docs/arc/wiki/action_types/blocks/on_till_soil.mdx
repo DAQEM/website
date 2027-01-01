@@ -1,51 +1,56 @@
 ---
-title: Till Soil
+title: Till soil
 ---
 
-import ActionDataTable from "@site/src/components/wiki/arc/actions/action-data-table";
-import CompatibleConditionTypes from "@site/src/components/wiki/arc/actions/condition-type-list";
-import CompatibleRewardTypes from "@site/src/components/wiki/arc/actions/reward-type-list";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:on_till_soil` action type is triggered when a player uses a hoe on a dirt-like block to create farmland.
+`arc:on_till_soil` · [Action types](/projects/arc/wiki/action_types)
 
-## Action Data
+Fires when a hoe tills soil. The block state is the result of tilling. This example has a 10% chance to supply seeds when the result is farmland.
 
-When this action is triggered, the following [action data](/docs/arc/wiki/action_data/index.mdx) is made available:
+## Example action
 
-<ActionDataTable />
-
-## Example
-
-The following example gives the player wheat seeds when they till grass blocks.
-
-```json title="data/my_datapack/arc/seeds_from_tilling.json"
+```json title="data/example/arc/on_till_soil.json"
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
+  "holder": {
+    "type": "arc:player",
+    "id": "arc:player"
+  },
+  "type": "arc:on_till_soil",
+  "conditions": [
+    {
+      "type": "arc:block",
+      "block": "minecraft:farmland"
     },
-    "type": "arc:on_till_soil",
-    "conditions": [
-        {
-            "type": "arc:block",
-            "block": "minecraft:grass_block"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:item",
-            "item": {
-                "id": "minecraft:wheat_seeds"
-            }
-        }
-    ]
+    {
+      "type": "arc:chance",
+      "chance": 10
+    }
+  ],
+  "rewards": [
+    {
+      "type": "arc:item",
+      "item": "minecraft:wheat_seeds",
+      "amount": 1
+    }
+  ]
 }
 ```
 
-## Compatible Condition Types
+[Install and test this action](/projects/arc/wiki/actions) · [Block condition](/projects/arc/wiki/condition_types/blocks/block) · [Chance condition](/projects/arc/wiki/condition_types/chance) · [Item reward](/projects/arc/wiki/reward_types/items/item)
 
-<CompatibleConditionTypes />
+## Event data
 
-## Compatible Reward Types
+These [action data](/projects/arc/wiki/action_data) keys accompany the player when the event fires.
 
-<CompatibleRewardTypes />
+| Key | Value |
+| --- | --- |
+| `arc:block_state` | Block and its properties. On a walk event this is the block under the player. |
+| `arc:block_position` | Block coordinates of the event, sometimes the player or entity position. |
+| `arc:world` | Level in which the event occurs. |
+| `arc:item_stack` | Stack with its count and components. |
+| `arc:item` | Item type without stack count or components. |
+
+## Related conditions and rewards
+
+<CompatibleTypes />

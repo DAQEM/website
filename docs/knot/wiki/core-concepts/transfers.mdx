@@ -1,0 +1,28 @@
+---
+title: "Item and fluid transfers"
+description: "Simulate a sided request and check the amount that actually moved."
+---
+
+Pass the side of the target block that the pipe or machine touches. In this example a machine above the target asks for up to eight stone. Run it on the server.
+
+```java
+var request = new ItemStack(Items.STONE, 8);
+var preview = Knot.ITEM_TRANSFER.extractItem(level, pos, Direction.UP, request, true);
+if (!preview.isEmpty()) {
+    var taken = Knot.ITEM_TRANSFER.extractItem(level, pos, Direction.UP, request);
+    // Store the actual stack returned by this call.
+}
+```
+
+Extraction matches the item and its components. Simulation rolls back storage changes and reserves nothing. Always use the actual result. `insertItem(level, pos, side, stack)` returns the **remainder**. Keep it until another destination accepts it.
+
+## Fluids
+
+```java
+int capacity = Knot.FLUID_TRANSFER.insertFluid(level, pos, Direction.UP, Fluids.WATER, 1000, true);
+int moved = Knot.FLUID_TRANSFER.insertFluid(level, pos, Direction.UP, Fluids.WATER, capacity, false);
+```
+
+The result is the amount moved in whole millibuckets. A bucket is 1,000 mB. Use `extractFluid` for the opposite direction and `transfer` with a `DataComponentPatch` for a particular variant. Missing or unloaded targets cannot supply resources. Treat each transfer as an independent operation.
+
+[Questlines](/projects/questlines) uses automated submissions for hand-in objectives. For an inventory output workflow, see [Tiny Mob Farm Remastered](/projects/tiny-mob-farm-remastered).

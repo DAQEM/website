@@ -1,40 +1,22 @@
 ---
 title: Farmer
-description: The farmer is a master of farming crops and animals. Use the Farmer's power-ups to get more drops from crops!
 ---
 
-import InfoBox from "@site/src/components/ui/info-box";
+Till soil for 0–2 XP, plant crops for 0–1 and harvest mature crops for 1–3. Wait until the crop is fully grown.
 
-<InfoBox
-    title="Farmer"
-    images={["/img/minecraft/items/stone_hoe.png"]}
-    groups={[
-        {
-            title: "General Information",
-            data: [
-                { label: "Price", values: ["10 Coins"] },
-                { label: "Default Job", values: ["Yes"] },
-            ],
-        },
-    ]}
-/>
-
-The farmer is a master of farming crops and animals. Use the Farmer's power-ups to get more drops from crops!
-
-## How to Get Experience
-
--   Planting crops
--   Harvesting crops
--   Taming animals
--   Breeding animals
+Breed animals for 6–10 XP, shear a ready sheep for 2–5 or tame an animal for 25–50.
 
 ## Power-ups
 
-| Power-Up           | Description                                                    | Required Level  | Cost         |
-| ------------------ | -------------------------------------------------------------- | --------------- | ------------ |
-| Double Drops I     | Grants a 5% chance to get double drops when harvesting crops.  | Farmer level 10 | 5 job coins  |
-| Double Drops II    | Grants a 10% chance to get double drops when harvesting crops. | Farmer level 25 | 10 job coins |
-| Double Drops III   | Grants a 20% chance to get double drops when harvesting crops. | Farmer level 50 | 15 job coins |
-| Job Experience I   | Multiply your job experience gain by 1.5x.                     | Farmer level 15 | 5 job coins  |
-| Job Experience II  | Multiply your job experience gain by 2x.                       | Farmer level 25 | 8 job coins  |
-| Job Experience III | Multiply your job experience gain by 3x.                       | Farmer level 40 | 12 job coins |
+The [job](/projects/jobsplus/wiki/jobs) ID is `jobsplus:farmer`. Its base price after the free slots is 10 [coins](/projects/jobsplus/wiki/getting-started/coins). These are the default levels and prices before [server adjustments](/projects/jobsplus/wiki/configuration).
+
+| Power-up | Level | Coins | Parent | Effect |
+| --- | ---: | ---: | --- | --- |
+| Double Drops I | 10 | 5 | — | Grants a 5% chance to get double drops when harvesting crops. |
+| Job Experience I | 15 | 5 | — | Multiply your job experience by 1.5x. |
+| Double Drops II | 25 | 10 | Double Drops I | Grants a 10% chance to get double drops when harvesting crops. |
+| Job Experience II | 25 | 8 | Job Experience I | Multiply your job experience by 2x. |
+| Job Experience III | 40 | 12 | Job Experience II | Multiply your job experience by 3x. |
+| Double Drops III | 50 | 15 | Double Drops II | Grants a 20% chance to get double drops when harvesting crops. |
+
+With [Jobs+ Tools](/projects/jobsplus-tools/wiki/progression), Farmer levels unlock equipment (harvester). To check a missing XP gain, see [experience and HUD](/projects/jobsplus/wiki/getting-started/how_to_get_exp).

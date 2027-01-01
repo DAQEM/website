@@ -1,45 +1,25 @@
 ---
-title: Is Blocking
+title: Is blocking
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:is_blocking` condition type checks if the player is currently using a shield.
+`arc:is_blocking` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Checks whether the player is currently blocking. Use [Block with shield](/projects/arc/wiki/action_types/players/on_block_with_shield) to react specifically to a blocked hit.
 
-<ConditionParameterTable />
+This condition takes no extra fields.
 
 ## Example
 
-The following example prevents knockback if the player is blocking.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/steady_stance.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_get_hurt",
-    "conditions": [
-        {
-            "type": "arc:is_blocking"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:effect",
-            "effect": {
-                "id": "minecraft:knockback_resistance",
-                "duration": 20,
-                "amplifier": 0
-            }
-        }
-    ]
+  "type": "arc:is_blocking"
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

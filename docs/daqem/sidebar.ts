@@ -1,78 +1,50 @@
 import type { SidebarsConfig } from "@docusaurus/plugin-content-docs";
 
 const sidebar: SidebarsConfig = {
-    sidebar: [
+    "sidebar": [
         {
-            type: "doc",
-            id: "index",
-            label: "DAQEM Studios",
+            "type": "doc",
+            "id": "index",
+            "label": "Wiki home"
         },
         {
-            type: "category",
-            label: "🚀 Getting Started",
-            collapsed: false,
-            items: [
-                {
-                    type: "doc",
-                    id: "wiki/platforms",
-                    label: "Platforms",
-                },
-                {
-                    type: "doc",
-                    id: "wiki/versioning",
-                    label: "Version Strategy",
-                },
-            ],
+            "type": "category",
+            "label": "Getting started",
+            "collapsed": false,
+            "items": [
+                "wiki/platforms",
+                "wiki/versioning"
+            ]
         },
         {
-            type: "category",
-            label: "🛠️ Development / API",
-            collapsed: false,
-            items: [
-                {
-                    type: "doc",
-                    id: "wiki/gradle-setup",
-                    label: "Gradle Setup",
-                },
-                {
-                    type: "doc",
-                    id: "wiki/development/contributing",
-                    label: "Contributing",
-                },
-            ],
+            "type": "category",
+            "label": "Data packs",
+            "collapsed": true,
+            "items": [
+                "wiki/json_formats/index",
+                "wiki/json_formats/block"
+            ]
         },
         {
-            type: "category",
-            label: "📄 JSON Formats",
-            collapsed: false,
-            link: { type: "doc", id: "wiki/json_formats/index" },
-            items: [
-                {
-                    type: "doc",
-                    id: "wiki/json_formats/block",
-                    label: "Block",
-                },
-            ],
+            "type": "category",
+            "label": "Development",
+            "collapsed": true,
+            "items": [
+                "wiki/gradle-setup",
+                "wiki/development/contributing"
+            ]
         },
         {
-            type: "category",
-            label: "🆘 Support",
-            collapsed: false,
-            link: { type: "doc", id: "wiki/support/index" },
-            items: [
-                {
-                    type: "doc",
-                    id: "wiki/support/discord",
-                    label: "Discord",
-                },
-                {
-                    type: "doc",
-                    id: "wiki/support/reporting-issues",
-                    label: "Reporting Issues",
-                },
-            ],
-        },
-    ],
+            "type": "category",
+            "label": "Support",
+            "collapsed": true,
+            "items": [
+                "wiki/support/index",
+                "wiki/support/discord",
+                "wiki/support/reporting-issues"
+            ]
+        }
+    ]
 };
 
 export default sidebar;

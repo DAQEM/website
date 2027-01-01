@@ -1,0 +1,33 @@
+---
+title: "HUD editor"
+description: "Let players position, scale and hide custom HUD elements."
+---
+
+The client supplies a measured element, a render callback and a way to save each placement. This example starts a bar centered 40 pixels above the bottom edge. Use `com.daqem.uilib.gui.hud` and store the placement on the owning screen.
+
+```java
+private HudPlacement bar = new HudPlacement(HudPlacement.Anchor.CENTER,
+        HudPlacement.Anchor.END, 0, 40, 1, 1, true);
+
+private void openEditor() {
+    var element = new HudElement(Component.literal("Progress"), 100, 8, bar,
+            (g, alpha) -> g.fill(0, 0, 100, 8, ((int) (alpha * 255) << 24) | 0x66abff),
+            placement -> bar = placement);
+    minecraft.gui.setScreen(new HudEditorScreen(Component.literal("HUD"), List.of(element)));
+}
+```
+
+Draw at local `(0, 0)`. The library handles translation and scale. The callback applies opacity. Scale must be finite and positive, opacity between zero and one. `END` offsets count inward from the edge.
+
+## Controls
+
+| Input | Action |
+| --- | --- |
+| Tab | Select the next element, including hidden ones. |
+| Drag or arrows | Move the selection. |
+| Ctrl + arrows | Change its anchors. |
+| Shift + up or down | Adjust scale. |
+| Shift + left or right | Adjust opacity. |
+| Space | Toggle visibility. |
+
+The example stores edits in memory. Persist them in a [client config](/projects/yaml-config/wiki/developer/config-types) to keep them across launches. Register the actual in-game overlay separately, for example through [Knot HUD layers](/projects/knot/wiki/core-concepts/platform-client), and call `element.draw(graphics, screenWidth, screenHeight, bar)` using the saved placement.

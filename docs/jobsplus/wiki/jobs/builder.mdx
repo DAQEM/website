@@ -1,34 +1,19 @@
 ---
 title: Builder
-description: The builder is a master of building. Use the Builder's power-ups to take less fall damage, which is useful for building tall structures!
 ---
 
-import InfoBox from "@site/src/components/ui/info-box";
+Place blocks to earn XP based on hardness. A stone wall is a good starting project.
 
-<InfoBox
-    title="Builder"
-    images={["/img/minecraft/items/scaffolding.png"]}
-    groups={[
-        {
-            title: "General Information",
-            data: [
-                { label: "Price", values: ["10 Coins"] },
-                { label: "Default Job", values: ["Yes"] },
-            ],
-        },
-    ]}
-/>
-
-The builder is a master of building. Use the Builder's power-ups to take less fall damage, which is useful for building tall structures!
-
-## How to Get Experience
-
--   Placing blocks
+Hardness 0.2–2.9 pays 0–2 XP, 3–9.9 pays 2–4 and 10–100 pays 4–6. Very soft blocks outside those bands do not earn Builder XP.
 
 ## Power-ups
 
-| Power-Up             | Description                | Required Level   | Cost         |
-| -------------------- | -------------------------- | ---------------- | ------------ |
-| Less Fall Damage I   | Take 20% less fall damage. | Builder level 15 | 5 job coins  |
-| Less Fall Damage II  | Take 40% less fall damage. | Builder level 30 | 8 job coins  |
-| Less Fall Damage III | Take 60% less fall damage. | Builder level 50 | 10 job coins |
+The [job](/projects/jobsplus/wiki/jobs) ID is `jobsplus:builder`. Its base price after the free slots is 10 [coins](/projects/jobsplus/wiki/getting-started/coins). These are the default levels and prices before [server adjustments](/projects/jobsplus/wiki/configuration).
+
+| Power-up | Level | Coins | Parent | Effect |
+| --- | ---: | ---: | --- | --- |
+| Less Fall Damage I | 15 | 5 | — | Take 20% less fall damage. |
+| Less Fall Damage II | 30 | 8 | Less Fall Damage I | Take 40% less fall damage. |
+| Less Fall Damage III | 50 | 10 | Less Fall Damage II | Take 60% less fall damage. |
+
+With [Jobs+ Tools](/projects/jobsplus-tools/wiki/progression), Builder levels unlock equipment (trowel). To check a missing XP gain, see [experience and HUD](/projects/jobsplus/wiki/getting-started/how_to_get_exp).

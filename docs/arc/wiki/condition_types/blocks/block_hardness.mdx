@@ -1,43 +1,32 @@
 ---
-title: Block Hardness
+title: Block hardness
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:block_hardness` condition type checks if the hardness of a block falls within a specified range.
+`arc:block_hardness` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Checks the destroy speed value of the block at the event position. A range includes both ends. Set `min` explicitly to include blocks with zero hardness.
 
-<ConditionParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `min` | [Number provider](/projects/arc/wiki/number-providers) | `1.4 × 10⁻⁴⁵` |
+| `max` | [Number provider](/projects/arc/wiki/number-providers) | `3.4 × 10³⁸` |
 
 ## Example
 
-The following example doubles the player's breaking speed for blocks with a hardness between 1.0 and 2.0.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/fast_break_medium_blocks.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_get_destroy_speed",
-    "conditions": [
-        {
-            "type": "arc:block_hardness",
-            "min": 1.0,
-            "max": 2.0
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:destroy_speed_multiplier",
-            "multiplier": 2.0
-        }
-    ]
+  "type": "arc:block_hardness",
+  "min": 1,
+  "max": 3
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

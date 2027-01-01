@@ -1,0 +1,30 @@
+---
+title: "Lists and registry pickers"
+description: "Search items and tags, browse large lists or reorder entries."
+---
+
+Build a picker when the client has the registry and its tags. This example includes item tags and uses a field to retain the selected identifier.
+
+```java
+var selected = new Field<String>("minecraft:apple", value -> {});
+var picker = SearchPicker.registry(font, 240, 150, Component.literal("Item"),
+        Theme.DEFAULT, BuiltInRegistries.ITEM, true,
+        item -> Component.translatable(item.getDescriptionId()),
+        ItemStack::new, choice -> selected.submit(choice.toString()));
+panel.addComponent(picker);
+```
+
+The callback receives a `Choice` with `id()` and `tag()`. `toString()` adds the `#` prefix for tags. Pass `false` for the tags argument if the destination accepts only a concrete item. Rebuild the picker when the registry or tag list changes. [YAML Config](/projects/yaml-config/wiki/developer/entries/minecraft) uses this picker for registry entries.
+
+## Large lists
+
+```java
+var values = new VirtualList<Integer>(160, 120, 18, 1, Component.literal("Rows"),
+        Theme.DEFAULT, n -> Component.literal("Row " + n), n -> selected.submit(n.toString()));
+values.setItems(IntStream.rangeClosed(1, 10000).boxed().toList());
+panel.addWidget(values);
+```
+
+The third and fourth arguments are row height and column count. Use `onReorder` to receive a reordered list and store it in your [screen state](/projects/ui-lib/wiki/patterns/screen-state). `firstVisible()` and `visibleEnd()` delimit the visible slice, with an exclusive upper bound.
+
+For an expandable hierarchy, create a `VirtualTree<T>` with a label function, a function returning each node's children and a selection callback. Call `setRoots` to populate the first level.

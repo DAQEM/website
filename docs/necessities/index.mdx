@@ -1,31 +1,24 @@
 ---
-title: Necessities
-sidebar_position: 1
+title: "Necessities"
+description: "Set up commands, homes, warps and item kits on a Minecraft 26.4 server."
 hide_title: true
 ---
 
 import ProjectHeader from "@site/src/components/projects/project-header";
 import { projectsBySlug } from "@site/src/lib/projects";
-import Admonition from '@theme/Admonition';
 
 <ProjectHeader {...projectsBySlug["necessities"]} />
 
-<Admonition type="info" title="What is Necessities?">
-    **Necessities** is a modern, cross-platform equivalent to the classic "Essentials" plugins found on Bukkit/Spigot servers. It provides the core commands and utilities that every server needs: teleportation, homes, kits, moderation tools, and more.
-</Admonition>
+Save a base with `/sethome base`, invite a friend with `/tpahere Alex` and return with `/home base`. Server owners can also create public destinations, distribute starter supplies and control access to each command.
 
-## Key Features
+![Necessities chat confirmations after setting player homes and server warps](/img/screenshots/necessities/homes-warps.png)
 
-*   **Teleportation:** Robust `/tpa`, `/home`, `/warp`, and `/spawn` systems with configurable delays and cooldowns.
-*   **Player Utilities:** Heal, feed, fly, god mode, and speed management.
-*   **Inventory Management:** Access Ender Chests (`/enderchest`) and view other players' inventories (`/invsee`) remotely.
-*   **Kits:** Create custom kits using JSON files to give players starter gear or rewards.
-*   **Moderation:** Vanish mode, broadcasting, and nickname management.
-*   **World Control:** Easily change time and weather with shorthand commands.
-*   **Cross-Platform:** Works on both **Fabric** and **NeoForge** using the same codebase.
+## Start here
 
-## Integration
+- **Players** can [save homes](./wiki/features/homes.mdx), [request teleports](./wiki/commands/teleportation.mdx) and [claim kits](./wiki/features/kits.mdx).
+- **Server owners** can [install Necessities](./wiki/getting-started/installation.mdx), [configure commands](./wiki/getting-started/configuration.mdx) and [create public warps](./wiki/features/warps.mdx).
+- **Moderators** can [manage players](./wiki/commands/player-management.mdx), [inspect inventories](./wiki/commands/inventory-utility.mdx), [broadcast messages](./wiki/commands/chat.mdx) and [change time or weather](./wiki/commands/world-management.mdx).
 
-Necessities integrates seamlessly with:
-*   **Fabric Permissions API** (Fabric) / **PermissionAPI** (NeoForge) for granular command control.
-*   **YAML Config** for easy-to-read configuration files.
+## Related projects
+
+[GriefLogger](/projects/grieflogger) records changes for investigations. [YAML Config](/projects/yaml-config) manages the server settings. For a mod that needs to read a player's saved homes, see [developer access](./wiki/development/api.mdx).

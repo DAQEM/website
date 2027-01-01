@@ -1,42 +1,40 @@
 ---
-title: Item In Inventory
+title: Item in inventory
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:item_in_inventory` condition type checks if the player has a specific item anywhere in their main inventory.
+`arc:item_in_inventory` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Choose `item` or `items`. Arc counts matching non-equipment slots once each and requires at least one match. Lists and tags enable the count check when `count` is present. For one stack, it defaults to whether the template count exceeds one. Explicitly enable it to compare a separate threshold.
 
-<ConditionParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `item` | [Item](/projects/arc/wiki/json_formats#items) or tag | Optional |
+| `items` | [Item](/projects/arc/wiki/json_formats#items) list or tags | Optional |
+| `check_components` | `none`, `contains`, `exact` | `none` |
+| `check_count` | Boolean | Optional |
+| `count` | [Number provider](/projects/arc/wiki/number-providers) | `item.count or 1` |
+| `comparison` | [Comparison](/projects/arc/wiki/json_formats#comparisons) | `>=` |
 
 ## Example
 
-The following example gives the player a diamond if they craft something while having a crafting table in their inventory.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/crafting_bench_bonus.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_craft_item",
-    "conditions": [
-        {
-            "type": "arc:item_in_inventory",
-            "item": { "id": "minecraft:crafting_table" }
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:item",
-            "item": { "id": "minecraft:diamond" }
-        }
-    ]
+  "type": "arc:item_in_inventory",
+  "items": [
+    "#minecraft:logs"
+  ],
+  "check_count": true,
+  "count": 16,
+  "comparison": ">="
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

@@ -1,41 +1,25 @@
 ---
-title: Inventory Empty
+title: Inventory empty
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:inventory_empty` condition type checks if the player's inventory is completely empty.
+`arc:inventory_empty` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Passes when the player inventory is empty. To test the absence of one item, invert [Item in inventory](/projects/arc/wiki/condition_types/items/item_in_inventory).
 
-<ConditionParameterTable />
+This condition takes no extra fields.
 
 ## Example
 
-The following example gives a starter kit if the inventory is empty on join (simulated).
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/starter_kit.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_advancement",
-    "conditions": [
-        {
-            "type": "arc:inventory_empty"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:item",
-            "item": "minecraft:wooden_sword"
-        }
-    ]
+  "type": "arc:inventory_empty"
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

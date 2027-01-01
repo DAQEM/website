@@ -1,55 +1,52 @@
 ---
-title: Plant Crop
+title: Plant crop
 ---
 
-import ActionDataTable from "@site/src/components/wiki/arc/actions/action-data-table";
-import CompatibleConditionTypes from "@site/src/components/wiki/arc/actions/condition-type-list";
-import CompatibleRewardTypes from "@site/src/components/wiki/arc/actions/reward-type-list";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:on_plant_crop` action type is triggered when a player plants a crop.
+`arc:on_plant_crop` · [Action types](/projects/arc/wiki/action_types)
 
-## Action Data
+Fires when a player plants a crop. Match the planted block rather than the seed item. This gives one XP point for planting carrots.
 
-When this action is triggered, the following [action data](/docs/arc/wiki/action_data/index.mdx) is made available to be used by conditions and rewards:
+## Example action
 
-<ActionDataTable />
-
-## Example
-
-The following example will give the player a diamond every time they plant a wheat crop.
-
-```json title="data/my_datapack/arc/diamond_for_planting_wheat.json"
+```json title="data/example/arc/on_plant_crop.json"
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_plant_crop",
-    "conditions": [
-        {
-            "type": "arc:block",
-            "block": "minecraft:wheat"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:item",
-            "item": {
-                "id": "minecraft:diamond"
-            }
-        }
-    ]
+  "holder": {
+    "type": "arc:player",
+    "id": "arc:player"
+  },
+  "type": "arc:on_plant_crop",
+  "conditions": [
+    {
+      "type": "arc:block",
+      "block": "minecraft:carrots"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "arc:exp",
+      "min": 1,
+      "max": 1
+    }
+  ]
 }
 ```
 
-## Compatible Condition Types
+[Install and test this action](/projects/arc/wiki/actions) · [Block condition](/projects/arc/wiki/condition_types/blocks/block) · [Experience points reward](/projects/arc/wiki/reward_types/experience/exp)
 
-The following condition types can be used with this action type:
+## Event data
 
-<CompatibleConditionTypes />
+These [action data](/projects/arc/wiki/action_data) keys accompany the player when the event fires.
 
-## Compatible Reward Types
+| Key | Value |
+| --- | --- |
+| `arc:block_state` | Block and its properties. On a walk event this is the block under the player. |
+| `arc:block_position` | Block coordinates of the event, sometimes the player or entity position. |
+| `arc:world` | Level in which the event occurs. |
+| `arc:item_stack` | Stack with its count and components. |
+| `arc:item` | Item type without stack count or components. |
 
-The following reward types can be used with this action type:
+## Related conditions and rewards
 
-<CompatibleRewardTypes />
+<CompatibleTypes />

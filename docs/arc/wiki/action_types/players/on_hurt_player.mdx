@@ -1,50 +1,51 @@
 ---
-title: Hurt Player
+title: Hurt player
 ---
 
-import ActionDataTable from "@site/src/components/wiki/arc/actions/action-data-table";
-import CompatibleConditionTypes from "@site/src/components/wiki/arc/actions/condition-type-list";
-import CompatibleRewardTypes from "@site/src/components/wiki/arc/actions/reward-type-list";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:on_hurt_player` action type is triggered when a player hurts another player.
+`arc:on_hurt_player` · [Action types](/projects/arc/wiki/action_types)
 
-## Action Data
+Runs from the attacking player’s perspective when the victim is another player. The entity data belongs to the defender. The example halves the damage while the defender is below half health.
 
-When this action is triggered, the following [action data](/docs/arc/wiki/action_data/index.mdx) is made available to be used by conditions and rewards:
+## Example action
 
-<ActionDataTable />
-
-## Example
-
-The following example will give the player a Strength I effect for 10 seconds every time they hurt another player.
-
-```json title="data/my_datapack/arc/strength_on_hurt_player.json"
+```json title="data/example/arc/on_hurt_player.json"
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_hurt_player",
-    "conditions": [],
-    "rewards": [
-        {
-            "type": "arc:effect",
-            "effect": "minecraft:strength",
-            "duration": 200,
-            "amplifier": 0
-        }
-    ]
+  "holder": {
+    "type": "arc:player",
+    "id": "arc:player"
+  },
+  "type": "arc:on_hurt_player",
+  "conditions": [
+    {
+      "type": "arc:target_health",
+      "is_percentage": true,
+      "health": 50,
+      "comparison": "<"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "arc:damage_multiplier",
+      "multiplier": 0.5
+    }
+  ]
 }
 ```
 
-## Compatible Condition Types
+[Install and test this action](/projects/arc/wiki/actions) · [Target health condition](/projects/arc/wiki/condition_types/entities/target_health) · [Damage multiplier reward](/projects/arc/wiki/reward_types/entities/damage_multiplier)
 
-The following condition types can be used with this action type:
+## Event data
 
-<CompatibleConditionTypes />
+These [action data](/projects/arc/wiki/action_data) keys accompany the player when the event fires.
 
-## Compatible Reward Types
+| Key | Value |
+| --- | --- |
+| `arc:entity` | The event target, attacker, projectile or other involved entity, when available. |
+| `arc:damage_source` | Cause of damage, including any direct entity or attacker. |
+| `arc:damage_amount` | Damage value before Arc’s modifier, including durability damage for items. |
 
-The following reward types can be used with this action type:
+## Related conditions and rewards
 
-<CompatibleRewardTypes />
+<CompatibleTypes />

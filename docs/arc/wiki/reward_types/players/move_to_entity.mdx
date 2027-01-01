@@ -1,42 +1,30 @@
 ---
-title: Move to Entity
+title: Move to entity
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/rewards/action-type-list";
-import RewardParameterTable from "@site/src/components/wiki/arc/rewards/reward-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:move_to_entity` reward type pulls the player towards the target entity's location.
+`arc:move_to_entity` · [Reward types](/projects/arc/wiki/reward_types)
 
-## Parameters
+Moves the player toward the event entity. Horizontal velocity comes from half the coordinate difference and `force` sets vertical velocity. Use a fishing hook as the target for a grappling effect.
 
-<RewardParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `force` | [Number provider](/projects/arc/wiki/number-providers) | `1.0` |
 
 ## Example
 
-The following example will pull the player towards a cow when they reel in a fishing rod that has hooked the cow.
+Use this object in the `rewards` array of [an action](/projects/arc/wiki/actions). See [common reward fields](/projects/arc/wiki/reward_types) for `chance` and `priority`.
 
-```json title="data/my_datapack/arc/grappling_hook_cow.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_rod_reel_in",
-    "conditions": [
-        {
-            "type": "arc:entity_type",
-            "entity_type": "minecraft:cow"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:move_to_entity",
-            "force": 1.5
-        }
-    ]
+  "type": "arc:move_to_entity",
+  "force": 0.5
 }
-
-## Compatible Action Types
-
-<CompatibleActionTypes />
 ```
+
+## Related actions
+
+<CompatibleTypes />

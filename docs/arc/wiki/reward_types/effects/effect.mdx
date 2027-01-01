@@ -2,43 +2,33 @@
 title: Effect
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/rewards/action-type-list";
-import RewardParameterTable from "@site/src/components/wiki/arc/rewards/reward-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:effect` reward type applies a potion effect to the player.
+`arc:effect` · [Reward types](/projects/arc/wiki/reward_types)
 
-## Parameters
+Applies a status effect to the acting player. Put duration and amplifier inside the effect object. This example gives ten seconds of Speed II.
 
-<RewardParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `effect` | [Effect](/projects/arc/wiki/json_formats#effects) | Required |
 
 ## Example
 
-The following example will give the player a Speed II effect for 10 seconds when they break any log.
+Use this object in the `rewards` array of [an action](/projects/arc/wiki/actions). See [common reward fields](/projects/arc/wiki/reward_types) for `chance` and `priority`.
 
-```json title="data/my_datapack/arc/speed_on_log_break.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_break_block",
-    "conditions": [
-        {
-            "type": "arc:blocks",
-            "blocks": ["#minecraft:logs"]
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:effect",
-            "effect": "minecraft:speed",
-            "duration": 200,
-            "amplifier": 1
-        }
-    ]
+  "type": "arc:effect",
+  "effect": {
+    "id": "minecraft:speed",
+    "duration": 200,
+    "amplifier": 1
+  }
 }
-
-## Compatible Action Types
-
-<CompatibleActionTypes />
 ```
+
+## Related actions
+
+<CompatibleTypes />

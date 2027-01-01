@@ -2,46 +2,34 @@
 title: Block
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:block` condition type checks if the block involved in the action matches a specific block description.
+`arc:block` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Tests the event’s block state against one [block ID](/docs/daqem/wiki/json_formats/block). Use a string for any state or an object to match properties. The example accepts only north-facing chests.
 
-<ConditionParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `block` | [Block](/projects/arc/wiki/json_formats#blocks) | Required |
 
 ## Example
 
-The following example checks for a Chest that is facing North. Note that properties are defined within the block object.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/north_chest.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_interact_block",
-    "conditions": [
-        {
-            "type": "arc:block",
-            "block": {
-                "id": "minecraft:chest",
-                "properties": {
-                    "facing": "north"
-                }
-            }
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:command",
-            "command": "say You opened a North facing chest!"
-        }
-    ]
+  "type": "arc:block",
+  "block": {
+    "id": "minecraft:chest",
+    "properties": {
+      "facing": "north"
+    }
+  }
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

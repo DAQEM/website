@@ -1,0 +1,30 @@
+---
+title: Has advancement
+---
+
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
+
+`arc:has_advancement` · [Condition types](/projects/arc/wiki/condition_types)
+
+Checks whether the player already completed an advancement. Use this to gate a later action, such as crafting a tool after entering the Nether.
+
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `id` | ID | Required |
+
+## Example
+
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
+
+```json
+{
+  "type": "arc:has_advancement",
+  "id": "minecraft:story/enter_the_nether"
+}
+```
+
+## Related actions
+
+<CompatibleTypes />

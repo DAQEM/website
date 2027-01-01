@@ -1,0 +1,37 @@
+---
+title: "Reload events and file watchers"
+description: "Refresh derived settings on the correct game thread or watch a custom file."
+---
+
+Registered configurations are watched by default. If a mod caches a derived value, update the cache when the file changes. Register a listener once during initialization.
+
+```java
+import com.daqem.yamlconfig.event.ConfigEvent;
+```
+
+```java
+ConfigEvent.registerReload(config -> {
+    if (config == GuideConfig.CONFIG) {
+        refreshTips(GuideConfig.MAX_TIPS.get());
+    }
+});
+```
+
+This extends the [client example](/projects/yaml-config/wiki/developer/config-builder). Implement `refreshTips` in your mod. Client reloads run on the client thread. Server and common reloads run on the server thread when a server owns them.
+
+## Choose a notification
+
+- `ConfigEvent.registerReload` observes successful automatic file reloads.
+- `ConfigEvent.register((config, level) -> ...)` receives editor updates. A server-side file reload also calls it with the overworld. Avoid applying the same effect twice when subscribing to both events.
+- `builder.setWatched(false)` before `build()` opts out of automatic reloads. `config.reload()` returns whether an existing file was read and applied. Direct calls leave event dispatch and any required sync to the caller.
+
+## Watch a custom document
+
+For a separate [YAML document](/projects/yaml-config/wiki/developer/documents), use `ConfigFiles` and `ConfigWatcher` from `com.daqem.yamlconfig.api.yaml`.
+
+```java
+ConfigWatcher watcher = ConfigFiles.watch(path, Duration.ofMillis(250),
+        changed -> server.execute(() -> reloadBook(changed)));
+```
+
+Create the parent folder first and handle `IOException`. The callback runs on a virtual thread with a normalized absolute path. Dispatch game state changes to the game thread, as shown. Handle deletion as well as creation, replacement and modification. Writes made through the library are suppressed while the bytes match. Call `watcher.close()` when the editor closes or the server stops.

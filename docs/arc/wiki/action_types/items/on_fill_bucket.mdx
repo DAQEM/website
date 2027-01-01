@@ -1,49 +1,55 @@
 ---
-title: Fill Bucket
+title: Fill bucket
 ---
 
-import ActionDataTable from "@site/src/components/wiki/arc/actions/action-data-table";
-import CompatibleConditionTypes from "@site/src/components/wiki/arc/actions/condition-type-list";
-import CompatibleRewardTypes from "@site/src/components/wiki/arc/actions/reward-type-list";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:on_fill_bucket` action type is triggered when a player picks up a liquid or fish with a bucket.
+`arc:on_fill_bucket` · [Action types](/projects/arc/wiki/action_types)
 
-## Action Data
+Fires when a player fills a bucket. Match the resulting filled bucket. The example grants water breathing after collecting water.
 
-When this action is triggered, the following [action data](/docs/arc/wiki/action_data/index.mdx) is made available:
+## Example action
 
-<ActionDataTable />
-
-## Example
-
-The following example gives the player a raw cod when they fill a water bucket.
-
-```json title="data/my_datapack/arc/bonus_fish.json"
+```json title="data/example/arc/on_fill_bucket.json"
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_fill_bucket",
-    "conditions": [
-        {
-            "type": "arc:item",
-            "item": "minecraft:water_bucket"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:item",
-            "item": { "id": "minecraft:cod" }
-        }
-    ]
+  "holder": {
+    "type": "arc:player",
+    "id": "arc:player"
+  },
+  "type": "arc:on_fill_bucket",
+  "conditions": [
+    {
+      "type": "arc:item",
+      "item": "minecraft:water_bucket",
+      "check_components": "none"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "arc:effect",
+      "effect": {
+        "id": "minecraft:water_breathing",
+        "duration": 200
+      }
+    }
+  ]
 }
 ```
 
-## Compatible Condition Types
+[Install and test this action](/projects/arc/wiki/actions) · [Item condition](/projects/arc/wiki/condition_types/items/item) · [Effect reward](/projects/arc/wiki/reward_types/effects/effect)
 
-<CompatibleConditionTypes />
+## Event data
 
-## Compatible Reward Types
+These [action data](/projects/arc/wiki/action_data) keys accompany the player when the event fires.
 
-<CompatibleRewardTypes />
+| Key | Value |
+| --- | --- |
+| `arc:item_stack` | Stack with its count and components. |
+| `arc:item` | Item type without stack count or components. |
+| `arc:block_position` | Block coordinates of the event, sometimes the player or entity position. |
+| `arc:block_state` | Block and its properties. On a walk event this is the block under the player. |
+| `arc:world` | Level in which the event occurs. |
+
+## Related conditions and rewards
+
+<CompatibleTypes />

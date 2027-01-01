@@ -1,57 +1,52 @@
 ---
-title: Trade With Villager
+title: Trade with villager
 ---
 
-import ActionDataTable from "@site/src/components/wiki/arc/actions/action-data-table";
-import CompatibleConditionTypes from "@site/src/components/wiki/arc/actions/condition-type-list";
-import CompatibleRewardTypes from "@site/src/components/wiki/arc/actions/reward-type-list";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:on_trade_with_villager` action type is triggered when a player successfully completes a trade with a Villager or Wandering Trader.
+`arc:on_trade_with_villager` · [Action types](/projects/arc/wiki/action_types)
 
-## Action Data
+Fires for a trade with a merchant entity. The stack is the bought item and the offer is available to integrations. This example awards XP for receiving emeralds.
 
-When this action is triggered, the following [action data](/docs/arc/wiki/action_data/index.mdx) is made available:
+## Example action
 
-<ActionDataTable />
-
-## Example
-
-The following example rewards the player with an emerald when they trade with a Librarian.
-
-```json title="data/my_datapack/arc/emerald_for_books.json"
+```json title="data/example/arc/on_trade_with_villager.json"
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_trade_with_villager",
-    "conditions": [
-        {
-            "type": "arc:entity_data",
-            "target": "entity",
-            "properties": [
-                {
-                    "id": "arc:villager_profession",
-                    "value": "minecraft:librarian"
-                }
-            ]
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:item",
-            "item": {
-                "id": "minecraft:emerald"
-            }
-        }
-    ]
+  "holder": {
+    "type": "arc:player",
+    "id": "arc:player"
+  },
+  "type": "arc:on_trade_with_villager",
+  "conditions": [
+    {
+      "type": "arc:item",
+      "item": "minecraft:emerald",
+      "check_components": "none"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "arc:exp",
+      "min": 2,
+      "max": 2
+    }
+  ]
 }
 ```
 
-## Compatible Condition Types
+[Install and test this action](/projects/arc/wiki/actions) · [Item condition](/projects/arc/wiki/condition_types/items/item) · [Experience points reward](/projects/arc/wiki/reward_types/experience/exp)
 
-<CompatibleConditionTypes />
+## Event data
 
-## Compatible Reward Types
+These [action data](/projects/arc/wiki/action_data) keys accompany the player when the event fires.
 
-<CompatibleRewardTypes />
+| Key | Value |
+| --- | --- |
+| `arc:entity` | The event target, attacker, projectile or other involved entity, when available. |
+| `arc:item_stack` | Stack with its count and components. |
+| `arc:trade_offer` | The merchant offer that was accepted. |
+| `arc:world` | Level in which the event occurs. |
+
+## Related conditions and rewards
+
+<CompatibleTypes />

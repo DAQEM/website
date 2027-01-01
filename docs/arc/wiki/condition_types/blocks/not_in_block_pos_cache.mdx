@@ -1,45 +1,25 @@
 ---
-title: Not In Block Position Cache
+title: Not in block position cache
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:not_in_block_pos_cache` condition type checks if a block's position is not in the player's recent placement history. This is useful for preventing rewards from blocks that the player has placed themselves.
+`arc:not_in_block_pos_cache` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Passes when the position is absent from Arc’s recent placement cache. Without a position this check also passes. Use it with [Break block](/projects/arc/wiki/action_types/blocks/on_break_block) to limit rewards from placing and mining the same ore. The [cache](/projects/arc/wiki/troubleshooting) has a size limit.
 
-<ConditionParameterTable />
+This condition takes no extra fields.
 
 ## Example
 
-The following example gives the player a diamond only when they break a naturally-occurring stone block, not one they placed.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/natural_stone_reward.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_break_block",
-    "conditions": [
-        {
-            "type": "arc:block",
-            "block": "minecraft:stone"
-        },
-        {
-            "type": "arc:not_in_block_pos_cache"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:item",
-            "item": { "id": "minecraft:diamond" }
-        }
-    ]
+  "type": "arc:not_in_block_pos_cache"
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

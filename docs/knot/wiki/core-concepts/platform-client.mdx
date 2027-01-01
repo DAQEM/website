@@ -1,50 +1,40 @@
 ---
-title: Platform & Client
-description: Handling environment specifics and client-side rendering.
+title: "Platform and client services"
+description: "Read platform information and register keys, HUD layers and toasts."
 ---
 
-### Platform Info
-
-Use `Knot.PLATFORM` to query information about the running environment.
+Use `com.daqem.knot.api.platform.Platform.INFO` to access loader information and paths.
 
 ```java
-// Check if a specific mod is loaded
-if (Knot.PLATFORM.isModLoaded("jei")) {
-    // ...
+Path folder = Platform.INFO.getConfigFolder().resolve("example");
+if (Platform.INFO.isDevelopmentEnvironment()) {
+    Example.API.info("Running on {}", Platform.INFO.getPlatform());
 }
-
-// Check if we are in dev environment
-if (Knot.PLATFORM.isDevelopmentEnvironment()) {
-    // ...
-}
-
-// Get config folder
-Path configDir = Knot.PLATFORM.getConfigFolder();
 ```
 
-### Side Execution
+`isModLoaded(id)` checks optional integrations. `getMod(id)` returns optional metadata. `openResource(path)` returns a stream or `null`. Close streams after reading.
 
-To prevent `ClassNotFoundException` on dedicated servers, use the safe execution helpers:
+## Separate client code
+
+Register screens and key mappings in Fabric's client initializer or a NeoForge `@Mod` class restricted to `Dist.CLIENT`. From common code, `Platform.INFO.executeOnPhysicalClient(() -> ExampleClient::init)` also defers client class loading. Choose one entry point so listeners run once. A singleplayer game runs a logical server on the physical client. Use server events for world changes.
 
 ```java
-// Only runs on the physical client
-Knot.PLATFORM.executeOnPhysicalClient(() -> MyClientSetup::init);
-
-// Only runs on the dedicated server
-Knot.PLATFORM.executeOnDedicatedServer(() -> MyServerSetup::init);
+var category = Knot.KEY_MAPPING_REGISTRY.registerCategory(Example.API.getId("book"));
+Knot.KEY_MAPPING_REGISTRY.register(new KeyMapping("key.example.book", InputConstants.KEY_K, category));
 ```
 
-### Entity Renderers
+Translate `key.category.example.book` and `key.example.book` in the language file. Check for conflicts with [Questlines](/projects/questlines) if binding K.
 
-Registering Entity Renderers must be done on the client side.
+## HUD and notifications
 
 ```java
-public class MyClientSetup {
-    public static void init() {
-        MyMod.API.registerEntityRenderer(
-            MyEntityTypes.TEST_ENTITY,
-            PigRenderer::new
-        );
-    }
-}
+HudLayers.register(Example.API.getId("progress"), HudLayers.Anchor.AFTER_VANILLA, 20,
+        (graphics, delta) -> graphics.text(Minecraft.getInstance().font,
+                Component.translatable("example.progress"), 8, 8, 0xffffffff));
+var toast = Toasts.show(Component.translatable("example.completed"),
+        Component.translatable("example.reward"));
 ```
+
+`com.daqem.knot.events.client.HudLayers` sorts by anchor, ascending order and ID. F1 hides these layers. Call `unregister(id)` to remove a layer. `com.daqem.knot.client.Toasts` returns a handle for `showOrUpdate` and `hide`.
+
+Use [UI Lib](/projects/ui-lib) to build the screen or edit HUD positions. For optional recipe lookups, see [JEI and REI](/projects/knot/wiki/core-concepts/viewers).

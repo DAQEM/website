@@ -1,0 +1,51 @@
+---
+title: "In-game editor"
+---
+
+The in-game editor edits the same YAML and JSON files that Questlines loads from disk. Changes stay in a **draft** until you publish, so players never see half-finished quests.
+
+![Questlines in-game editor with live graph canvas and docked property inspector](/img/screenshots/questlines/in_game_editor.png)
+
+## Open edit mode
+
+Toggle **Edit** inside the quest book or run `/questlines edit`.
+
+- In singleplayer, the world owner always has editor access while `editor.enabled` is `true`.
+- On multiplayer servers, editors need the `questlines.editor` permission (default operator level: owner, because editors can author command rewards).
+- Set `editor.enabled: false` in `config/questlines/questlines-server.yaml` before shipping a modpack if you want to disable editing and playtest mode for everyone.
+
+## Edit the graph
+
+| Action | How |
+| --- | --- |
+| Create a quest | Double-click empty canvas or use the context menu |
+| Move quests | Drag on the canvas (snaps to grid; hold Shift for free placement) |
+| Link requirements | Drag from a node's edge handle to another quest, or onto empty space to create a dependent quest |
+| Unlink | Select the edge and press `Delete` |
+| Multi-select | Shift-click nodes or drag a selection box |
+| Duplicate / delete | `Ctrl+D` / `Delete` |
+| Copy and paste | `Ctrl+C` / `Ctrl+V` (places YAML on the clipboard so you can paste across questlines, worlds or editors) |
+| Undo / redo | `Ctrl+Z` / `Ctrl+Y` |
+| Publish draft | `Ctrl+S` or click **Publish** |
+
+Right-click any node, edge or empty space to open the context menu with current key hints.
+
+## Inspector and builders
+
+Selecting a quest, questline or decoration opens a docked inspector built directly from the loader's field definitions (`EditableType`), including fields registered by third-party mods and [Arc Lib](/projects/arc) or [Jobs+](/projects/jobsplus/wiki/integrations) types when installed.
+
+- **Inherited defaults** show whether a value comes from the questline or book defaults, with a reset button for overrides.
+- **Objective and reward pickers** let you choose presets, browse item/block/entity/tag registries, or fill fields from your held item or targeted block.
+- **Problems panel** lists errors and warnings with exact file names, fields and line numbers. Publishing is blocked while a cycle or unreadable file exists.
+- **Bulk tools** — press `Ctrl+G` to bulk-generate quests, `Ctrl+T` to save or insert templates, `Ctrl+F` for book-wide find and replace, and `Ctrl+I` to toggle the server completion stats overlay.
+
+## Drafts, overrides and backups
+
+- Editing a quest that came from a mod jar or data pack writes an override file under `config/questlines/book/<namespace>/`.
+- When updating an existing YAML file, Questlines edits changed top-level fields in place so hand-written comments and unchanged formatting survive publishes.
+- Every publish creates a timestamped backup. List and restore backups with `/questlines backup list` and `/questlines backup restore <id>`.
+- Multiple editors can work on the same draft simultaneously and see each other's edits live.
+
+## Playtest mode
+
+Click **Playtest** in the book or run `/questlines playtest start` (or `/questlines playtest start fresh` for empty progress) to test the book on a sandboxed copy of your progress. Your real progress is restored as soon as you run `/questlines playtest stop` or exit playtest mode.

@@ -1,49 +1,55 @@
 ---
-title: Pickup Item
+title: Pickup item
 ---
 
-import ActionDataTable from "@site/src/components/wiki/arc/actions/action-data-table";
-import CompatibleConditionTypes from "@site/src/components/wiki/arc/actions/condition-type-list";
-import CompatibleRewardTypes from "@site/src/components/wiki/arc/actions/reward-type-list";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:on_pickup_item` action type is triggered when a player picks up an item from the ground.
+`arc:on_pickup_item` · [Action types](/projects/arc/wiki/action_types)
 
-## Action Data
+Fires when a player picks up an item entity. This example gives a short glow when the stack contains a nether star. Players can drop and collect items repeatedly, so avoid unlimited currency rewards here.
 
-When this action is triggered, the following [action data](/docs/arc/wiki/action_data/index.mdx) is made available:
+## Example action
 
-<ActionDataTable />
-
-## Example
-
-The following example doubles the amount of diamonds picked up (by giving an extra one).
-
-```json title="data/my_datapack/arc/double_pickup.json"
+```json title="data/example/arc/on_pickup_item.json"
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_pickup_item",
-    "conditions": [
-        {
-            "type": "arc:item",
-            "item": "minecraft:diamond"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:item",
-            "item": { "id": "minecraft:diamond" }
-        }
-    ]
+  "holder": {
+    "type": "arc:player",
+    "id": "arc:player"
+  },
+  "type": "arc:on_pickup_item",
+  "conditions": [
+    {
+      "type": "arc:item",
+      "item": "minecraft:nether_star",
+      "check_components": "none"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "arc:effect",
+      "effect": {
+        "id": "minecraft:glowing",
+        "duration": 100
+      }
+    }
+  ]
 }
 ```
 
-## Compatible Condition Types
+[Install and test this action](/projects/arc/wiki/actions) · [Item condition](/projects/arc/wiki/condition_types/items/item) · [Effect reward](/projects/arc/wiki/reward_types/effects/effect)
 
-<CompatibleConditionTypes />
+## Event data
 
-## Compatible Reward Types
+These [action data](/projects/arc/wiki/action_data) keys accompany the player when the event fires.
 
-<CompatibleRewardTypes />
+| Key | Value |
+| --- | --- |
+| `arc:entity` | The event target, attacker, projectile or other involved entity, when available. |
+| `arc:item_stack` | Stack with its count and components. |
+| `arc:item` | Item type without stack count or components. |
+| `arc:block_position` | Block coordinates of the event, sometimes the player or entity position. |
+| `arc:world` | Level in which the event occurs. |
+
+## Related conditions and rewards
+
+<CompatibleTypes />

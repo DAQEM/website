@@ -2,123 +2,57 @@ import type { SidebarsConfig } from "@docusaurus/plugin-content-docs";
 
 const sidebar: SidebarsConfig = {
     sidebar: [
-        {
-            type: "doc",
-            id: "index",
-            label: "YAML Config",
-        },
+        { type: "doc", id: "index", label: "Overview" },
         {
             type: "category",
-            label: "🚀 Getting Started",
+            label: "Getting started",
             collapsed: false,
             link: { type: "doc", id: "wiki/getting-started/index" },
             items: [
-                {
-                    type: "doc",
-                    id: "wiki/getting-started/installation",
-                    label: "Installation",
-                },
-                {
-                    type: "doc",
-                    id: "wiki/getting-started/keybindings",
-                    label: "Accessing the Menu",
-                },
-                {
-                    type: "doc",
-                    id: "wiki/getting-started/using-the-gui",
-                    label: "Using the Interface",
-                },
-                {
-                    type: "doc",
-                    id: "wiki/getting-started/file-management",
-                    label: "File Management",
-                },
+                "wiki/getting-started/installation",
+                "wiki/getting-started/keybindings",
+                "wiki/getting-started/using-the-gui",
+                "wiki/getting-started/file-management",
             ],
         },
         {
             type: "category",
-            label: "📄 Formats",
+            label: "File formats",
             collapsed: false,
             items: [
-                { type: "doc", id: "wiki/formats/yaml", label: "YAML" },
-                {
-                    type: "doc",
-                    id: "wiki/formats/json5",
-                    label: "JSON5",
-                },
-                { type: "doc", id: "wiki/formats/toml", label: "TOML" },
-                {
-                    type: "doc",
-                    id: "wiki/formats/hocon",
-                    label: "HOCON",
-                },
+                "wiki/formats/yaml",
+                "wiki/formats/json5",
+                "wiki/formats/toml",
+                "wiki/formats/hocon",
             ],
         },
         {
             type: "category",
-            label: "🛠️ Development / API",
+            label: "Development",
             collapsed: false,
             link: { type: "doc", id: "wiki/developer/index" },
             items: [
-                {
-                    type: "doc",
-                    id: "wiki/gradle-setup",
-                    label: "Gradle Setup",
-                },
-                {
-                    type: "doc",
-                    id: "wiki/developer/config-builder",
-                    label: "The Config Builder",
-                },
-                {
-                    type: "doc",
-                    id: "wiki/developer/config-types",
-                    label: "Config Types & Sides",
-                },
-                {
-                    type: "category",
-                    label: "Config Entries",
-                    collapsed: true,
-                    items: [
-                        {
-                            type: "doc",
-                            id: "wiki/developer/entries/primitives",
-                            label: "Primitives",
-                        },
-                        {
-                            type: "doc",
-                            id: "wiki/developer/entries/strings",
-                            label: "Strings",
-                        },
-                        {
-                            type: "doc",
-                            id: "wiki/developer/entries/lists-maps",
-                            label: "Lists & Maps",
-                        },
-                        {
-                            type: "doc",
-                            id: "wiki/developer/entries/minecraft",
-                            label: "Minecraft Types",
-                        },
-                        {
-                            type: "doc",
-                            id: "wiki/developer/entries/special",
-                            label: "Special Types",
-                        },
-                    ],
-                },
-                {
-                    type: "doc",
-                    id: "wiki/developer/validation",
-                    label: "Validation & Comments",
-                },
+                "wiki/gradle-setup",
+                "wiki/developer/config-builder",
+                "wiki/developer/config-types",
+                "wiki/developer/validation",
+                "wiki/developer/reloading",
+                "wiki/developer/documents",
             ],
         },
         {
-            type: "link",
-            label: "🆘 Support",
-            href: "/docs/daqem/wiki/support/",
+            type: "category",
+            label: "Entry reference",
+            collapsed: false,
+            items: [
+                "wiki/developer/entries/primitives",
+                "wiki/developer/entries/strings",
+                "wiki/developer/entries/lists-maps",
+                "wiki/developer/entries/minecraft",
+                "wiki/developer/entries/special",
+            ],
         },
+        { type: "link", label: "Support", href: "/docs/daqem/wiki/support" },
     ],
 };
 

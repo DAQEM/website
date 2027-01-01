@@ -208,7 +208,7 @@ export class ItemRendererService {
 
     private async performRender(itemId: string, size: number): Promise<string> {
         if (!this.resourceManager) {
-            const rawResources = await this.repo.loadVersion("latest");
+            const rawResources = await this.repo.loadVersion("26.4");
             this.resourceManager = new DeepslateResourceManager(rawResources);
         }
 

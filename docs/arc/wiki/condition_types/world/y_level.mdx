@@ -1,45 +1,31 @@
 ---
-title: Y Level
+title: Y level
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:y_level` condition type checks if the player's vertical position is within a specified range.
+`arc:y_level` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Checks the player’s vertical coordinate against inclusive limits. Leave one side unspecified for a one-sided range.
 
-<ConditionParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `min_y` | [Number provider](/projects/arc/wiki/number-providers) | `−2147483648` |
+| `max_y` | [Number provider](/projects/arc/wiki/number-providers) | `2147483647` |
 
 ## Example
 
-The following example gives mining fatigue when below Y level 0.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/deep_fatigue.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_walk",
-    "conditions": [
-        {
-            "type": "arc:y_level",
-            "max_y": 0
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:effect",
-            "effect": {
-                "id": "minecraft:mining_fatigue",
-                "duration": 40
-            }
-        }
-    ]
+  "type": "arc:y_level",
+  "max_y": 0
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

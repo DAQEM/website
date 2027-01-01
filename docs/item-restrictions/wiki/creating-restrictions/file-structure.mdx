@@ -1,51 +1,32 @@
 ---
-title: File Structure
+title: "Write a restriction"
 ---
 
-# JSON File Structure
+Create a [data pack](/docs/daqem/wiki/json_formats) and add this file. It prevents crafting a diamond axe. Looting or using one still works.
 
-Item Restrictions uses JSON files to define rules. These files can be placed in two locations:
-
-1.  **Global Config:** `config/itemrestrictions/restrictions/<namespace>/<filename>.json` (Recommended for modpack devs and server admins).
-2.  **Datapacks:** `data/<namespace>/itemrestrictions/restrictions/<filename>.json` (Recommended for datapack devs).
-
-## The JSON Format
-
-Here is the anatomy of a restriction file:
-
-```json
+```json title="data/workshop/itemrestrictions/restrictions/axes/diamond.json"
 {
-    "icon": {
-        "id": "minecraft:barrier"
-    },
-    "client_side": true,
-    "types": [
-        "craft",
-        "use_item"
-    ],
-    "conditions": [
-        {
-            "type": "arc:item",
-            "item": {
-                "id": "minecraft:diamond_sword"
-            }
-        }
-    ]
+  "icon": {"id": "minecraft:diamond_axe"},
+  "types": ["craft"],
+  "conditions": [
+    {"type": "arc:item", "item": {"id": "minecraft:diamond_axe"}, "check_components": false}
+  ]
 }
 ```
 
-## Fields Explained
+Run `/reload` and test both an iron and a diamond axe recipe. The rule ID is `workshop:axes/diamond`. An alternative location for a local override is `config/itemrestrictions/restrictions/workshop/axes/diamond.json`. The first directory gives the namespace. Files directly inside `restrictions/` use `itemrestrictions`. Config rules load after data packs and replace matching IDs.
 
-| Field         | Type            | Required | Description                                                                                                                           |
-| ------------- | --------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `icon`        | Object          | No       | Defines an item to represent this restriction (mostly used for internal referencing or future UI).                                    |
-| `client_side` | Boolean         | No       | Default: `true`. If true, the restriction is checked on the client side to prevent ghost actions.                                     |
-| `types`       | Array\<String\> | **Yes**  | A list of actions to block. See [Restriction Types](./restriction-types).                                                             |
-| `conditions`  | Array\<Object\> | **Yes**  | A list of **Arc Lib** conditions that must be met for the restriction to apply. See [Conditions](/projects/arc/wiki/condition_types). |
+## Fields
 
-:::info
-**How Logic Works**
-If **ALL** conditions in the `conditions` list are met, the actions defined in `types` will be **BLOCKED**.
+| Key | Meaning |
+| --- | --- |
+| `types` | Required array of [actions to block](/projects/item-restrictions/wiki/creating-restrictions/restriction-types). An unknown name is logged and skipped. |
+| `conditions` | Required array of [Arc conditions](/projects/arc/wiki/condition_types). Every condition must pass for this rule to block an action. |
+| `icon` | Optional item template for display. It does not select the affected item. |
+| `client_side` | Defaults to true. False keeps the rule on the server and out of client previews. |
 
-Think of it as: "If [Conditions] are true, then [Restrict Actions]."
+:::warning
+An empty `conditions` array matches every item. Include a selector when you want to target only one. A restriction remains in force if **any** matching rule blocks the action.
 :::
+
+An unknown condition disables that rule, including an unknown condition inside a group. A condition that throws during evaluation also disables its rule until reload. Check the log for the rule ID if a [job or quest requirement](/projects/item-restrictions/wiki/examples) has no effect.

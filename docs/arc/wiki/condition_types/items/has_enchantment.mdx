@@ -1,41 +1,37 @@
 ---
-title: Has Enchantment
+title: Has enchantment
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:has_enchantment` condition type checks if the item involved in the action has a specific enchantment.
+`arc:has_enchantment` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Compares the enchantment level on a nonempty stack. Use `>=` to include stronger levels. A missing enchantment has level zero.
 
-<ConditionParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `enchantment` | [Enchantment](/projects/arc/wiki/json_formats#enchantments) | Required |
+| `comparison` | [Comparison](/projects/arc/wiki/json_formats#comparisons) | `==` |
+| `target` | [Item target](/projects/arc/wiki/json_formats#targets) | `action` |
 
 ## Example
 
-The following example checks if the item used has Sharpness V.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/sharpness_check.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_hurt_entity",
-    "conditions": [
-        {
-            "type": "arc:has_enchantment",
-            "enchantment": {
-                "id": "minecraft:sharpness",
-                "level": 5
-            },
-            "comparison": "=="
-        }
-    ],
-    "rewards": []
+  "type": "arc:has_enchantment",
+  "target": "main_hand",
+  "enchantment": {
+    "id": "minecraft:fortune",
+    "level": 1
+  },
+  "comparison": ">="
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

@@ -1,38 +1,34 @@
 ---
-title: Repair Held Item
+title: Repair held item
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/rewards/action-type-list";
-import RewardParameterTable from "@site/src/components/wiki/arc/rewards/reward-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:repair_held_item` reward type repairs the item held in a specific hand.
+`arc:repair_held_item` · [Reward types](/projects/arc/wiki/reward_types)
 
-## Parameters
+Reduces damage on the tool in the selected hand. Set `is_percentage` to use a fraction of maximum durability on a 0–100 scale.
 
-<RewardParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `amount` | [Number provider](/projects/arc/wiki/number-providers) | `1.0` |
+| `is_percentage` | Boolean | `false` |
+| `hand` | `main_hand`, `off_hand` | `main_hand` |
 
 ## Example
 
-The following example repairs the main hand item by 5% when breaking a block.
+Use this object in the `rewards` array of [an action](/projects/arc/wiki/actions). See [common reward fields](/projects/arc/wiki/reward_types) for `chance` and `priority`.
 
-```json title="data/my_datapack/arc/tool_maintenance.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_break_block",
-    "rewards": [
-        {
-            "type": "arc:repair_held_item",
-            "amount": 5,
-            "is_percentage": true,
-            "hand": "MAIN_HAND"
-        }
-    ]
+  "type": "arc:repair_held_item",
+  "amount": 5,
+  "is_percentage": true,
+  "hand": "main_hand"
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

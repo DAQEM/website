@@ -1,46 +1,32 @@
 ---
-title: Food Level
+title: Food level
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:food_level` condition type checks the player's current food level (0-20).
+`arc:food_level` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Compares the player’s food points. A full hunger bar has 20 points.
 
-<ConditionParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `food_level` | [Number provider](/projects/arc/wiki/number-providers) | `0.0` |
+| `comparison` | [Comparison](/projects/arc/wiki/json_formats#comparisons) | `==` |
 
 ## Example
 
-The following example gives regeneration if the player's food level is below 6 (3 shanks).
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/starving_regen.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_walk",
-    "conditions": [
-        {
-            "type": "arc:food_level",
-            "food_level": 6,
-            "comparison": "<"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:effect",
-            "effect": {
-                "id": "minecraft:regeneration",
-                "duration": 40
-            }
-        }
-    ]
+  "type": "arc:food_level",
+  "food_level": 6,
+  "comparison": "<="
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

@@ -1,0 +1,32 @@
+---
+title: XP cost
+---
+
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
+
+`arc:exp_cost` · [Condition types](/projects/arc/wiki/condition_types)
+
+Compares the level cost reported by enchanting or using an anvil. The player’s current level can differ from this cost. The older `arc:exp_level` spelling decodes to this condition.
+
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `level` | [Number provider](/projects/arc/wiki/number-providers) | `0.0` |
+| `comparison` | [Comparison](/projects/arc/wiki/json_formats#comparisons) | `==` |
+
+## Example
+
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
+
+```json
+{
+  "type": "arc:exp_cost",
+  "level": 3,
+  "comparison": ">="
+}
+```
+
+## Related actions
+
+<CompatibleTypes />

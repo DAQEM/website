@@ -1,0 +1,49 @@
+---
+title: "Commands and permissions"
+---
+
+All commands live under `/questlines`. Permission nodes are checked through [Knot](/projects/knot)'s permission service (compatible with LuckPerms, Fabric Permissions API and NeoForge Permissions API); without a permission mod, the fallback operator level applies.
+
+## Player commands
+
+| Command | Permission (fallback) | Purpose |
+| --- | --- | --- |
+| `/questlines open [quest]` | `questlines.command.open` (all) | Open the quest book, optionally focused on one quest. |
+| `/questlines hud` | `questlines.command.open` (all) | Open the HUD tracker drag-and-snap editor. |
+| `/questlines share <quest>` | `questlines.command.share` (all) | Post a clickable quest link in chat. |
+| `/questlines party` | `questlines.party.list` (all) | Open the built-in party screen. |
+| `/questlines party create \| invite <player> \| join <player> [preview] \| leave [preview] \| list` | `questlines.party.<action>` (all) | Manage built-in parties and preview progress merges. |
+
+## Administration commands
+
+| Command | Permission (fallback) | Purpose |
+| --- | --- | --- |
+| `/questlines progress <targets> get all \| <quest\|questline> [objective]` | `questlines.command.progress` (gamemaster) | Inspect player progress. |
+| `/questlines progress <targets> set <quest> <objective> <value>` | `questlines.command.progress` (gamemaster) | Set an objective counter. |
+| `/questlines progress <targets> complete \| reset all \| <quest\|questline> [objective]` | `questlines.command.progress` (gamemaster) | Force-complete or reset progress. |
+| `/questlines rewards <targets> grant \| reset <quest>` | `questlines.command.rewards` (gamemaster) | Grant rewards directly or reset claim state. |
+| `/questlines stage <targets> \| server \| team <member> list \| add <stage> \| remove <stage>` | `questlines.command.stage` (gamemaster) | Inspect or change player, team or server stages. |
+| `/questlines lock <targets> status \| all on\|off \| rewards on\|off \| <quest> on\|off` | `questlines.command.lock` (gamemaster) | Freeze progress or reward claiming for players. |
+| `/questlines admin <player> [quest]` and `/questlines admin team <key> [quest]` | `questlines.admin.view` (gamemaster) | Open a read-only admin book view for an online or offline player or team. |
+| `/questlines party remove <player>` | `questlines.party.admin` (gamemaster) | Remove an online or offline player from their party. |
+| `/questlines block <pos> info \| set <key> <value> \| clear <key> \| owner <player>` | `questlines.command.block` (gamemaster) | Inspect or configure [world blocks](/projects/questlines/wiki/world-blocks). |
+
+## Pack-making and diagnostic commands
+
+| Command | Permission (fallback) | Purpose |
+| --- | --- | --- |
+| `/questlines edit` | `questlines.editor` (owner; always allowed for singleplayer owner) | Open the in-game editor (requires `editor.enabled: true`). |
+| `/questlines reload` | `questlines.command.reload` (gamemaster) | Reload book files and translations without a full data pack reload. |
+| `/questlines validate` / `/questlines problems` | `questlines.command.validate` (gamemaster) | Check the loaded book for errors, warnings and broken references. |
+| `/questlines debug objective <player> <quest>` | `questlines.command.debug` (gamemaster) | Explain why each objective on a quest is or is not advancing. |
+| `/questlines debug trace <player> <quest> [seconds]` | `questlines.command.debug` (gamemaster) | Trace live event evaluation for a quest (`1`–`3600` seconds). |
+| `/questlines playtest start [fresh] \| stop \| status` | `questlines.command.playtest` (owner) | Run the book against a sandboxed progress copy. |
+| `/questlines stats [quest]` | `questlines.command.stats` (gamemaster) | View recorded completion counts, rates and median completion times. |
+| `/questlines backup list \| restore <id>` | `questlines.command.backup` (owner) | List or restore automatic editor publish backups. |
+| `/questlines export lang \| schema \| docs` | `questlines.command.export` (gamemaster) | Export translation keys, JSON Schema (`quest.schema.json`) or generated Markdown docs to `config/questlines/export/`. |
+| `/questlines import <importer> [--dry-run\|progress] [path]` | `questlines.command.import` (owner) | Import quests or progress from another mod (such as `ftbquests`). |
+
+## Non-command permission nodes
+
+- **`questlines.editor`** (fallback: owner) — required to edit and publish drafts in the in-game editor.
+- **`questlines.barrier.bypass`** (fallback: gamemaster) — walk through any [Quest Barrier](/projects/questlines/wiki/world-blocks) without meeting its requirement.

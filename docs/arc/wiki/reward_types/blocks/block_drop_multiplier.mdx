@@ -1,42 +1,30 @@
 ---
-title: Block Drop Multiplier
+title: Block drop multiplier
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/rewards/action-type-list";
-import RewardParameterTable from "@site/src/components/wiki/arc/rewards/reward-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:block_drop_multiplier` reward type multiplies the items dropped when a block is broken.
+`arc:block_drop_multiplier` · [Reward types](/projects/arc/wiki/reward_types)
 
-## Parameters
+Generates additional drops from the event’s block loot table using the player’s main-hand tool. Two gives one extra copy. This does not reduce vanilla loot. Pair with [Not in block position cache](/projects/arc/wiki/condition_types/blocks/not_in_block_pos_cache) to limit repeat mining.
 
-<RewardParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `multiplier` | [Number provider](/projects/arc/wiki/number-providers) | `1` |
 
 ## Example
 
-The following example will triple the drops from diamond ore when a player breaks it.
+Use this object in the `rewards` array of [an action](/projects/arc/wiki/actions). See [common reward fields](/projects/arc/wiki/reward_types) for `chance` and `priority`.
 
-```json title="data/my_datapack/arc/triple_diamond_drops.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_break_block",
-    "conditions": [
-        {
-            "type": "arc:block",
-            "block": "minecraft:diamond_ore"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:block_drop_multiplier",
-            "multiplier": 3
-        }
-    ]
+  "type": "arc:block_drop_multiplier",
+  "multiplier": 2
 }
-
-## Compatible Action Types
-
-<CompatibleActionTypes />
 ```
+
+## Related actions
+
+<CompatibleTypes />

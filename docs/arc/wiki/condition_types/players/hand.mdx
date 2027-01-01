@@ -2,41 +2,29 @@
 title: Hand
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:hand` condition type checks which hand was used to perform an interaction.
+`arc:hand` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Matches the hand that triggered the event. Use it to ignore off-hand interactions when one click can invoke both hands.
 
-<ConditionParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `hand` | `main_hand`, `off_hand` | Required |
 
 ## Example
 
-The following example only allows a specific interaction if done with the off-hand.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/offhand_interact.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_interact_block",
-    "conditions": [
-        {
-            "type": "arc:hand",
-            "hand": "OFF_HAND"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:command",
-            "command": "say You used your off-hand!"
-        }
-    ]
+  "type": "arc:hand",
+  "hand": "main_hand"
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

@@ -1,59 +1,19 @@
-# Lists & Maps
+---
+title: "Lists and maps"
+description: "Limit collection sizes and validate each element or map value."
+---
 
-YAML Config provides deep support for collections.
-
-### Lists
-
-Lists are ordered collections of values. You can validate the **size** of the list (e.g., "must have at least 1 item") and the **values** inside the list (e.g., "all numbers must be positive").
-
-#### Numeric Lists
-When defining numeric lists, you define min/max for the *list size* AND min/max for the *values*.
+Choose a list when order matters and a string-keyed map for named values. The [builder](/projects/yaml-config/wiki/developer/config-builder) provides both shapes for strings, integers, floats and doubles.
 
 ```java
-// List of integers
-// Default: [1, 2, 3]
-// List Size: Min 1, Max 10
-// Element Value: Min 0, Max 100
-IIntegerListConfigEntry numbers = builder.defineIntegerList(
-    "lucky_numbers",
-    List.of(1, 2, 3),
-    1, 10,
-    0, 100
-);
+var levels = builder.defineIntegerList("levels", List.of(5, 10), 1, 5, 0, 20);
+var weights = builder.defineDoubleMap("weights",
+        Map.of("basic", 1.0, "rare", 0.25), 1, 10, 0.0, 1.0);
+var names = builder.defineStringList("names", List.of("mine", "build"), "^[a-z]+$");
 ```
 
-#### String Lists
-String lists support Regex patterns applied to *every* element.
+For `levels`, the first pair limits list length to 1–5. The second pair limits each value to 0–20. For `weights`, the map can hold 1–10 pairs and each weight must be between zero and one. String patterns and allowed-value lists apply to the values of a string map.
 
-```java
-// List of usernames (must be alphanumeric)
-IStringListConfigEntry users = builder.defineStringList(
-    "allowed_users",
-    List.of("Admin", "User"),
-    "^[a-zA-Z0-9_]+$"
-);
-```
+For updates, construct a new collection, validate it and pass it to `set`. Mutating a collection returned by `get()` can bypass checks or fail when the collection is immutable.
 
-### Maps
-
-Maps are key-value pairs where the Key is always a `String`.
-
-#### Numeric Maps
-Similar to lists, you can validate map size and value ranges.
-
-```java
-// Map<String, Double>
-// Default: { "base": 1.0 }
-// Map Size: 0 to 50
-// Values: 0.0 to 10.0
-IDoubleMapConfigEntry multipliers = builder.defineDoubleMap(
-    "damage_multipliers",
-    Map.of("base", 1.0D),
-    0, 50,
-    0.0D, 10.0D
-);
-```
-
-#### GUI Representation
-*   **Lists:** Represented as a dynamic list where users can click a "+" button to add entries and "x" to remove them.
-*   **Maps:** Represented as Key/Value input pairs. The Key field checks for duplicates automatically.
+A registered map owns all its keys. When you delete a map entry, [YAML saving](/projects/yaml-config/wiki/formats/yaml) removes it too. Use [document merging](/projects/yaml-config/wiki/developer/documents) when separate tools own different keys.

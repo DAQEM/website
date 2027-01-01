@@ -2,61 +2,53 @@
 title: Drink
 ---
 
-import ActionDataTable from "@site/src/components/wiki/arc/actions/action-data-table";
-import CompatibleConditionTypes from "@site/src/components/wiki/arc/actions/condition-type-list";
-import CompatibleRewardTypes from "@site/src/components/wiki/arc/actions/reward-type-list";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:on_drink` action type is triggered when a player drinks an item (e.g., potion, milk bucket, etc.).
+`arc:on_drink` · [Action types](/projects/arc/wiki/action_types)
 
-## Action Data
+Fires when the player drinks. The example adds night vision after drinking a honey bottle.
 
-When this action is triggered, the following [action data](/docs/arc/wiki/action_data/index.mdx) is made available to be used by conditions and rewards:
+## Example action
 
-<ActionDataTable />
-
-## Example
-
-The following example will give the player a Night Vision effect for 60 minutes when they drink a Potion of Night Vision.
-
-```json title="data/my_datapack/arc/night_vision_on_drink.json"
+```json title="data/example/arc/on_drink.json"
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_drink",
-    "conditions": [
-        {
-            "type": "arc:item",
-            "item": {
-                "id": "minecraft:potion",
-                "components": {
-                    "minecraft:potion_contents": {
-                        "potion": "minecraft:night_vision"
-                    }
-                }
-            }
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:effect",
-            "effect": "minecraft:night_vision",
-            "duration": 72000,
-            "amplifier": 0
-        }
-    ]
+  "holder": {
+    "type": "arc:player",
+    "id": "arc:player"
+  },
+  "type": "arc:on_drink",
+  "conditions": [
+    {
+      "type": "arc:item",
+      "item": "minecraft:honey_bottle",
+      "check_components": "none"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "arc:effect",
+      "effect": {
+        "id": "minecraft:night_vision",
+        "duration": 600
+      }
+    }
+  ]
 }
 ```
 
-## Compatible Condition Types
+[Install and test this action](/projects/arc/wiki/actions) · [Item condition](/projects/arc/wiki/condition_types/items/item) · [Effect reward](/projects/arc/wiki/reward_types/effects/effect)
 
-The following condition types can be used with this action type:
+## Event data
 
-<CompatibleConditionTypes />
+These [action data](/projects/arc/wiki/action_data) keys accompany the player when the event fires.
 
-## Compatible Reward Types
+| Key | Value |
+| --- | --- |
+| `arc:item_stack` | Stack with its count and components. |
+| `arc:item` | Item type without stack count or components. |
+| `arc:world` | Level in which the event occurs. |
+| `arc:block_position` | Block coordinates of the event, sometimes the player or entity position. |
 
-The following reward types can be used with this action type:
+## Related conditions and rewards
 
-<CompatibleRewardTypes />
+<CompatibleTypes />

@@ -1,55 +1,48 @@
 ---
-title: Land on Ground
+title: Land
 ---
 
-import ActionDataTable from "@site/src/components/wiki/arc/actions/action-data-table";
-import CompatibleConditionTypes from "@site/src/components/wiki/arc/actions/condition-type-list";
-import CompatibleRewardTypes from "@site/src/components/wiki/arc/actions/reward-type-list";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:on_land` action type is triggered when a player lands on the ground after falling or jumping.
+`arc:on_land` · [Action types](/projects/arc/wiki/action_types)
 
-## Action Data
+Fires when a player lands. Fall distance is available to number providers. The example plays a landing sound when the player is crouching.
 
-When this action is triggered, the following [action data](/docs/arc/wiki/action_data/index.mdx) is made available:
+## Example action
 
-<ActionDataTable />
-
-## Example
-
-The following example spawns a slime if the player falls more than 3 blocks.
-
-```json title="data/my_datapack/arc/slime_landing.json"
+```json title="data/example/arc/on_land.json"
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_land",
-    "conditions": [
-        {
-            "type": "arc:entity_data",
-            "properties": [
-                {
-                    "id": "arc:fall_distance",
-                    "value": "3",
-                    "comparison": ">"
-                }
-            ]
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:spawn_entity",
-            "entity_type": "minecraft:slime"
-        }
-    ]
+  "holder": {
+    "type": "arc:player",
+    "id": "arc:player"
+  },
+  "type": "arc:on_land",
+  "conditions": [
+    {
+      "type": "arc:is_sneaking"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "arc:play_sound",
+      "sound": "minecraft:block.wool.step"
+    }
+  ]
 }
 ```
 
-## Compatible Condition Types
+[Install and test this action](/projects/arc/wiki/actions) · [Is sneaking condition](/projects/arc/wiki/condition_types/movement/is_sneaking) · [Play sound reward](/projects/arc/wiki/reward_types/world/play_sound)
 
-<CompatibleConditionTypes />
+## Event data
 
-## Compatible Reward Types
+These [action data](/projects/arc/wiki/action_data) keys accompany the player when the event fires.
 
-<CompatibleRewardTypes />
+| Key | Value |
+| --- | --- |
+| `arc:fall_distance` | Distance fallen before landing. |
+| `arc:block_position` | Block coordinates of the event, sometimes the player or entity position. |
+| `arc:world` | Level in which the event occurs. |
+
+## Related conditions and rewards
+
+<CompatibleTypes />

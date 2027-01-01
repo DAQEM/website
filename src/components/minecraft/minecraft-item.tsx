@@ -47,6 +47,14 @@ export const MinecraftItem: React.FC<MinecraftItemProps> = ({
             return;
         }
 
+        // Local 2D pixel sprites for Jobs+ Tools items
+        if (id.startsWith("jobsplustools:")) {
+            const itemName = id.slice("jobsplustools:".length);
+            setSrc(`/img/jobsplus-tools/${itemName}.png`);
+            setIsLoading(false);
+            return;
+        }
+
         load();
 
         return () => {

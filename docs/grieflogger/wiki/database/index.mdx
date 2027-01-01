@@ -1,21 +1,21 @@
 ---
-title: Database
-description: Overview of the database options available in GriefLogger, including SQLite and MySQL/MariaDB.
+title: "Database storage"
+description: "Choose SQLite or MySQL and verify that GriefLogger is writing history."
 ---
 
+GriefLogger uses one active database. Choose it before inviting players so your history stays together.
 
-At its core, GriefLogger is a powerful data logging tool that relies on a database to store all the information it collects. Understanding how the database works will help you manage your server's data effectively, ensure good performance, and even perform advanced data analysis if you choose.
+| Backend | Location | When to use it |
+| --- | --- | --- |
+| [SQLite](./sqlite.mdx) | `config/grieflogger/database.db` | Keep the log alongside one server instance with no separate database service. |
+| [MySQL](./mysql.mdx) | Server and database specified in the [configuration](../getting-started/configuration.mdx) | Use an external database service with its own backup and access controls. |
 
-GriefLogger offers two distinct database solutions to fit the needs of any server, from a small private server for friends to a large public community.
+## Startup and writes
 
-### Database Options
+GriefLogger connects, creates missing tables and requests indexes when enabled. It then registers the logging events. A connection failure disables logging for that startup. Check the server log for `Database prepared` and [test a placement](../getting-started/index.mdx).
 
-*   **[SQLite](./sqlite.mdx)**
-*   **Default, Zero-Configuration:** This is the option GriefLogger uses out of the box. It stores all data in a single file (`database.db`) within your server's configuration folder.
-*   **Best for:** Small to medium-sized servers, or for server owners who want maximum simplicity and do not want to manage an external database server.
+Events wait in queues before being committed. A normal shutdown flushes pending entries. A sudden process stop can lose recent changes. Take database backups alongside world backups, including [chat and command records](../player-actions/chat-commands.mdx) in your access policy.
 
-*   **[MySQL / MariaDB](./mysql.mdx)**
-*   **High-Performance, Scalable:** This option allows GriefLogger to connect to an external MySQL or MariaDB server. It is the recommended choice for large servers with high player counts.
-*   **Best for:** Large, active communities where database performance and scalability are critical. This requires setting up and managing a separate database server.
+## Changing storage
 
-Choose the sub-page that best fits your server's needs to learn more about setup and management.
+Changing `database.useMysql` selects a different destination on startup. It does not copy existing records. Back up the old database and keep it available for older investigations. Use separate databases for unrelated servers because dimensions such as `minecraft:overworld` can share the same name.

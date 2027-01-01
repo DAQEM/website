@@ -1,0 +1,45 @@
+---
+title: Commands and configuration
+---
+
+Run Arc commands in game as a player with Game Master permission (operator level 2). Use the file’s [action ID](./actions/index.mdx), such as `example:stone_bonus`, in place of the event type.
+
+## Inspect a rule
+
+| Command | Result |
+| --- | --- |
+| `/arc screen holders` | Inspect the action holders attached to your player. |
+| `/arc screen action [id]` | Open one action, defaulting to the first loaded action. |
+| `/arc explain <id>` | Check holder membership and preview each condition against your current player state. |
+| `/arc trace start <id>` | Start or restart a trace for this action on your player. |
+| `/arc trace stop <id>` | Remove that trace and its results. |
+| `/arc trace clear` | Clear all your traces. Leaving also clears them. |
+
+## Read a trace
+
+Run `/arc trace start example:stone_bonus`, break stone, then run `/arc explain example:stone_bonus` **before** stopping. The first section previews your current state. A block check can report missing data here because standing in the world provides no block-breaking event.
+
+The trace section gives event and success counts plus the last event’s outcome. If the holder prevented the action, inspect [holder selection](./action_holders/index.mdx). If a condition failed, look at its event values. If the action fired, check the individual reward rolls. A random preview uses a separate roll, so the recorded outcome matters more than a preview.
+
+## Configure loading
+
+[YAML Config](/projects/yaml-config) generates these defaults.
+
+```yaml title="config/arc/arc-common.yaml"
+actions:
+  excluded_actions: []
+block:
+  max_block_pos_cache_size: 10000
+```
+
+- To disable a file, add its exact ID, for example `excluded_actions: ["example:stone_bonus"]`. Matching local overrides are excluded too.
+- The placement cache tracks recent block coordinates per player. When full, the oldest position leaves the cache. Use a positive limit. [Not in block position cache](./condition_types/blocks/not_in_block_pos_cache.mdx) uses these entries to discourage repeatedly mining your own placements.
+
+Restart after changing the common configuration. Use `/reload` for JSON action edits.
+
+## If an event never fires
+
+1. Search the log for `Parsing error loading action` and the file ID. Check both file locations for a conflicting local override.
+2. Verify that every namespace in the rule has a provider installed. A Jobs+ holder or Questlines condition requires that mod.
+3. Check that the [event](./action_types/index.mdx) supplies every [data key](./action_data/index.mdx) you rely on. For the five player change events, check [Knot](/projects/knot) and look for unavailable player change hooks at startup.
+4. If the problem persists, [report it](/docs/daqem/wiki/support/reporting-issues) with the smallest reproducible action and a trace.

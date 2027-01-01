@@ -1,46 +1,32 @@
 ---
-title: Time of Day
+title: Time of day
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:time_of_day` condition type checks if the world time is within a specified range (0-24000).
+`arc:time_of_day` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Compares the time of day in ticks with an inclusive interval. Reversed bounds are swapped. Use two ranges in [Or](/projects/arc/wiki/condition_types/or) to cross the 24,000-tick boundary.
 
-<ConditionParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `min_time` | [Number provider](/projects/arc/wiki/number-providers) | `0.0` |
+| `max_time` | [Number provider](/projects/arc/wiki/number-providers) | `24000.0` |
 
 ## Example
 
-The following example gives strength during the night (13000-23000).
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/night_strength.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_walk",
-    "conditions": [
-        {
-            "type": "arc:time_of_day",
-            "min_time": 13000,
-            "max_time": 23000
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:effect",
-            "effect": {
-                "id": "minecraft:strength",
-                "duration": 40
-            }
-        }
-    ]
+  "type": "arc:time_of_day",
+  "min_time": 13000,
+  "max_time": 23000
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

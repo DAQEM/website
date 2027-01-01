@@ -1,46 +1,32 @@
 ---
-title: Light Level
+title: Light level
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:light_level` condition type checks the light level at the player's position.
+`arc:light_level` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Compares the light emitted by the block at the player’s position. This reads block emission, so a nearby torch or daylight alone will not pass the example.
 
-<ConditionParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `light_level` | [Number provider](/projects/arc/wiki/number-providers) | `0.0` |
+| `comparison` | [Comparison](/projects/arc/wiki/json_formats#comparisons) | `==` |
 
 ## Example
 
-The following example gives night vision if the light level is below 4.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/auto_night_vision.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_walk",
-    "conditions": [
-        {
-            "type": "arc:light_level",
-            "light_level": 4,
-            "comparison": "<"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:effect",
-            "effect": {
-                "id": "minecraft:night_vision",
-                "duration": 200
-            }
-        }
-    ]
+  "type": "arc:light_level",
+  "light_level": 1,
+  "comparison": ">="
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

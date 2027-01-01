@@ -1,0 +1,41 @@
+---
+title: In area
+---
+
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
+
+`arc:in_area` · [Condition types](/projects/arc/wiki/condition_types)
+
+Checks the player’s position. Supply a nonnegative `radius` for a sphere or all three end coordinates for a box. Both shapes include their edges. Omitting `dimension` applies the same coordinates in every dimension.
+
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `dimension` | ID | Optional |
+| `x` | Number | Required |
+| `y` | Number | Required |
+| `z` | Number | Required |
+| `radius` | Number | Optional |
+| `end_x` | Number | Optional |
+| `end_y` | Number | Optional |
+| `end_z` | Number | Optional |
+
+## Example
+
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
+
+```json
+{
+  "type": "arc:in_area",
+  "dimension": "minecraft:overworld",
+  "x": 0,
+  "y": 64,
+  "z": 0,
+  "radius": 32
+}
+```
+
+## Related actions
+
+<CompatibleTypes />

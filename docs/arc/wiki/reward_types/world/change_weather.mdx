@@ -1,37 +1,32 @@
 ---
-title: Change Weather
+title: Change weather
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/rewards/action-type-list";
-import RewardParameterTable from "@site/src/components/wiki/arc/rewards/reward-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:change_weather` reward type sets the current weather in the world.
+`arc:change_weather` · [Reward types](/projects/arc/wiki/reward_types)
 
-## Parameters
+Sets weather for the server for a duration in ticks. At 20 ticks per second the example clears the weather for five minutes.
 
-<RewardParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `weather` | `clear`, `rain`, `thunder` | Required |
+| `duration` | [Number provider](/projects/arc/wiki/number-providers) | `6000.0` |
 
 ## Example
 
-The following example makes it thunder when a player dies.
+Use this object in the `rewards` array of [an action](/projects/arc/wiki/actions). See [common reward fields](/projects/arc/wiki/reward_types) for `chance` and `priority`.
 
-```json title="data/my_datapack/arc/dramatic_death.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_death",
-    "rewards": [
-        {
-            "type": "arc:change_weather",
-            "weather": "THUNDER",
-            "duration": 6000
-        }
-    ]
+  "type": "arc:change_weather",
+  "weather": "clear",
+  "duration": 6000
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

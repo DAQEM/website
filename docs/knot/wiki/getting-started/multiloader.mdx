@@ -1,0 +1,285 @@
+---
+title: "Build a multi-loader mod (Fabric + NeoForge)"
+description: "Complete Minecraft 26.4 multi-loader mod guide using Knot with official Fabric Loom and NeoForge ModDevGradle plugins, Java 25, and zero Architectury Loom lock-in."
+keywords:
+  - minecraft multi-loader mod
+  - minecraft 26.4 fabric neoforge
+  - knot multiloader
+  - architectury alternative
+  - neoforge moddevgradle fabric loom
+---
+
+**Knot** (`com.daqem.knot`) is a modern multi-loader library for **Minecraft 26.4** and **Java 25** that lets you write shared **Fabric** and **NeoForge** mod code once in a `common` module using official loader Gradle plugins—without Architectury Loom, bytecode rewriting, or `@ExpectPlatform` shims.
+
+## Why use Knot for multi-loader Minecraft 26.4 mods
+
+- **Official Gradle plugins only** — Uses `net.fabricmc.fabric-loom` for `:fabric` and `net.neoforged.moddev` (NeoForm + NeoForge) for `:common` and `:neoforge`. You get day-one loader updates and official run configurations without waiting on a custom Loom fork.
+- **Standard Java `ServiceLoader`** — No `@ExpectPlatform` bytecode transformer. Common code talks to loader services cleanly through `Knot.*` and `Platform.INFO`.
+- **Built for Minecraft 26.4 and Java 25** — Key-aware `Registry` factories (`key -> new Item(new Item.Properties().setId(key))`), `CustomPacketPayload` + `StreamCodec` networking with automatic chunk splitting up to 8 MiB, offline player attachments and `SavedData`, permissions, item/fluid transfers, reload-synced server translations, HUD layers, and a unified JEI/REI viewer bridge.
+- **Modular ecosystem** — Pair Knot with [YAML Config](/projects/yaml-config) for in-game configuration screens, [UI Lib](/projects/ui-lib) for screens and HUD editors, and [Arc Lib](/projects/arc) for data-driven actions, conditions and rewards.
+
+## Project layout
+
+```text
+my-mod/
+  settings.gradle
+  build.gradle
+  gradle.properties
+  buildSrc/
+    build.gradle
+    src/main/groovy/
+      multiloader-common.gradle
+      multiloader-loader.gradle
+  common/
+    build.gradle
+    src/main/java/com/example/mymod/Example.java
+    src/main/resources/
+  fabric/
+    build.gradle
+    src/main/java/com/example/mymod/fabric/ExampleFabric.java
+    src/main/resources/fabric.mod.json
+  neoforge/
+    build.gradle
+    src/main/java/com/example/mymod/neoforge/ExampleNeoForge.java
+    src/main/resources/META-INF/neoforge.mods.toml
+```
+
+## 1. Root Gradle files
+
+```properties title="gradle.properties"
+org.gradle.jvmargs=-Xmx4096M
+java_version=25
+
+group=com.example.mymod
+version=1.0.0
+mod_id=example
+mod_name=Example Mod
+
+minecraft_version=26.4
+neo_form_version=26.4-1
+fabric_loader_version=0.20.1
+fabric_version=0.169.4+26.4
+neoforge_version=26.4.0.25-beta
+knot_version=23.6.1
+```
+
+```groovy title="settings.gradle"
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        mavenCentral()
+        maven { name = 'NeoForged'; url = uri('https://maven.neoforged.net/releases') }
+        exclusiveContent {
+            forRepository {
+                maven { name = 'Fabric'; url = uri('https://maven.fabricmc.net') }
+            }
+            filter { includeGroupAndSubgroups('net.fabricmc') }
+        }
+    }
+}
+
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
+rootProject.name = 'example'
+include('common', 'fabric', 'neoforge')
+```
+
+```groovy title="build.gradle"
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.20.2' apply false
+    id 'net.neoforged.moddev' version '2.0.150' apply false
+}
+```
+
+## 2. Convention plugins (`buildSrc`)
+
+```groovy title="buildSrc/build.gradle"
+plugins {
+    id 'groovy-gradle-plugin'
+}
+```
+
+```groovy title="buildSrc/src/main/groovy/multiloader-common.gradle"
+plugins {
+    id 'java-library'
+}
+
+base {
+    archivesName = "${mod_id}-${project.name}"
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(java_version)
+    withSourcesJar()
+}
+
+repositories {
+    mavenCentral()
+    maven { name = 'DAQEM'; url = uri('https://maven.daqem.com/releases') }
+    exclusiveContent {
+        forRepository {
+            maven { name = 'Sponge'; url = uri('https://repo.spongepowered.org/repository/maven-public') }
+        }
+        filter { includeGroupAndSubgroups('org.spongepowered') }
+    }
+}
+```
+
+```groovy title="buildSrc/src/main/groovy/multiloader-loader.gradle"
+plugins {
+    id 'multiloader-common'
+}
+
+configurations {
+    commonJava { canBeResolved = true }
+    commonResources { canBeResolved = true }
+}
+
+dependencies {
+    compileOnly(project(':common')) {
+        def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', String)
+        attributes { attribute(loaderAttribute, 'common') }
+    }
+    commonJava project(path: ':common', configuration: 'commonJava')
+    commonResources project(path: ':common', configuration: 'commonResources')
+}
+
+tasks.named('compileJava', JavaCompile) {
+    dependsOn(configurations.commonJava)
+    source(configurations.commonJava)
+}
+
+processResources {
+    dependsOn(configurations.commonResources)
+    from(configurations.commonResources)
+}
+```
+
+## 3. Module `build.gradle` files
+
+```groovy title="common/build.gradle"
+plugins {
+    id 'multiloader-common'
+    id 'net.neoforged.moddev'
+}
+
+neoForge {
+    neoFormVersion = neo_form_version
+}
+
+dependencies {
+    compileOnly 'org.spongepowered:mixin:0.8.5'
+    implementation "com.daqem.knot:knot-common:${knot_version}"
+}
+
+configurations {
+    commonJava { canBeResolved = false; canBeConsumed = true }
+    commonResources { canBeResolved = false; canBeConsumed = true }
+}
+
+artifacts {
+    commonJava sourceSets.main.java.sourceDirectories.singleFile
+    commonResources sourceSets.main.resources.sourceDirectories.singleFile
+}
+
+def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', String)
+['apiElements', 'runtimeElements', 'sourcesElements'].each { variant ->
+    configurations.named(variant) {
+        attributes { attribute(loaderAttribute, 'common') }
+    }
+}
+sourceSets.configureEach {
+    [it.compileClasspathConfigurationName, it.runtimeClasspathConfigurationName].each { variant ->
+        configurations.named(variant) {
+            attributes { attribute(loaderAttribute, 'common') }
+        }
+    }
+}
+```
+
+```groovy title="fabric/build.gradle"
+plugins {
+    id 'multiloader-loader'
+    id 'net.fabricmc.fabric-loom'
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+    implementation "com.daqem.knot:knot-fabric:${knot_version}"
+}
+
+def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', String)
+['apiElements', 'runtimeElements', 'sourcesElements', 'includeInternal', 'modCompileClasspath'].each { variant ->
+    configurations.named(variant) {
+        attributes { attribute(loaderAttribute, 'fabric') }
+    }
+}
+sourceSets.configureEach {
+    [it.compileClasspathConfigurationName, it.runtimeClasspathConfigurationName].each { variant ->
+        configurations.named(variant) {
+            attributes { attribute(loaderAttribute, 'fabric') }
+        }
+    }
+}
+```
+
+```groovy title="neoforge/build.gradle"
+plugins {
+    id 'multiloader-loader'
+    id 'net.neoforged.moddev'
+}
+
+neoForge {
+    version = neoforge_version
+    runs {
+        client { client() }
+        server { server() }
+    }
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+dependencies {
+    implementation "com.daqem.knot:knot-neoforge:${knot_version}"
+}
+
+def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', String)
+['apiElements', 'runtimeElements', 'sourcesElements'].each { variant ->
+    configurations.named(variant) {
+        attributes { attribute(loaderAttribute, 'neoforge') }
+    }
+}
+sourceSets.configureEach {
+    [it.compileClasspathConfigurationName, it.runtimeClasspathConfigurationName].each { variant ->
+        configurations.named(variant) {
+            attributes { attribute(loaderAttribute, 'neoforge') }
+        }
+    }
+}
+```
+
+## 4. Initialize Knot and build
+
+Follow [Project setup](/projects/knot/wiki/getting-started/setup) to create `Example.API = new Knot("example")`, wire up `ExampleFabric` and `ExampleNeoForge`, and add `knot` to `fabric.mod.json` and `META-INF/neoforge.mods.toml`. Then run:
+
+```bash
+./gradlew :fabric:build :neoforge:build
+```
+
+## Frequently asked questions
+
+**Should I use Knot or Architectury API on Minecraft 26.4?**
+Use **Knot** for new Minecraft 26.4 Fabric + NeoForge projects. Knot works directly with official Fabric Loom and NeoForge ModDevGradle without a custom Loom fork or `@ExpectPlatform`, and includes modern 26.4 abstractions for key-aware registration, split-packet networking, offline player attachments, permissions, transfers and JEI/REI. If you have an existing Architectury project, see [Migrating from Architectury API to Knot](/projects/knot/wiki/getting-started/migrating-from-architectury).
+
+**Does Knot require players to install a separate library mod?**
+Yes. Players install `knot-fabric` on Fabric or `knot-neoforge` on NeoForge from Modrinth or CurseForge alongside your mod.
+
+**Can I write loader-specific code when needed?**
+Yes. Put loader-specific classes in `fabric/src/main/java` or `neoforge/src/main/java`, expose a small interface in `common`, and load the implementation with standard Java `ServiceLoader`.

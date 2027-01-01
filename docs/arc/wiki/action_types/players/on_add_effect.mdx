@@ -1,48 +1,49 @@
 ---
-title: Add Effect
+title: Add effect
 ---
 
-import ActionDataTable from "@site/src/components/wiki/arc/actions/action-data-table";
-import CompatibleConditionTypes from "@site/src/components/wiki/arc/actions/condition-type-list";
-import CompatibleRewardTypes from "@site/src/components/wiki/arc/actions/reward-type-list";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:on_add_effect` action type is triggered when a player receives a potion effect.
+`arc:on_add_effect` · [Action types](/projects/arc/wiki/action_types)
 
-## Action Data
+Fires when a status effect is added to the player. The source entity can be absent. Match the incoming effect to block poison without affecting regeneration.
 
-When this action is triggered, the following [action data](/docs/arc/wiki/action_data/index.mdx) is made available:
+## Example action
 
-<ActionDataTable />
-
-## Example
-
-The following example removes any harmful effect immediately.
-
-```json title="data/my_datapack/arc/cure_harmful.json"
+```json title="data/example/arc/on_add_effect.json"
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_add_effect",
-    "conditions": [
-        {
-            "type": "arc:effect_category",
-            "category": "HARMFUL"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:remove_effect"
-        }
-    ]
+  "holder": {
+    "type": "arc:player",
+    "id": "arc:player"
+  },
+  "type": "arc:on_add_effect",
+  "conditions": [
+    {
+      "type": "arc:effect",
+      "effect": "minecraft:poison"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "arc:remove_effect"
+    }
+  ]
 }
 ```
 
-## Compatible Condition Types
+[Install and test this action](/projects/arc/wiki/actions) · [Effect condition](/projects/arc/wiki/condition_types/effects/effect) · [Remove effect reward](/projects/arc/wiki/reward_types/effects/remove_effect)
 
-<CompatibleConditionTypes />
+## Event data
 
-## Compatible Reward Types
+These [action data](/projects/arc/wiki/action_data) keys accompany the player when the event fires.
 
-<CompatibleRewardTypes />
+| Key | Value |
+| --- | --- |
+| `arc:mob_effect_instance` | Incoming status effect, including duration and amplifier. |
+| `arc:entity` | The event target, attacker, projectile or other involved entity, when available. |
+| `arc:world` | Level in which the event occurs. |
+| `arc:block_position` | Block coordinates of the event, sometimes the player or entity position. |
+
+## Related conditions and rewards
+
+<CompatibleTypes />

@@ -1,14 +1,12 @@
 ---
-title: Gradle Setup
-description: Automatically generate the Gradle code needed to use DAQEM Studios projects as dependencies in your own mods.
+title: "Gradle setup"
+description: "Add UI Lib to a Fabric, NeoForge or shared Java project."
 ---
 
 import DependencySetup from "@site/src/components/wiki/DependencySetup";
 
-# Gradle Setup
-
-If you are developing your own Minecraft mod and want to integrate with **UI Lib**, you will need to add our mods to your development environment.
-
-Use the interactive tool below to automatically generate the exact `gradle.properties` and `build.gradle` code required for your specific Minecraft version and Mod Loader.
+Add the loader artifact to your runnable project. For a multi-loader project, use the common artifact to compile shared sources. Declare `uilib` as a dependency in the loader metadata.
 
 <DependencySetup defaultProject="ui-lib" />
+
+Continue to [your first screen](/projects/ui-lib/wiki/screens/abstract-screen) or see [which parts belong in client code](/projects/ui-lib/wiki/what-is-not).

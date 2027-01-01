@@ -1,84 +1,60 @@
 ---
-title: Actions
+title: Your first action
 ---
 
-Actions are objects assigned to [Action Holders](../action_holders/index.mdx). Actions consist of an [Action Type](../action_types/index.mdx), zero or more [Condition Types](../condition_types/index.mdx), and zero or more [Reward Types](../reward_types/index.mdx). When an action is triggered by its [Action Type](../action_types/index.mdx), all of its conditions are checked. If all conditions pass, all rewards are granted.
+Give the player one extra XP point for breaking natural stone. The example uses a local file, so you can test it without building a data pack.
 
-## The Action Lifecycle
+## Add a rule
 
-Understanding the flow of an action is key to using Arc Lib effectively:
+After [installing Arc](../installation.mdx), open the instance’s `config` folder. For multiplayer, edit the server’s copy. Create the folders and this file.
 
-1. **Event Trigger:** An in-game event occurs, such as a player breaking a block, eating food, or taking damage. Arc Lib listens for these events.
-2. **Action Data Creation:** Arc Lib creates an [ActionData](../action_data/index.mdx) object. This object contains the context of the event, such as the player involved, the block that was broken, or the item that was eaten.
-3. **Send to Actions:** This method is called on the [ActionData](../action_data/index.mdx) object, initiating the processing logic.
-4. **Filtering Actions:** The system retrieves all "active" actions from the player's Action Holders. It filters this list to find only the actions whose type matches the event that was just triggered.
-5. **Performing Actions:** For each matching action, the `perform()` method is called.
-6. **Check Conditions:** The `perform()` method goes through the action's conditions. If any condition returns false, the process stops for this action.
-7. **Apply Rewards:** If all conditions pass, the `perform()` method goes through the action's rewards and applies each one.
-
-## JSON Format
-
-```json title="data/<namespace>/arc/example.json"
+```json title="config/arc/actions/example/stone_bonus.json"
 {
-    "holder": {
-        "type": "<namespace>:<action_holder_type_id>",
-        "id": "<namespace>:<action_holder_id>"
-    },
-    "type": "<namespace>:<action_type_id>",
-    "conditions": [
-        {
-            "type": "<namespace>:<condition_type_id>"
-            // Condition-specific data
-        }
-    ],
-    "rewards": [
-        {
-            "type": "<namespace>:<reward_type_id>"
-            // Reward-specific data
-        }
-    ]
+  "holder": {"type": "arc:player", "id": "arc:player"},
+  "type": "arc:on_break_block",
+  "conditions": [
+    {"type": "arc:block", "block": "minecraft:stone"},
+    {"type": "arc:not_in_block_pos_cache"}
+  ],
+  "rewards": [
+    {"type": "arc:exp", "min": 1, "max": 1}
+  ]
 }
 ```
 
-:::note
+The [player holder](../action_holders/index.mdx) makes this available to each player. [Break block](../action_types/blocks/on_break_block.mdx) supplies the state for [Block](../condition_types/blocks/block.mdx) and the position for the [placement cache](../condition_types/blocks/not_in_block_pos_cache.mdx). Both must pass for [Experience points](../reward_types/experience/exp.mdx) to run.
 
-The `<namespace>` in the title should be replaced with your mod's or datapack's namespace. The `<namespace>` in the JSON file can vary per entry. For example: `arc`, `jobsplus`, `my_mod`, etc.
+## Test it
 
-:::
+1. Run `/reload` as an operator, then `/arc trace start example:stone_bonus`.
+2. Mine naturally generated stone with a pickaxe in survival. Check for an extra XP point, then break dirt for comparison.
+3. Run `/arc explain example:stone_bonus`. The last event should show the block check failed on dirt. [Read the trace](../troubleshooting.mdx) if the first event did not fire.
+4. Stop with `/arc trace stop example:stone_bonus`.
 
-### Components Explained
+## Ship the rule in a data pack
 
--   **holder:** This object links the action to a specific [Action Holder](../action_holders/index.mdx) instance.
-    -   **type:** The resource location of the [Action Holder Type](../action_holders/index.mdx#action-holder-type). For the [default player holder](../action_holders/index.mdx#player-action-holder), this is arc:player.
-    -   **id:** The resource location of the specific [Action Holder](../action_holders/index.mdx) instance. For the [default player holder](../action_holders/index.mdx#player-action-holder), this is also arc:player.
--   **type:** The resource location of the [Action Type](../action_types/index.mdx), which specifies the trigger event.
--   **conditions:** An array of [condition objects](../condition_types/index.mdx). All conditions in this list must be met for the rewards to be applied.
--   **rewards:** An array of [reward objects](../reward_types/index.mdx). If the conditions are met, all rewards in this list will be granted.
+Place the same JSON at `data/example/arc/stone_bonus.json` inside the pack. Its ID is still `example:stone_bonus`. Put `pack.mcmeta` next to `data` at the root.
 
-### Example Action
-In this example, the player will have a 1% change to receive a diamond when they mine a stone block.
-
-```json title="data/my_datapack/arc/diamond_for_stone.json"
+```json title="pack.mcmeta"
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_break_block",
-    "conditions": [
-        {
-            "type": "arc:block",
-            "block": "minecraft:stone"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:item",
-            "chance": 1,
-            "item": {
-                "id": "minecraft:diamond"
-            }
-        }
-    ]
+  "pack": {
+    "description": "Stone bonus for Minecraft 26.4",
+    "min_format": 129,
+    "max_format": 129
+  }
 }
 ```
+
+Move the folder or zip into `<world>/datapacks/`. Remove the local test override before reloading. Use `/datapack list enabled` to check the pack.
+
+| Location | Action ID |
+| --- | --- |
+| `data/example/arc/mining/bonus.json` | `example:mining/bonus` |
+| `config/arc/actions/example/mining/bonus.json` | `example:mining/bonus` |
+| `config/arc/actions/bonus.json` | `arc:bonus` |
+
+Arc reads pack resources first, then local files. A matching local ID replaces the whole pack action. [Exclusions](../troubleshooting.mdx) apply after those files have been combined.
+
+## Change the rule
+
+Replace the stone check with [Blocks](../condition_types/blocks/blocks.mdx) for a list of materials. Add [Chance](../condition_types/chance.mdx) to roll once for the whole action, or set [reward chance](../reward_types/index.mdx) on one bonus. For dynamic quantities, see [Number providers](../number-providers.mdx).

@@ -75,7 +75,7 @@ export default function BisectHostingDialog({}) {
                                 <a
                                     href="https://bisecthosting.com/DAQEM?ref=Modal"
                                     target="_blank"
-                                    rel="noopener noreferrer"
+                                    rel="sponsored noopener noreferrer"
                                 >
                                     DAQEM
                                 </a>
@@ -87,9 +87,10 @@ export default function BisectHostingDialog({}) {
                         </div>
                     </div>
                     <p className="text-slate-400 mb-4">
-                        By using this code, you not only get a great deal but
-                        also directly support DAQEM Studios, allowing us to keep
-                        creating awesome mods and projects for you!
+                        Affiliate disclosure: using this referral link or code
+                        gives you 25% off and earns DAQEM Studios a commission
+                        at no extra cost to you, helping us keep building mods
+                        and free documentation.
                     </p>
                     <DialogFooter>
                         <Button
@@ -101,7 +102,7 @@ export default function BisectHostingDialog({}) {
                             <a
                                 href="https://bisecthosting.com/DAQEM?ref=Modal"
                                 target="_blank"
-                                rel="noopener noreferrer"
+                                rel="sponsored noopener noreferrer"
                             >
                                 Get Discount
                             </a>

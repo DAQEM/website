@@ -1,37 +1,18 @@
 ---
-title: Inventory & Utility
+title: "Inventory commands"
+description: "Open a live inventory or Ender Chest with the required staff permissions."
 ---
 
-## Ender Chest
-Opens your ender chest (or another player's).
+Use these commands in game as a player. They open a live inventory, so moving a stack changes the player's actual items. Grant access only to trusted staff.
 
-*   **Usage:** `/enderchest [player]`
-*   **Alias:** `/ec`
-*   **Permission:** `necessities.command.enderchest` (Self), `necessities.command.enderchest.others` (Others)
-*   **Default Level:** 2 (OP)
+| Command | Required permission |
+| --- | --- |
+| `/invsee Alex` | `necessities.command.invsee` |
+| `/enderchest` or `/ec` | `necessities.command.enderchest` |
+| `/enderchest Alex` | `necessities.command.enderchest` and `necessities.command.enderchest.others` |
 
-## Inventory See
-View and interact with another player's inventory in real-time.
+## Read the inventory
 
-*   **Usage:** `/invsee <player>`
-*   **Permission:** `necessities.command.invsee`
-*   **Default Level:** 2 (OP)
+`/invsee` requires one online target. The first three rows show storage, the fourth shows the hotbar and the fifth begins with helmet, chest, legs, boots and offhand. The remaining spaces have no inventory slot.
 
-:::info
-You can move items in and out of the target player's inventory.
-:::
-
-## Vanish
-Become completely invisible to other players on the server.
-
-*   **Usage:** `/vanish`
-*   **Alias:** `/v`
-*   **Permission:** `necessities.command.vanish`
-*   **Default Level:** 2 (OP)
-
-**Behavior:**
-*   You are removed from the Tab list (for non-admins).
-*   A fake "Left the game" message is broadcast when enabling.
-*   A fake "Joined the game" message is broadcast when disabling.
-*   You are invisible to entities and players.
-*   Other players with permission `minecraft.command.gamemaster` (OPs) can still see you.
+For a missing-item report, [check the container history](/projects/grieflogger/wiki/inspecting-lookup/inspect-command) before moving anything. To distribute supplies in a repeatable way, [create a kit](../features/kits.mdx).

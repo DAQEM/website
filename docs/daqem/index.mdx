@@ -1,19 +1,14 @@
 ---
-title: Wiki
-hide_table_of_contents: true
+title: "DAQEM Studios Wiki"
 ---
 
-import ProjectCard from "@site/src/components/projects/project-card";
-import { projects } from "@site/src/lib/projects";
+import ProjectDirectory from "@site/src/components/wiki/ProjectDirectory";
 
-# DAQEM Studios Wiki
+These guides cover **Minecraft Java Edition 26.4** on Fabric and NeoForge. Start with [installation and dependencies](/docs/daqem/wiki/platforms) or choose a task.
 
-Welcome to our documentation hub. Select a project below to view its specific wiki, guides, and technical details.
+- **Play** — [Choose your first job](/projects/jobsplus/wiki/getting-started/how_to_start), [make a hammer](/projects/jobsplus-tools/wiki/crafting) or [open the quest book](/projects/questlines/wiki/playing).
+- **Run a server** — [Inspect a change](/projects/grieflogger/wiki/inspecting-lookup/inspect-command) or [set up homes](/projects/necessities/wiki/features/homes).
+- **Make a pack** — [Create a data pack](/docs/daqem/wiki/json_formats), [write a quest](/projects/questlines/wiki/first-quest) and [unlock an item](/projects/item-restrictions/wiki/examples).
+- **Develop a mod** — [Build a multi-loader Fabric + NeoForge mod with Knot](/projects/knot/wiki/getting-started/multiloader), [migrate from Architectury API](/projects/knot/wiki/getting-started/migrating-from-architectury), [set up Gradle](/docs/daqem/wiki/gradle-setup) or [build a screen](/projects/ui-lib).
 
-<div class="@container">
-    <div className="grid @3xl:grid-cols-2 @6xl:grid-cols-3 gap-8 !mt-10">
-        {projects.map((project) => (
-        <ProjectCard key={project.slug} {...project} />
-        ))}
-    </div>
-</div>
+<ProjectDirectory />

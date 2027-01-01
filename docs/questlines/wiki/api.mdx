@@ -1,0 +1,65 @@
+---
+title: "Developer API"
+---
+
+Add the dependency in [Gradle setup](/projects/questlines/wiki/gradle-setup). All public entry points live in `com.daqem.questlines.api` and run on the common source set.
+
+## Read the book and update progress
+
+Use `QuestlinesApi` on the server thread to query quests, stages and progress or drive `custom` objectives:
+
+```java
+import com.daqem.questlines.api.QuestlinesApi;
+import net.minecraft.resources.Identifier;
+
+Identifier questId = Identifier.fromNamespaceAndPath("workshop", "quarry/stone");
+if (!QuestlinesApi.isCompleted(player, questId)) {
+    QuestlinesApi.addProgress(player, questId, "custom_step", 1);
+}
+
+QuestlinesApi.setStage(player, "quarry_open", true);
+boolean unlocked = QuestlinesApi.hasStage(player, "quarry_open");
+```
+
+Available helpers include:
+
+- **Book lookups** — `book()`, `quest(id)`, `questline(id)`, `rewardTable(id)`
+- **Progress queries** — `state(player, questId)`, `isCompleted(player, questId)`, `isQuestlineCompleted(player, lineId)`, `objectiveProgress(player, questId, objId)`, `questProgress(player, questId)` (read-only snapshot)
+- **Progress updates** — `addProgress(...)`, `acceptQuest(...)`, `setProgress(...)`, `completeQuest(...)`, `completeQuestline(...)`, `claimQuest(...)`, `resetQuest(...)`, `resetQuestline(...)`, `resetAll(...)`
+- **Stages** — `hasStage(player, stage)`, `setStage(player, stage, add)`, `setTeamStage(member, stage, add)`, `setServerStage(server, stage, add)`
+
+## Listen to lifecycle events
+
+Subscribe to server-side callbacks on `QuestlinesEvents` using [Knot events](/projects/knot/wiki/core-concepts/events). Present-tense events return `EventResult` (`EventResult.INTERRUPT_FALSE` cancels the change; `EventResult.PASS` allows it).
+
+| Event | Cancellable | Fires when |
+| --- | --- | --- |
+| `QUEST_UNLOCKED` | No | A locked quest unlocks for a player. |
+| `QUEST_PROGRESSING` | Yes | Before an objective counter changes via gameplay or `addProgress`. |
+| `QUEST_COMPLETING` | Yes | Before a quest is marked completed. |
+| `QUEST_COMPLETED` | No | After completion, before auto-claimed rewards are granted. |
+| `QUEST_CLAIMING` | Yes | Before a quest's rewards are claimed. |
+| `QUEST_CLAIMED` | No | After rewards are granted. |
+| `QUEST_FAILED`, `QUEST_REPEATED`, `QUEST_RESET` | No | When a timed quest fails, a repeating quest restarts, or progress resets. |
+| `STAGE_CHANGED` | No | After a `PLAYER`, `TEAM` or `SERVER` stage is added or removed. |
+| `CUSTOM_REWARD` | No | When a `custom` reward is granted (passes `rewardId` and `JsonObject data`). |
+| `BOOK_RELOADED` | No | After the quest book finishes loading or reloading. |
+
+## Register custom types and team providers
+
+Call registration methods during common mod initialization using a namespaced ID (such as `mymod:sculpt`). Each `EditableType` automatically powers file validation, the in-game editor inspector and `/questlines export schema`.
+
+```java
+QuestlinesApi.registerObjectiveType("mymod:sculpt",
+        EditableType.of("material:item"),
+        (context, json, properties) -> new SculptObjective(properties, json));
+
+QuestlinesApi.registerRewardType("mymod:reputation",
+        EditableType.of("faction amount:int"),
+        (context, json, title, icon) -> new ReputationReward(title, icon, json));
+
+QuestlinesApi.registerDecorationType("mymod:banner", EditableType.of("text position"));
+QuestlinesApi.registerTeamProvider("mymod", player -> MyTeams.idOf(player));
+```
+
+`TeamProvider` is a `@FunctionalInterface` returning a stable team ID string (or `null` if the player has no team). Override `offlineTeam(server, profile)` to support offline lookups in `/questlines admin`.

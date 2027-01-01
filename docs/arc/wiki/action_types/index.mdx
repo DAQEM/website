@@ -1,15 +1,21 @@
 ---
-title: Action Types
+title: Action types
 ---
 
-import DocCardList from "@theme/DocCardList";
+The `type` at the root of [an action](../actions/index.mdx) selects which event to listen for. Each of the 66 event pages includes a standalone file, the [action data](../action_data/index.mdx) supplied by that event and links to matching conditions and rewards.
 
-Action types are the core of Arc Lib's functionality. They define the events that can trigger rewards and conditions in your datapack. Each action type corresponds to a specific event or state in the game, such as a player sprinting, taking damage, or placing a block.
+## Choose a trigger
 
-:::tip[Can't find what you're looking for?]
-If you can't find the action type you're looking for, it may be because it hasn't been implemented yet. If you think an action type should be added, feel free to open an issue on the [GitHub repository](https://github.com/DAQEM/ArcLib/issues) to suggest it.
-:::
+- For mining bonuses, check [Break block](./blocks/on_break_block.mdx). To change how fast the tool mines, use [Calculate mining speed](./blocks/on_get_destroy_speed.mdx).
+- For combat, decide whether the player [dealt damage](./entities/on_hurt_entity.mdx) or [took damage](./players/on_get_hurt.mdx).
+- For a quest that counts distance, use a continuous [movement event](./movement/index.mdx) and a [distance condition](../condition_types/movement/distance.mdx). Start and stop events only mark transitions.
+- For changes in server state, use [Inventory changed](./players/on_inventory_changed.mdx), [Stat changed](./players/on_stat_changed.mdx), [XP changed](./players/on_xp_changed.mdx), [Enter biome](./players/on_enter_biome.mdx) or [Enter structure](./players/on_enter_structure.mdx). Avoid changing the same state inside a reward that listens to it.
 
-## Action Type Categories
+## Browse by category
 
-<DocCardList className="category-list" />
+- [Advancements](./advancements/index.mdx) (1)
+- [Blocks](./blocks/index.mdx) (7)
+- [Entities](./entities/index.mdx) (6)
+- [Items](./items/index.mdx) (13)
+- [Movement](./movement/index.mdx) (20)
+- [Players](./players/index.mdx) (19)

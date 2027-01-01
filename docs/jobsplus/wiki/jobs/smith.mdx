@@ -1,43 +1,24 @@
 ---
 title: Smith
-description: The smith is a master of smelting ores and crafting tools. Use the Smith's power-ups to make your armor last longer!
 ---
 
-import InfoBox from "@site/src/components/ui/info-box";
+Craft qualifying tools or armor for 2–4 XP or smelt qualifying ore products for 2–4.
 
-<InfoBox
-    title="Smith"
-    images={["/img/minecraft/items/anvil.png"]}
-    groups={[
-        {
-            title: "General Information",
-            data: [
-                { label: "Price", values: ["10 Coins"] },
-                { label: "Default Job", values: ["Yes"] },
-            ],
-        },
-    ]}
-/>
-
-The smith is a master of smelting ores and crafting tools. Use the Smith's power-ups to make your armor last longer!
-
-## How to Get Experience
-
--   Using a grindstone
--   Smelting ores
--   Crafting tools
--   Crafting armor
--   Using an anvil
+Using an anvil or grindstone awards 4–6 XP. Pair Smith with [Miner](/projects/jobsplus/wiki/jobs/miner) to earn XP while gathering materials too.
 
 ## Power-ups
 
-| Power-Up             | Description                                            | Required Level | Cost         |
-| -------------------- | ------------------------------------------------------ | -------------- | ------------ |
-| Armor Unbreaking I   | Armor is 10% less likely to take damage when attacked. | Smith level 5  | 5 job coins  |
-| Armor Unbreaking II  | Armor is 20% less likely to take damage when attacked. | Smith level 15 | 8 job coins  |
-| Armor Unbreaking III | Armor is 30% less likely to take damage when attacked. | Smith level 30 | 10 job coins |
-| Armor Unbreaking IV  | Armor is 40% less likely to take damage when attacked. | Smith level 50 | 12 job coins |
-| Armor Unbreaking V   | Armor is 50% less likely to take damage when attacked. | Smith level 80 | 15 job coins |
-| Job Experience I     | Multiply your job experience gain by 1.5x.             | Smith level 15 | 5 job coins  |
-| Job Experience II    | Multiply your job experience gain by 2x.               | Smith level 25 | 8 job coins  |
-| Job Experience III   | Multiply your job experience gain by 3x.               | Smith level 40 | 12 job coins |
+The [job](/projects/jobsplus/wiki/jobs) ID is `jobsplus:smith`. Its base price after the free slots is 10 [coins](/projects/jobsplus/wiki/getting-started/coins). These are the default levels and prices before [server adjustments](/projects/jobsplus/wiki/configuration).
+
+| Power-up | Level | Coins | Parent | Effect |
+| --- | ---: | ---: | --- | --- |
+| Armor Unbreaking I | 5 | 5 | — | Armor is 10% less likely to take damage when attacked. |
+| Armor Unbreaking II | 15 | 8 | Armor Unbreaking I | Armor is 20% less likely to take damage when attacked. |
+| Job Experience I | 15 | 5 | — | Multiply your job experience by 1.5x. |
+| Job Experience II | 25 | 8 | Job Experience I | Multiply your job experience by 2x. |
+| Armor Unbreaking III | 30 | 10 | Armor Unbreaking II | Armor is 30% less likely to take damage when attacked. |
+| Job Experience III | 40 | 12 | Job Experience II | Multiply your job experience by 3x. |
+| Armor Unbreaking IV | 50 | 12 | Armor Unbreaking III | Armor is 40% less likely to take damage when attacked. |
+| Armor Unbreaking V | 80 | 15 | Armor Unbreaking IV | Armor is 50% less likely to take damage when attacked. |
+
+With [Jobs+ Tools](/projects/jobsplus-tools/wiki/progression), Smith levels unlock equipment (wrench). To check a missing XP gain, see [experience and HUD](/projects/jobsplus/wiki/getting-started/how_to_get_exp).

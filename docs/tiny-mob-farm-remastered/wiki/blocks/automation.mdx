@@ -1,36 +1,21 @@
 ---
-title: Automation
+title: "Automation and redstone"
+description: "Collect drops below a mob farm and use a redstone signal to prevent overflow."
 ---
 
-# Automation & Mechanics
+The farm pushes each drop into the **top face of the block directly below**. It has a lasso slot and no internal loot buffer.
 
-Tiny Mob Farm Remastered is designed to be easily integrated into your storage systems.
+## Build a collection line
 
-## Item Output
+1. Place a barrel or other inventory that accepts items from above.
+2. Set the [farm](./farm-tiers.mdx) on the inventory. Put the hopper or pipe that feeds your storage network under the **barrel**. This keeps extraction separate from the lasso slot.
+3. Insert a [filled lasso](../items/lasso.mdx) and wait for a complete cycle.
+4. Check for items on top of the farm. Missing storage, rejected items and full inventories all cause loose drops there. Even a partially accepted stack can leave a remainder.
 
-The Mob Farm does **not** have an internal storage buffer for loot. It will attempt to eject items immediately upon generation.
+[Knot’s item transfer API](/projects/knot/wiki/core-concepts/transfers) handles the transfer. With a modded inventory, test whether its top side accepts the loot by replacing it temporarily with a barrel.
 
-- **Direction:** Items are ejected **DOWN**.
-- **Storage:** Place a Chest, Barrel, Shulker Box, or Modded Storage block directly under the farm.
-- **Transportation:** Place a **Hopper**, Conveyor Belt, or Item Pipe directly under the farm to extract items.
+## Stop the farm when storage fills
 
-:::danger[Warning]
-If there is no container underneath the farm and no internal buffer space, items will be spawned into the world as entities. This can cause lag if left unattended!
-:::
+Any neighboring redstone signal disables the farm and **resets the current cycle**. A lever is enough for manual control. For overflow protection, read the barrel with a comparator and route the signal back to the farm through a threshold circuit. Set the threshold below full to leave room for mixed drops.
 
-## Redstone Control
-
-You can disable a farm using a Redstone Signal.
-
-- **Signal ON:** Farm pauses operation.
-- **Signal OFF:** Farm resumes operation.
-
-This is useful for creating systems that automatically turn off the farm when your storage system is full to prevent item overflow lag.
-
-## Shift-Click Info
-
-Hovering over a Mob Farm item in your inventory while holding **SHIFT** will display detailed tooltips, including:
-
-- Exact generation rate.
-- Durability loss probability math.
-- Whether it supports hostile mobs.
+When the signal goes away the farm starts a fresh cycle. A clock that pulses faster than the [configured interval](../configuration/index.mdx) can prevent every roll.

@@ -1,0 +1,115 @@
+---
+title: Java integration
+---
+
+[Set up the Gradle dependency](./gradle-setup.mdx) for Minecraft 26.4 and Java 25. The common API uses Minecraft types, Gson and Mojang codecs. Keep the same registrations on client and server if you exchange Arc packets.
+
+## Decode and save
+
+Use the file ID for a standalone action. In this example `player` is a server player, `json` is a Gson element and `owner` is an `IActionHolder`. Registry-aware operations allow the codec to resolve enchantments and other registry entries.
+
+```java
+var id = Identifier.parse("example:mine_stone");
+var ops = player.level().registryAccess().createSerializationContext(JsonOps.INSTANCE);
+var codec = ArcCodecs.inline(id, owner);
+var action = codec.parse(ops, json).getOrThrow();
+var saved = codec.encodeStart(ops, action).getOrThrow();
+```
+
+The inline reader binds a copy of the input to the supplied holder. Encoding writes that holder explicitly. For user input, inspect the returned `DataResult` before saving. Keep the source if comments or unknown keys matter because the encoder normalizes defaults, shorthand and legacy aliases.
+
+| Input | Entry point in `com.daqem.arc.api.definition.ArcCodecs` |
+| --- | --- |
+| [Standalone action](./actions/index.mdx) | `action(id)` |
+| Embedded rule | `inline(id, owner)` |
+| [Condition](./condition_types/index.mdx) | `condition(id)` |
+| [Reward](./reward_types/index.mdx) | `reward(id)` |
+| [Number provider](./number-providers.mdx) | `NUMBER_PROVIDER` |
+
+## Preview or dispatch
+
+Build a context with the same [keys](./action_data/index.mdx) the real event provides. For a block condition, supply the state and position. Add the stack and level if your rule needs them.
+
+```java
+var actor = (ArcPlayer) player;
+var context = new ActionDataBuilder(actor, action.getType())
+    .withData(IActionDataType.BLOCK_STATE, state)
+    .withData(IActionDataType.BLOCK_POSITION, pos)
+    .withData(IActionDataType.WORLD, player.level())
+    .build();
+context.setSourceActionHolder(owner);
+var preview = ConditionEvaluator.evaluate(context, action.getConditions());
+for (var check : preview.checks()) {
+    if (!check.passed()) player.sendSystemMessage(check.explanation());
+}
+```
+
+`ConditionEvaluator` inspects every branch, reports `PASS`, `FAIL`, `MISSING` or `ERROR`, and runs no rewards. Inspect `children()` for a group. The player-only overload takes an `ArcPlayer` and a condition list. Use `data.isPreview()` to avoid changing state in custom checks. The built-in distance check keeps its accumulated progress and random previews use a separate generator.
+
+For a real event, `context.sendToAction()` dispatches all subscribed actions of that type. Read the resulting `ActionResult` for cancellation or modifiers. Avoid dispatching a built-in event twice. Track live processing with [the trace commands](./troubleshooting.mdx) or `ActionTrace.start(player, id)`, `ActionTrace.get(player, id)` and `ActionTrace.stop(player, id)`.
+
+## Manage holders
+
+- To subscribe one player, call `owner.addAction(action)` followed by `actor.arc$addActionHolder(owner)`. Remove the subscription with `arc$removeActionHolder`.
+- For registered holders, `ActionHolderManager.getInstance().registerDynamic(action)` adds or replaces a definition by ID across resource reloads. `removeDynamic(id)` restores a shadowed pack rule. Use `registerActionHolders` and `unregisterHolder` for the holders themselves.
+- For a shared holder, register a route with `ActionIndex.route(actor -> List.of(sharedHolder))`. Keep the returned `AutoCloseable` and close it on unload. Invalidate the affected player’s `arc$actionIndex()` after membership changes.
+
+Run mutations on the game thread. Arc visits personal holders before routed holders and deduplicates by type and ID. Rewards apply to the actor. Changes made during dispatch apply on the next event. `AbstractActionHolder` mutation methods notify the index. Call `actionsChanged()` after changing its protected map directly.
+
+## Register a condition
+
+This example adds a condition for a minimum player level. Load the class during mod initialization by referencing `MinimumLevel.TYPE` after Arc’s registries are available. The field description drives editors. The JSON reader enforces the range at runtime.
+
+```java
+import com.daqem.arc.api.condition.AbstractCondition;
+import com.daqem.arc.api.condition.IConditionType;
+import com.daqem.arc.api.definition.ArcField;
+import com.daqem.arc.api.definition.ArcFields;
+import com.daqem.arc.api.definition.FieldSerializer;
+import com.daqem.arc.data.ActionData;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParseException;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.GsonHelper;
+
+public final class MinimumLevel extends AbstractCondition {
+    public static final IConditionType<MinimumLevel> TYPE =
+        IConditionType.register(Identifier.parse("example:minimum_level"), new Serializer());
+    private final int level;
+
+    public MinimumLevel(boolean inverted, int level) {
+        super(inverted);
+        this.level = level;
+    }
+
+    @Override public IConditionType<MinimumLevel> getType() { return TYPE; }
+
+    @Override public boolean isMet(ActionData data) {
+        return data.getPlayer().arc$getPlayer().experienceLevel >= level;
+    }
+
+    public static final class Serializer implements FieldSerializer.Condition<MinimumLevel> {
+        @Override public void define(ArcFields<MinimumLevel> fields) {
+            fields.field("level", ArcField.Type.INTEGER, value -> value.level)
+                  .optional(1).range(0, 100)
+                  .keys("example.level", "example.level.description");
+        }
+
+        @Override public MinimumLevel fromJson(Identifier id, JsonObject input, boolean inverted) {
+            int value = GsonHelper.getAsInt(input, "level", 1);
+            if (value < 0 || value > 100) throw new JsonParseException("Expected 0 to 100");
+            return new MinimumLevel(inverted, value);
+        }
+    }
+}
+```
+
+After registration, add `{"type":"example:minimum_level","level":10}` to a rule’s conditions. Register localized field labels for the two keys. A custom `ConditionDescription.register` function can provide display text and a fresh icon stack.
+
+Use `IActionType.register`, `IRewardType.register` or `INumberProviderType.register` for other extensions. Declare `define` even for a type without extra fields so editors can encode it. Arc supplies the base fields. New conditions and rewards can use `FieldSerializer.Condition` and `FieldSerializer.Reward` to reuse their field definitions on the wire.
+
+## Build a form from definitions
+
+After registration, iterate `ArcCodecs.definitions(id)` and index each entry by both `kind()` and `id()`. Check `supportsEncoding()` before enabling saves. For each field, use `type()`, `list()` and `children()` to build the controls. Read `choices()`, `registry()` and `tags()` for pickers, and distinguish literal `defaultValue()` from descriptive `defaultFrom()`. Validate the complete object through its codec because a field list alone cannot express every constraint.
+
+The [Questlines editor](/projects/questlines) consumes this metadata. For paid submissions, check the boolean result of `RemoveItemReward.tryRemove(data)` or `RemoveXpReward.tryRemove(data)` before granting credit. Ordinary reward dispatch continues after a failed payment.

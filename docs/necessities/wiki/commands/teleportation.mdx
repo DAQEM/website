@@ -1,58 +1,32 @@
 ---
-title: Teleportation Commands
+title: "Teleportation"
+description: "Use spawn, back, random teleport and player requests in Necessities."
 ---
 
-These commands handle movement across the world.
+With the default [command settings](../getting-started/configuration.mdx), everyone can use the travel commands below except `/setspawn`, `/setwarp` and `/delwarp`. The permission for each command is `necessities.command.` followed by its name, for example `necessities.command.tpaccept`.
 
 ## Spawn
-Teleports you to the world spawn point.
 
-*   **Usage:** `/spawn`
-*   **Permission:** `necessities.command.spawn`
-*   **Default Level:** 0 (Everyone)
-
-## Set Spawn
-Sets the world spawn point to your current location.
-
-*   **Usage:** `/setspawn`
-*   **Permission:** `necessities.command.setspawn`
-*   **Default Level:** 2 (OP)
-
-## RTP (Random Teleport)
-Teleports you to a random location in the world within the configured radius.
-
-*   **Usage:** `/rtp`
-*   **Permission:** `necessities.command.rtp`
-*   **Bypass Cooldown:** `necessities.command.rtp.bypass_cooldown`
-*   **Default Level:** 0 (Everyone)
+`/spawn` takes you to the saved spawn. Staff can stand at a safe destination and use `/setspawn` to update both the Necessities spawn position and level respawn data. Use [homes](../features/homes.mdx) for private destinations and [warps](../features/warps.mdx) for additional public ones.
 
 ## Back
-Returns you to your last location. This location is saved when you teleport or when you die (if `allowBackOnDeath` is enabled).
 
-*   **Usage:** `/back`
-*   **Permission:** `necessities.command.back`
-*   **Default Level:** 0 (Everyone)
+`/back` uses the last position saved before a Necessities teleport. By default, dying also saves your location. Set `commands.teleportation.allowBackOnDeath` to `false` to stop recording death locations. A later teleport can replace the saved position.
 
-## TPA (Teleport Ask)
-Request to teleport to another player.
+## Teleport requests
 
-*   **Usage:** `/tpa <player>`
-*   **Permission:** `necessities.command.tpa`
-*   **Default Level:** 0 (Everyone)
+| Command | Result |
+| --- | --- |
+| `/tpa Alex` | Ask to travel to Alex. |
+| `/tpahere Alex` | Ask Alex to travel to you. |
+| `/tpaccept` or `/tpa` | Accept the first pending request. |
+| `/tpadeny` | Reject the first pending request. |
+| `/tpatoggle` | Turn incoming requests off or on. |
 
-## TPA Here
-Request another player to teleport to you.
+Use the player's exact account name. Requests expire after `tpaTimeout` seconds (default 60). The sender's `tpaCooldown` starts when requesting. Once accepted, the traveler must stand still for `tpaTeleportDelay` seconds. Both settings default to zero. Turning to look around is fine, but moving cancels a delayed trip.
 
-*   **Usage:** `/tpahere <player>`
-*   **Permission:** `necessities.command.tpahere`
-*   **Default Level:** 0 (Everyone)
+## Random teleport
 
-## TPA Responses
-Manage incoming requests.
+`/rtp` searches in your current dimension, between 200 and 5,000 blocks from **X 0, Z 0** by default. The server tries up to 15 locations, checking for room to stand and rejecting fluid, fire, magma blocks, cacti and air as ground.
 
-*   **/tpaccept**: Accept a pending request.
-    *   Permission: `necessities.command.tpaccept`
-*   **/tpadeny**: Deny a pending request.
-    *   Permission: `necessities.command.tpadeny`
-*   **/tpatoggle**: Toggle whether you can receive TPA requests.
-    *   Permission: `necessities.command.tpatoggle`
+Set `commands.rtp.minRadius` lower than `maxRadius`. A successful teleport starts a 60-second cooldown by default. `necessities.command.rtp.bypass_cooldown` skips this wait. If a search fails, check whether the configured area contains usable terrain.

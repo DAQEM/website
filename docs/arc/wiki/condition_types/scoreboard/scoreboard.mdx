@@ -1,45 +1,35 @@
 ---
 title: Scoreboard
-slug: scoreboard
+slug: /wiki/condition_types/scoreboard/scoreboard
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:scoreboard` condition type checks if a player's score in a specific objective is within a given range.
+`arc:scoreboard` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Checks the player’s score against an inclusive range. Create the named scoreboard objective first.
 
-<ConditionParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `objective` | String | Required |
+| `min` | [Number provider](/projects/arc/wiki/number-providers) | `−2147483648` |
+| `max` | [Number provider](/projects/arc/wiki/number-providers) | `2147483647` |
 
 ## Example
 
-The following example rewards a player with a diamond if they break a block while their `kills` score is between 10 and 20.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/reward_for_kill_milestone.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_break_block",
-    "conditions": [
-        {
-            "type": "arc:scoreboard",
-            "objective": "kills",
-            "min": 10,
-            "max": 20
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:item",
-            "item": { "id": "minecraft:diamond" }
-        }
-    ]
+  "type": "arc:scoreboard",
+  "objective": "kills",
+  "min": 10,
+  "max": 20
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

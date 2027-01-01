@@ -1,45 +1,25 @@
 ---
-title: Crop Fully Grown
+title: Crop fully grown
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:crop_fully_grown` condition type checks if a crop is fully grown.
+`arc:crop_fully_grown` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Checks whether the event block has reached its maximum age. Pair it with a crop filter to reward mature wheat but ignore other crops.
 
-<ConditionParameterTable />
+This condition takes no extra fields.
 
 ## Example
 
-The following example doubles the drops when a player harvests a fully grown wheat crop.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/double_wheat_drops.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_harvest_crop",
-    "conditions": [
-        {
-            "type": "arc:block",
-            "block": "minecraft:wheat"
-        },
-        {
-            "type": "arc:crop_fully_grown"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:block_drop_multiplier",
-            "multiplier": 2
-        }
-    ]
+  "type": "arc:crop_fully_grown"
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

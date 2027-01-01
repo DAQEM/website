@@ -1,0 +1,95 @@
+---
+title: "Book format"
+---
+
+Questlines reads both JSON (`.json`) and YAML (`.yaml`, `.yml`) files into the same model. Generate a JSON Schema for editor autocomplete with `/questlines export schema`, which writes `config/questlines/export/quest.schema.json`.
+
+## File sources and priority
+
+Sources merge in order from lowest to highest priority:
+
+1. **Mods and data packs** — `data/<namespace>/questlines/<path>.(json|yaml|yml)`
+2. **[Knot](/projects/knot) global packs** — `config/knot/global_packs/data/<namespace>/questlines/`
+3. **Config overrides** — `config/questlines/book/<namespace>/<path>.(json|yaml|yml)` (written by the [in-game editor](/projects/questlines/wiki/editor))
+
+Every file's ID is `<namespace>:<path>` without the extension. A higher-priority file with the same ID replaces the lower one, or can patch or disable it:
+
+- `disabled: true` removes the document from the merged book.
+- `patch: { ... }` deep-merges fields onto the lower layer (`null` removes a key).
+
+## Directory layout
+
+```text
+config/questlines/book/workshop/
+  book.yaml                     # book title, theme, categories, namespace defaults
+  lang/
+    en_us.json                  # server-synced translations (JSON or YAML)
+  reward_tables/
+    starter.yaml                # reward table workshop:starter
+  quarry/
+    _questline.yaml             # questline workshop:quarry
+    stone.yaml                  # quest workshop:quarry/stone
+    smelting.yaml               # quest workshop:quarry/smelting
+```
+
+Inside a data pack, place the exact same structure under `data/workshop/questlines/`. Quests placed directly at the namespace root belong to the implicit `<namespace>:main` questline.
+
+## `book.yaml`
+
+Configures book-wide metadata, allowed themes, sidebar categories and namespace quest defaults.
+
+```yaml title="book.yaml"
+title: Workshop Guide
+theme: questlines:parchment
+themes:
+  - questlines:parchment
+  - questlines:dark
+  - questlines:high_contrast
+categories:
+  - id: basics
+    title: Getting Started
+    order: 0
+    collapsed: false
+defaults:
+  shape: circle
+  scope: player
+  claim: manual
+```
+
+## `_questline.yaml`
+
+Configures the questline of its folder.
+
+| Key | Meaning |
+| --- | --- |
+| `title`, `description`, `icon` | Display metadata for the sidebar and header. |
+| `category`, `order` | Sidebar category ID and sort order. |
+| `focus` | Quest ID the canvas centers on when first opened. |
+| `defaults` | Default quest fields (`shape`, `size`, `scope`, `visibility`, `accept`, `claim`, `objectives_order`, `progress_before_unlock`, `hide_details_until_unlocked`) inherited by quests in this folder. |
+| `theme`, `background` | Per-questline theme ID or canvas background (`texture`, `mode`, `size`, `grid`). |
+| `decorations` | Canvas labels (`type: label` with `text`, `position`, `color`) and item icons (`type: item` with `item`, `position`). |
+
+## Quest fields
+
+| Group | Fields |
+| --- | --- |
+| **Text & look** | `title`, `subtitle`, `description`, `completion_text`, `icon`, `position` (`[x, y]` or `{x, y}`), `size`, `shape` (`circle`, `square`, `diamond`, `hexagon`), `waypoint` |
+| **Dependencies** | `requires` (quest ID, `@questline`, `quest#objective`, or object with `state`), `requirement_mode` (`all`, `any`, `at_least:N`), `requirement_state` (`completed`, `started`), `conditions` ([Arc conditions](/projects/arc/wiki/condition_types)), `exclusive_group` |
+| **Flow & scope** | `scope` (`player`, `team`, `server`), `accept` (`auto`, `manual`), `objectives_order` (`any`, `sequential`), `progress_before_unlock`, `optional`, `claim` (`manual`, `auto`, `auto_silent`) |
+| **Visibility** | `visibility` (`always`, `requirements_visible`, `unlocked`, `completed`, `never`), `hide_details_until_unlocked`, `reveal_after_objectives`, `placeholder` |
+| **Timing** | `repeat` (`none`, `daily`, `weekly`, duration such as `2h`, or `{schedule: "<cron>"}`), `max_completions`, `time_limit` (duration using `ms`, `s`, `m`, `h`, `d`, `w`), `available_from` / `available_until` (ISO date/time), `available` (`{schedule, for}`), `fail_on` (`death`, `logout`, or `{action, conditions}` Arc fail trigger) |
+| **Content & IDs** | `objectives`, `rewards`, `on_complete` (silent rewards run on completion; no `choice` rewards), `aliases` (old quest IDs so progress survives renames), `tags` |
+
+Cycles in `requires` block publishing in the editor. On load, Questlines reports the cycle and ignores the requirement on the alphabetically last quest in the loop so remaining quests still unlock.
+
+## Rich text and translations
+
+Plain string fields (`description`, `completion_text`, `title`) support a lightweight Markdown subset:
+
+- `**bold**`, `*italic*` or `_italic_`, `__underline__`, `~~strikethrough~~`, `` `code` ``
+- `[[quest]]` or `[[quest|label]]` — clickable link that opens that quest in the book
+- `{item:minecraft:diamond}` — item display name with item tooltip
+- `{key:key.questlines.open_book}` — player's current key binding
+- `---` on its own line splits long descriptions into pages
+
+Place book translations in `lang/<code>.json` or `lang/<code>.yaml` inside the pack or config namespace. Nested objects flatten with dots. Run `/questlines export lang` to generate all derived keys (such as `quest.<ns>.<path>.title` and `quest.<ns>.<path>.description`). The server sends book translations to clients via [Knot's server translation hook](/projects/knot/wiki/core-concepts/reloads), so server-only packs display localized text without a resource pack.

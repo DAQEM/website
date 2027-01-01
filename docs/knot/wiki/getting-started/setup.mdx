@@ -1,53 +1,52 @@
 ---
-title: Project Setup
-description: Initializing the Knot API in your mod.
+title: "Project setup"
+description: "Initialize a shared Knot API from Fabric and NeoForge."
 ---
 
-Once the dependencies are installed, you need to initialize Knot in your Common source set.
+Add the [Gradle dependencies](/projects/knot/wiki/gradle-setup) and use the same mod ID for your loader metadata and Knot instance. The examples below use `example`.
 
-### 1. Create the API Instance
+## Common code
 
-In your main mod class (Common), create a static instance of `Knot`. This object will be your gateway to all Knot features.
+```java
+import com.daqem.knot.Knot;
 
-```java title="MyMod.java"
-public class MyMod {
-    public static final String MOD_ID = "my_mod";
-
-    // Create the API instance
+public final class Example {
+    public static final String MOD_ID = "example";
     public static final Knot API = new Knot(MOD_ID);
 
     public static void init() {
-        // Initialize your registries, networking, etc. here
-        MyRegistries.init();
-        MyNetworking.init();
+        API.info("Loading {}", API.getId("token"));
     }
 }
 ```
 
-### 2. Platform Entrypoints
+`API.getId("token")` produces `example:token`. `API.translatable("tab.tokens")` looks up `example.tab.tokens`. The rest of the guides use `Example.API` or a static import of `API`.
 
-You must call your `init()` method from the platform-specific loaders.
+## Fabric
 
-**Fabric (`MyModFabric.java`):**
+Point the `main` entry in `fabric.mod.json` at this initializer. Add `"knot": ">=23.6.1"` to `depends` when using this release's full feature set.
+
 ```java
-public class MyModFabric implements ModInitializer {
-    @Override
-    public void onInitialize() {
-        MyMod.init();
+public final class ExampleFabric implements net.fabricmc.api.ModInitializer {
+    @Override public void onInitialize() {
+        Example.init();
     }
 }
 ```
 
-**NeoForge (`MyModNeoForge.java`):**
+## NeoForge
+
+Add a required dependency on `knot` in `META-INF/neoforge.mods.toml`, with `versionRange="[23.6.1,)"`. Call the shared code from the mod constructor.
+
 ```java
-@Mod(MyMod.MOD_ID)
-public class MyModNeoForge {
-    public MyModNeoForge() {
-        MyMod.init();
+@net.neoforged.fml.common.Mod(Example.MOD_ID)
+public final class ExampleNeoForge {
+    public ExampleNeoForge() {
+        Example.init();
     }
 }
 ```
 
-:::info
-Knot automatically detects the platform it is running on. You do not need to pass platform information to the `Knot` constructor.
-:::
+Start each loader and look for `Loading example:token` once per process. Test a dedicated server too. Put key mappings, screens and renderers in a [client entry point](/projects/knot/wiki/core-concepts/platform-client).
+
+Next, [register the token](/projects/knot/wiki/core-concepts/registration).

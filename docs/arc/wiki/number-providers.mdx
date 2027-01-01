@@ -1,0 +1,150 @@
+---
+title: Number providers
+---
+
+In a field marked **Number provider**, supply a number for a fixed value or an object for a value calculated at the moment the rule runs. A field marked **Number** only accepts a literal.
+
+## Scale a reward
+
+Use this [item reward](./reward_types/items/item.mdx) in a [block break action](./action_types/blocks/on_break_block.mdx). It gives one nugget plus the level of Fortune on the main-hand tool, capped at four nuggets.
+
+```json
+{
+  "type": "arc:item",
+  "item": "minecraft:gold_nugget",
+  "amount": {
+    "type": "arc:calculate",
+    "base": 1,
+    "modifiers": [
+      {
+        "operator": "add",
+        "value": {
+          "type": "arc:enchantment_level",
+          "target": "main_hand",
+          "enchantment": "minecraft:fortune"
+        }
+      },
+      {"operator": "min", "value": 4}
+    ]
+  }
+}
+```
+
+## Provider reference
+
+Use the following objects wherever a number provider is accepted. Check [target names](./json_formats/index.mdx#targets) and the [event data](./action_data/index.mdx) before relying on an event stack or entity.
+
+### `arc:constant`
+
+Use a numeric `value`. A bare number such as `3` is shorthand for the same provider.
+
+```json
+{"type": "arc:constant", "value": 3}
+```
+
+### `arc:random`
+
+Draw a decimal from `min` (default 0, inclusive) to `max` (default 1, exclusive for distinct bounds). Both bounds accept providers. Arc swaps reversed bounds.
+
+```json
+{"type": "arc:random", "min": 1, "max": 4}
+```
+
+### `arc:calculate`
+
+Start at `base`, then apply each entry of the optional `modifiers` list in order. Each entry takes an `operator` and a numeric provider in `value`. Available operators are `add`, `subtract`, `multiply`, `divide`, `modulo`, `power`, `min` and `max`. Division or modulo by zero returns zero.
+
+```json
+{"type": "arc:calculate", "base": 3, "modifiers": [{"operator": "multiply", "value": 2}]}
+```
+
+### `arc:action_data`
+
+Read the [event key](./action_data/index.mdx) in `data`. Numeric values pass through. Booleans map to 1 or 0. Other or missing values return zero.
+
+```json
+{"type": "arc:action_data", "data": "arc:damage_amount"}
+```
+
+### `arc:entity_data`
+
+Read an [entity property](#entity-properties) by `property` ID. The default `target` is `player`. Choose `entity` for the event entity. Numbers and booleans are usable in calculations.
+
+```json
+{"type": "arc:entity_data", "target": "entity", "property": "arc:health"}
+```
+
+### `arc:item_data`
+
+Read `durability`, `max_durability`, `count` or `max_stack_size` from the chosen item. Supply `property`. The item `target` defaults to `action`.
+
+```json
+{"type": "arc:item_data", "property": "count"}
+```
+
+### `arc:block_data`
+
+Read the event block’s `property`. Choose `hardness` (default), `explosion_resistance`, `friction` or `light_emission`.
+
+```json
+{"type": "arc:block_data", "property": "hardness"}
+```
+
+### `arc:position_data`
+
+Read `x`, `y` (default), `z`, `light_level` (block emission), `time_of_day` or `moon_phase` as `property`. The position `target` defaults to `player`.
+
+```json
+{"type": "arc:position_data", "target": "block", "property": "y"}
+```
+
+### `arc:distance_provider`
+
+Measure blocks between the `from` and `to` positions (defaults `player` and `entity`). Use `ignore_y: true` for horizontal distance. For cumulative travel see [Distance](./condition_types/movement/distance.mdx).
+
+```json
+{"type": "arc:distance_provider", "ignore_y": true}
+```
+
+### `arc:attribute`
+
+Read a living entity’s `attribute` by ID. The `target` defaults to `player`.
+
+```json
+{"type": "arc:attribute", "attribute": "minecraft:max_health"}
+```
+
+### `arc:effect_data`
+
+Read an active `effect` by ID on the selected living entity (`target` defaults to `player`). Choose `amplifier` (default) or `duration` for `property`. A missing effect returns zero, as does a level I amplifier.
+
+```json
+{"type": "arc:effect_data", "effect": "minecraft:speed", "property": "duration"}
+```
+
+### `arc:enchantment_level`
+
+Read the level of `enchantment` on an item. The `target` defaults to `action`. A missing enchantment gives zero.
+
+```json
+{"type": "arc:enchantment_level", "enchantment": "minecraft:fortune", "target": "main_hand"}
+```
+
+### `arc:scoreboard`
+
+Read the named `objective` on the selected score holder (`target` defaults to `player`). A missing objective gives zero.
+
+```json
+{"type": "arc:scoreboard", "objective": "streak"}
+```
+
+## Entity properties
+
+Use these IDs with the `arc:entity_data` provider or the [entity data condition](./condition_types/entities/entity_data.mdx). The condition accepts strings, including properties like `arc:pose`. The numeric provider returns zero for strings or unavailable properties. Select a target that actually supports the value.
+
+- **Any entity** — `arc:is_on_fire`, `arc:is_crouching`, `arc:is_sprinting`, `arc:is_swimming`, `arc:is_glowing`, `arc:is_invisible`, `arc:is_on_ground`, `arc:is_in_water`, `arc:is_in_lava`, `arc:is_in_rain`, `arc:air_supply`, `arc:fall_distance`, `arc:ticks_frozen`, `arc:has_no_gravity`, `arc:is_silent`, `arc:pose`.
+- **Living entities** — `arc:health`, `arc:max_health`, `arc:absorption_amount`, `arc:is_baby`, `arc:is_using_item`, `arc:is_blocking`, `arc:is_sleeping`, `arc:arrow_count`, `arc:stinger_count`, `arc:main_arm`, `arc:is_fall_flying`.
+- **Players** — `arc:score`, `arc:experience_level`, `arc:total_experience`, `arc:experience_progress`, `arc:is_creative`, `arc:is_spectator`, `arc:food_level`, `arc:saturation_level`.
+- **Mobs** — `arc:has_no_ai`, `arc:is_left_handed`, `arc:is_aggressive`, `arc:can_pickup_loot`, `arc:is_leashed`, `arc:has_target`.
+- **Animals and tameable mobs** — `arc:in_love_time`, `arc:is_tame`, `arc:is_sitting`, `arc:is_ordered_to_sit`, `arc:has_owner`.
+- **Villagers and spellcasters** — `arc:villager_unhappy_counter`, `arc:is_trading`, `arc:villager_profession`, `arc:is_casting_spell`, `arc:current_spell`.

@@ -1,46 +1,36 @@
 ---
-title: Item Durability
+title: Item durability
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:item_durability` condition type checks the durability of the item involved in the action.
+`arc:item_durability` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Compares remaining durability on a damageable stack. With `is_percentage` enabled, a new tool has 100. Use a hand target if the event supplies no item.
 
-<ConditionParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `durability` | [Number provider](/projects/arc/wiki/number-providers) | `0.0` |
+| `comparison` | [Comparison](/projects/arc/wiki/json_formats#comparisons) | `==` |
+| `is_percentage` | Boolean | `false` |
+| `target` | [Item target](/projects/arc/wiki/json_formats#targets) | `action` |
 
 ## Example
 
-The following example prevents using an item if it has less than 10 durability.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/prevent_break.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_use_item",
-    "conditions": [
-        {
-            "type": "arc:item_durability",
-            "durability": 10,
-            "comparison": "<"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:cancel_action"
-        },
-        {
-            "type": "arc:command",
-            "command": "tellraw %player% {\"text\":\"Item is too damaged!\",\"color\":\"red\"}"
-        }
-    ]
+  "type": "arc:item_durability",
+  "target": "main_hand",
+  "durability": 10,
+  "is_percentage": true,
+  "comparison": "<"
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

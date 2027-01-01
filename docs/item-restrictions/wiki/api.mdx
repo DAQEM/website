@@ -1,0 +1,22 @@
+---
+title: "Developer API"
+---
+
+Use [Gradle setup](/projects/item-restrictions/wiki/gradle-setup) and import the common types from `com.daqem.itemrestrictions.data`. Given a player, stack and full [action context](/projects/arc/wiki/action_data), distinguish event enforcement from a tooltip preview.
+
+```java
+var manager = ItemRestrictionManager.getInstance();
+boolean blocked = manager.evaluate(data).isRestricted(RestrictionType.CRAFT);
+var requirements = manager.getRequirements(player, stack);
+var links = manager.getUnlocks(player, stack);
+```
+
+`getCandidates(stack)` is an index lookup. `getApplicableRestrictions(data)` evaluates the conditions. A preview has only player, world and stack information. A contextual requirement may need more data. The server still enforces rules withheld from clients.
+
+## Add an unlock link
+
+Register a condition with `RestrictionUnlocks.register` during common initialization. Supply a visibility predicate and a resolver returning an optional `UnlockReference`. Resolve a link only when satisfying that reference would actually lift the restriction. Denying visibility hides the whole rule from the presentation queries, including checks nested in a group.
+
+Use `getRestrictionsUnlockedBy(player, kind, id)` to populate an unlock list. When visibility changes, call `syncTo(serverPlayer)` on the server thread. Join and reload already trigger synchronization.
+
+Register `RestrictionTooltips.registerOpener` and `registerExtension` from the client entry point only. Key the opener by the reference kind, such as `questlines:quest`. Keep render-time callbacks inexpensive. See the [integration examples](https://github.com/DAQEM/ItemRestrictions/blob/26.4/INTEGRATION.md).

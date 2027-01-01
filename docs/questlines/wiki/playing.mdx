@@ -1,0 +1,44 @@
+---
+title: "Using the quest book"
+---
+
+Press **K** to open the quest book. You can also use the **Quests** button on the pause menu, right-click a **Quest Book** item (`questlines:quest_book`), right-click a [Quest Board](/projects/questlines/wiki/world-blocks), or run `/questlines open`.
+
+## Navigate quests
+
+- **Home page** — press **H** to view recently progressed quests, newly unlocked quests, unclaimed rewards and recommended next steps.
+
+![Questlines What's next dashboard showing ready-to-claim and in-progress quests](/img/screenshots/questlines/whats_next_home.png)
+- **Sidebar** — browse categories and questlines. Badges highlight questlines with new quests or unclaimed rewards.
+- **Graph canvas** — drag to pan, scroll to zoom at the cursor, press **F** to fit the questline to the screen, **M** to toggle the minimap and **N** to jump to the next available quest.
+- **List view** — press **L** to switch between the graph canvas and a grouped quest log.
+- **Search and filter** — press **/** to search quests by text or filter by state, tag or reward.
+- **History** — press **Alt+Left** and **Alt+Right** to move back and forward after clicking requirement chips or quest links.
+- **Keyboard navigation** — use the arrow keys to step across edges and **Enter** to open the selected quest.
+
+## Quest states
+
+| State | Meaning |
+| --- | --- |
+| **Locked** | Requirements or conditions are not met yet. Hover the node to see what is missing. |
+| **Available** | Unlocked and waiting to be accepted (for quests with `accept: manual`). |
+| **Active** | Tracking objectives automatically. |
+| **Completed** | All required objectives are done and rewards are ready to claim. |
+| **Claimed** | Rewards have been collected. |
+| **Excluded** | Locked out because another quest in the same `exclusive_group` was chosen. |
+| **Failed** / **Expired** | Failed a `fail_on` rule, missed a `time_limit`, or left its availability window. |
+
+## Objectives, rewards and the inbox
+
+Click any quest node to open its detail panel beside the canvas.
+
+![Questlines quest detail panel showing objectives, progress bars, choice rewards and minimap](/img/screenshots/questlines/quest_detail_panel.png)
+
+- **Objectives** show a live progress bar. Click an item icon (or press **R**) to open it in JEI or REI. For `submit_item` or `submit_xp` objectives, click the hand-in button in the detail panel or feed items into a [Submission Station](/projects/questlines/wiki/world-blocks).
+- **Rewards** can be claimed individually, with **Claim All**, or automatically when `claim: auto` is set. For `choice` rewards, select one option before claiming.
+- **Reward Inbox** stores any item rewards that do not fit in your inventory, as well as rewards earned while you were offline for a team or server quest. Open the inbox button in the book header whenever its badge shows waiting items.
+- **Share** a quest to chat from the detail panel or with `/questlines share <quest>`. Other players can click the chat link to open that quest directly.
+
+## Tracker HUD
+
+Pin any quest from its detail panel to follow its objectives on screen. With `hud.auto_track` enabled, recently progressed quests appear automatically while space is free. Run `/questlines hud` to drag, snap, resize or change the opacity of the tracker, or adjust [client settings](/projects/questlines/wiki/configuration).

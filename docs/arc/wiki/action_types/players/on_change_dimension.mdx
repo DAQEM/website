@@ -1,52 +1,52 @@
 ---
-title: Change Dimension
+title: Change dimension
 ---
 
-import ActionDataTable from "@site/src/components/wiki/arc/actions/action-data-table";
-import CompatibleConditionTypes from "@site/src/components/wiki/arc/actions/condition-type-list";
-import CompatibleRewardTypes from "@site/src/components/wiki/arc/actions/reward-type-list";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:on_change_dimension` action type is triggered when a player travels between dimensions.
+`arc:on_change_dimension` · [Action types](/projects/arc/wiki/action_types)
 
-## Action Data
+Fires on a dimension transfer and exposes both dimension keys to integrations. The example grants 30 seconds of fire resistance on arrival in the Nether.
 
-When this action is triggered, the following [action data](/docs/arc/wiki/action_data/index.mdx) is made available:
+## Example action
 
-<ActionDataTable />
-
-## Example
-
-The following example gives the player fire resistance when entering the Nether.
-
-```json title="data/my_datapack/arc/nether_protection.json"
+```json title="data/example/arc/on_change_dimension.json"
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_change_dimension",
-    "conditions": [
-        {
-            "type": "arc:dimension",
-            "dimension": "minecraft:the_nether"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:effect",
-            "effect": {
-                "id": "minecraft:fire_resistance",
-                "duration": 600
-            }
-        }
-    ]
+  "holder": {
+    "type": "arc:player",
+    "id": "arc:player"
+  },
+  "type": "arc:on_change_dimension",
+  "conditions": [
+    {
+      "type": "arc:dimension",
+      "dimension": "minecraft:the_nether"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "arc:effect",
+      "effect": {
+        "id": "minecraft:fire_resistance",
+        "duration": 600
+      }
+    }
+  ]
 }
 ```
 
-## Compatible Condition Types
+[Install and test this action](/projects/arc/wiki/actions) · [Dimension condition](/projects/arc/wiki/condition_types/world/dimension) · [Effect reward](/projects/arc/wiki/reward_types/effects/effect)
 
-<CompatibleConditionTypes />
+## Event data
 
-## Compatible Reward Types
+These [action data](/projects/arc/wiki/action_data) keys accompany the player when the event fires.
 
-<CompatibleRewardTypes />
+| Key | Value |
+| --- | --- |
+| `arc:from_dimension` | Dimension key before transfer. |
+| `arc:to_dimension` | Dimension key after transfer. |
+| `arc:world` | Level in which the event occurs. |
+
+## Related conditions and rewards
+
+<CompatibleTypes />

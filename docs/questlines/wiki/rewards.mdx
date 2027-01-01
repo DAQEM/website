@@ -1,0 +1,81 @@
+---
+title: "Rewards and reward tables"
+---
+
+Every entry in a quest's `rewards` or `on_complete` array accepts `title`, `icon`, `reward_scope` and (when using `top`) `top`. Items that do not fit in a player's inventory are placed in the **Reward Inbox** while `rewards.use_reward_inbox` is enabled.
+
+## Built-in reward types
+
+| Type | Key fields | Effect |
+| --- | --- | --- |
+| `item` | `item`, optional `count` | Gives the item stack (supports item components). |
+| `xp` | `amount`, optional `levels` (bool) | Grants XP points or levels. |
+| `effect` | `effect`, `duration` (seconds, default `30`, or `-1` for infinite), `level` (`1`–`256`), `show_particles` | Applies a status effect. |
+| `command` | `command` | Runs a server command. |
+| `advancement` | `advancement`, optional `criterion` | Grants an advancement or a single criterion. |
+| `toast` | `header`, `message` | Displays a custom client toast notification. |
+| `quest_unlock` | `quest`, optional `complete` (bool) | Unlocks (or completes) another quest. |
+| `stage` | `stage`, optional `remove` (bool), `scope` (`player`, `team`, `server`) | Grants or removes a [stage](/projects/questlines/wiki/teams-and-stages). |
+| `loot_table` | `loot_table`, optional `rolls` | Rolls a vanilla or modded Minecraft loot table. |
+| `table` | `table`, optional `hide_preview` | Grants every entry in a named reward table. |
+| `random` | `table` or inline `rewards`, optional `rolls`, `hide_preview` | Rolls weighted entries from a table or inline list. |
+| `choice` | `table` or inline `rewards` (`options`) | Lets the player pick one reward when claiming (not allowed in `on_complete` or nested inside tables). |
+| `crate` | `table`, optional `count` | Gives a **Reward Crate** item (`questlines:reward_crate`) bound to the table. If `reward_crates.enabled` is `false`, rolls the table immediately instead. |
+| `custom` | optional `id`, `data` | Fires `QuestlinesEvents.CUSTOM_REWARD` for mods to handle. |
+| `arc` | `reward` (or any namespaced [Arc reward](/projects/arc/wiki/reward_types) directly) | Executes any Arc reward, including [Jobs+ XP and coin rewards](/projects/jobsplus/wiki/integrations). |
+
+### Using Arc and Jobs+ rewards directly
+
+Any namespaced reward type registered in [Arc Lib](/projects/arc/wiki/reward_types) can be placed directly in `rewards` without wrapping it in `type: arc`:
+
+```yaml
+rewards:
+  - type: jobsplus:job_exp
+    job: jobsplus:miner
+    min: 50
+    max: 50
+```
+
+## Reward scopes
+
+For `scope: team` and `scope: server` quests, `reward_scope` controls who receives each reward:
+
+| `reward_scope` | Who receives it |
+| --- | --- |
+| `member` (default) | Every member who claims the quest. |
+| `contributors` | Only members who contributed progress during that round. |
+| `once` | The first member to claim; granted once per round. |
+| `top` (with `top: N`) | The `N` players who contributed the most progress during that round. |
+
+## Reward tables and mob crate drops
+
+Define reusable weighted tables under `reward_tables/<name>.yaml` (or `.json`). Table IDs omit the `reward_tables/` prefix (for example `workshop:starter`).
+
+```yaml title="data/workshop/questlines/reward_tables/starter.yaml"
+title: Starter Supplies
+icon: minecraft:chest
+hide_preview: false
+crate:
+  name: Starter Crate
+  color: "#E09F3E"
+  glow: true
+crate_drops:
+  chance: 0.02
+  only:
+    - "#minecraft:undead"
+rewards:
+  - weight: 3
+    reward:
+      type: item
+      item: minecraft:iron_ingot
+      count: 4
+  - weight: 1
+    reward:
+      type: item
+      item: minecraft:diamond
+      count: 1
+```
+
+When `crate_drops` is present and `reward_crates.mob_drops` is `true`, killed mobs matching `only` (default: all mobs) and not matching `exclude` (default: `#questlines:no_reward_crates`) can drop the table's Reward Crate.
+
+![Opening a Questlines Reward Crate with its spinning reward reel](/img/screenshots/questlines/reward_crate.png)

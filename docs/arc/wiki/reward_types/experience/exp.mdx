@@ -1,37 +1,32 @@
 ---
-title: Experience
+title: Experience points
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/rewards/action-type-list";
-import RewardParameterTable from "@site/src/components/wiki/arc/rewards/reward-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:exp` reward type gives the player a specified range of experience points.
+`arc:exp` · [Reward types](/projects/arc/wiki/reward_types)
 
-## Parameters
+Gives a random whole number of experience points between the rounded bounds, inclusive. Use equal bounds for a fixed amount. For Jobs+ progression, use [job experience](/projects/arc/wiki/action_holders) instead.
 
-<RewardParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `min` | [Number provider](/projects/arc/wiki/number-providers) | `0` |
+| `max` | [Number provider](/projects/arc/wiki/number-providers) | `0` |
 
 ## Example
 
-The following example will give the player between 10 and 20 experience points every time they craft an item.
+Use this object in the `rewards` array of [an action](/projects/arc/wiki/actions). See [common reward fields](/projects/arc/wiki/reward_types) for `chance` and `priority`.
 
-```json title="data/my_datapack/arc/xp_for_crafting.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_craft_item",
-    "rewards": [
-        {
-            "type": "arc:exp",
-            "min": 10,
-            "max": 20
-        }
-    ]
+  "type": "arc:exp",
+  "min": 3,
+  "max": 5
 }
-
-## Compatible Action Types
-
-<CompatibleActionTypes />
 ```
+
+## Related actions
+
+<CompatibleTypes />

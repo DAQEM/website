@@ -2,42 +2,49 @@
 title: Jump
 ---
 
-import ActionDataTable from "@site/src/components/wiki/arc/actions/action-data-table";
-import CompatibleConditionTypes from "@site/src/components/wiki/arc/actions/condition-type-list";
-import CompatibleRewardTypes from "@site/src/components/wiki/arc/actions/reward-type-list";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:on_jump` action type is triggered when a player jumps.
+`arc:on_jump` · [Action types](/projects/arc/wiki/action_types)
 
-## Action Data
+Fires when a player jumps. The event supplies a position, so the example plays a sound at the player for a jump while wearing leather boots.
 
-When this action is triggered, the following [action data](/docs/arc/wiki/action_data/index.mdx) is made available:
+## Example action
 
-<ActionDataTable />
-
-## Example
-
-The following example gives the player a feather every time they jump.
-
-```json title="data/my_datapack/arc/feather_jump.json"
+```json title="data/example/arc/on_jump.json"
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_jump",
-    "rewards": [
-        {
-            "type": "arc:item",
-            "item": { "id": "minecraft:feather" }
-        }
-    ]
+  "holder": {
+    "type": "arc:player",
+    "id": "arc:player"
+  },
+  "type": "arc:on_jump",
+  "conditions": [
+    {
+      "type": "arc:item_equipped",
+      "item": "minecraft:leather_boots",
+      "check_components": "none"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "arc:play_sound",
+      "sound": "minecraft:entity.chicken.egg",
+      "volume": 0.25
+    }
+  ]
 }
 ```
 
-## Compatible Condition Types
+[Install and test this action](/projects/arc/wiki/actions) · [Item equipped condition](/projects/arc/wiki/condition_types/items/item_equipped) · [Play sound reward](/projects/arc/wiki/reward_types/world/play_sound)
 
-<CompatibleConditionTypes />
+## Event data
 
-## Compatible Reward Types
+These [action data](/projects/arc/wiki/action_data) keys accompany the player when the event fires.
 
-<CompatibleRewardTypes />
+| Key | Value |
+| --- | --- |
+| `arc:block_position` | Block coordinates of the event, sometimes the player or entity position. |
+| `arc:world` | Level in which the event occurs. |
+
+## Related conditions and rewards
+
+<CompatibleTypes />

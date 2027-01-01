@@ -1,50 +1,54 @@
 ---
-title: Strip Log
+title: Strip log
 ---
 
-import ActionDataTable from "@site/src/components/wiki/arc/actions/action-data-table";
-import CompatibleConditionTypes from "@site/src/components/wiki/arc/actions/condition-type-list";
-import CompatibleRewardTypes from "@site/src/components/wiki/arc/actions/reward-type-list";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:on_strip_log` action type is triggered when a player strips a log or wood block using an axe.
+`arc:on_strip_log` · [Action types](/projects/arc/wiki/action_types)
 
-## Action Data
+Fires when the player strips a log. The item stack represents the tool. This example gives one stick for using an iron axe.
 
-When this action is triggered, the following [action data](/docs/arc/wiki/action_data/index.mdx) is made available to be used by conditions and rewards:
+## Example action
 
-<ActionDataTable />
-
-## Example
-
-The following example will give the player an oak log every time they strip a log or wood block.
-
-```json title="data/my_datapack/arc/loot_on_strip_log.json"
+```json title="data/example/arc/on_strip_log.json"
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_strip_log",
-    "conditions": [],
-    "rewards": [
-        {
-            "type": "arc:item",
-            "item": {
-                "id": "minecraft:oak_log"
-            }
-        }
-    ]
+  "holder": {
+    "type": "arc:player",
+    "id": "arc:player"
+  },
+  "type": "arc:on_strip_log",
+  "conditions": [
+    {
+      "type": "arc:item",
+      "item": "minecraft:iron_axe",
+      "check_components": "none"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "arc:item",
+      "item": "minecraft:stick",
+      "amount": 1
+    }
+  ]
 }
 ```
 
-## Compatible Condition Types
+[Install and test this action](/projects/arc/wiki/actions) · [Item condition](/projects/arc/wiki/condition_types/items/item) · [Item reward](/projects/arc/wiki/reward_types/items/item)
 
-The following condition types can be used with this action type:
+## Event data
 
-<CompatibleConditionTypes />
+These [action data](/projects/arc/wiki/action_data) keys accompany the player when the event fires.
 
-## Compatible Reward Types
+| Key | Value |
+| --- | --- |
+| `arc:block_state` | Block and its properties. On a walk event this is the block under the player. |
+| `arc:block_position` | Block coordinates of the event, sometimes the player or entity position. |
+| `arc:world` | Level in which the event occurs. |
+| `arc:item_stack` | Stack with its count and components. |
+| `arc:item` | Item type without stack count or components. |
+| `arc:hand` | Hand used for the interaction. |
 
-The following reward types can be used with this action type:
+## Related conditions and rewards
 
-<CompatibleRewardTypes />
+<CompatibleTypes />

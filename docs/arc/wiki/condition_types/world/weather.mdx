@@ -2,44 +2,29 @@
 title: Weather
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:weather` condition type checks the current weather in the world.
+`arc:weather` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Tests the weather in the player’s level. A thunderstorm can also satisfy `rain`. Choose `thunder` to require a storm.
 
-<ConditionParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `weather` | `clear`, `rain`, `thunder` | Required |
 
 ## Example
 
-The following example gives speed when it is thundering.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/thunder_speed.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_walk",
-    "conditions": [
-        {
-            "type": "arc:weather",
-            "weather": "THUNDER"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:effect",
-            "effect": {
-                "id": "minecraft:speed",
-                "duration": 40
-            }
-        }
-    ]
+  "type": "arc:weather",
+  "weather": "thunder"
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

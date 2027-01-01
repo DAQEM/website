@@ -1,44 +1,30 @@
 ---
-title: Attack Speed Multiplier
+title: Attack speed multiplier
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/rewards/action-type-list";
-import RewardParameterTable from "@site/src/components/wiki/arc/rewards/reward-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:attack_speed_multiplier` reward type modifies the player's attack speed.
+`arc:attack_speed_multiplier` · [Reward types](/projects/arc/wiki/reward_types)
 
-## Parameters
+Changes the attack cooldown calculation. A factor of two halves the interval. Use a positive literal number here.
 
-<RewardParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `multiplier` | Number | Required |
 
 ## Example
 
-The following example will double the player's attack speed when they are holding a wooden sword.
+Use this object in the `rewards` array of [an action](/projects/arc/wiki/actions). See [common reward fields](/projects/arc/wiki/reward_types) for `chance` and `priority`.
 
-```json title="data/my_datapack/arc/fast_wood_sword.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_get_attack_speed",
-    "conditions": [
-        {
-            "type": "arc:item_in_hand",
-            "item": {
-                "id": "minecraft:wooden_sword"
-            }
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:attack_speed_multiplier",
-            "multiplier": 2.0
-        }
-    ]
+  "type": "arc:attack_speed_multiplier",
+  "multiplier": 1.5
 }
-
-## Compatible Action Types
-
-<CompatibleActionTypes />
 ```
+
+## Related actions
+
+<CompatibleTypes />

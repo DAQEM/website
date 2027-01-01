@@ -2,48 +2,49 @@
 title: Crouch
 ---
 
-import ActionDataTable from "@site/src/components/wiki/arc/actions/action-data-table";
-import CompatibleConditionTypes from "@site/src/components/wiki/arc/actions/condition-type-list";
-import CompatibleRewardTypes from "@site/src/components/wiki/arc/actions/reward-type-list";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:on_crouch` action type is triggered when a player crouches (sneaks).
+`arc:on_crouch` · [Action types](/projects/arc/wiki/action_types)
 
-## Action Data
+Runs as the game records distance while crouching. Use the distance condition to space rewards out. The example gives one XP point each time the counter crosses another 100-block interval.
 
-When this action is triggered, the following [action data](/docs/arc/wiki/action_data/index.mdx) is made available to be used by conditions and rewards:
+## Example action
 
-<ActionDataTable />
-
-## Example
-
-The following example will give the player a Slowness II effect for 10 seconds as long as they are crouching.
-
-```json title="data/my_datapack/arc/swift_sneak_on_crouch.json"
+```json title="data/example/arc/on_crouch.json"
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_crouch",
-    "rewards": [
-        {
-            "type": "arc:effect",
-            "effect": "minecraft:slowness",
-            "duration": 200,
-            "amplifier": 1
-        }
-    ]
+  "holder": {
+    "type": "arc:player",
+    "id": "arc:player"
+  },
+  "type": "arc:on_crouch",
+  "conditions": [
+    {
+      "type": "arc:distance",
+      "distance_in_blocks": 100
+    }
+  ],
+  "rewards": [
+    {
+      "type": "arc:exp",
+      "min": 1,
+      "max": 1
+    }
+  ]
 }
 ```
 
-## Compatible Condition Types
+[Install and test this action](/projects/arc/wiki/actions) · [Distance condition](/projects/arc/wiki/condition_types/movement/distance) · [Experience points reward](/projects/arc/wiki/reward_types/experience/exp)
 
-The following condition types can be used with this action type:
+## Event data
 
-<CompatibleConditionTypes />
+These [action data](/projects/arc/wiki/action_data) keys accompany the player when the event fires.
 
-## Compatible Reward Types
+| Key | Value |
+| --- | --- |
+| `arc:distance_in_cm` | Cumulative distance for the movement type in centimetres. |
+| `arc:world` | Level in which the event occurs. |
+| `arc:block_position` | Block coordinates of the event, sometimes the player or entity position. |
 
-The following reward types can be used with this action type:
+## Related conditions and rewards
 
-<CompatibleRewardTypes />
+<CompatibleTypes />

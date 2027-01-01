@@ -1,49 +1,51 @@
 ---
-title: Block With Shield
+title: Block with shield
 ---
 
-import ActionDataTable from "@site/src/components/wiki/arc/actions/action-data-table";
-import CompatibleConditionTypes from "@site/src/components/wiki/arc/actions/condition-type-list";
-import CompatibleRewardTypes from "@site/src/components/wiki/arc/actions/reward-type-list";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:on_block_with_shield` action type is triggered when a player successfully blocks damage using a shield.
+`arc:on_block_with_shield` · [Action types](/projects/arc/wiki/action_types)
 
-## Action Data
+Fires when a shield blocks a hit. The damage source supplies the attacking entity when one exists. The example pushes a zombie back after a block.
 
-When this action is triggered, the following [action data](/docs/arc/wiki/action_data/index.mdx) is made available:
+## Example action
 
-<ActionDataTable />
-
-## Example
-
-The following example pushes the attacker away when blocking a zombie.
-
-```json title="data/my_datapack/arc/shield_knockback.json"
+```json title="data/example/arc/on_block_with_shield.json"
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_block_with_shield",
-    "conditions": [
-        {
-            "type": "arc:entity_type",
-            "entity_type": "minecraft:zombie"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:push_entity",
-            "force": 2.0
-        }
-    ]
+  "holder": {
+    "type": "arc:player",
+    "id": "arc:player"
+  },
+  "type": "arc:on_block_with_shield",
+  "conditions": [
+    {
+      "type": "arc:entity_type",
+      "entity_type": "minecraft:zombie"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "arc:push_entity",
+      "force": 1.5
+    }
+  ]
 }
 ```
 
-## Compatible Condition Types
+[Install and test this action](/projects/arc/wiki/actions) · [Entity type condition](/projects/arc/wiki/condition_types/entities/entity_type) · [Push entity reward](/projects/arc/wiki/reward_types/entities/push_entity)
 
-<CompatibleConditionTypes />
+## Event data
 
-## Compatible Reward Types
+These [action data](/projects/arc/wiki/action_data) keys accompany the player when the event fires.
 
-<CompatibleRewardTypes />
+| Key | Value |
+| --- | --- |
+| `arc:damage_source` | Cause of damage, including any direct entity or attacker. |
+| `arc:damage_amount` | Damage value before Arc’s modifier, including durability damage for items. |
+| `arc:entity` | The event target, attacker, projectile or other involved entity, when available. |
+| `arc:block_position` | Block coordinates of the event, sometimes the player or entity position. |
+| `arc:world` | Level in which the event occurs. |
+
+## Related conditions and rewards
+
+<CompatibleTypes />

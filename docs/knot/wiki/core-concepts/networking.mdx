@@ -1,73 +1,48 @@
 ---
-title: Networking
-description: Sending packets between Client and Server.
+title: "Networking"
+description: "Register play payloads, handle optional peers and send larger snapshots."
 ---
 
-Knot utilizes modern Minecraft `record` packets and `StreamCodec`s.
-
-### Defining a Packet
-
-Packets must implement `CustomPacketPayload`.
+Give each payload a unique ID and a deterministic codec. This clientbound example sends a short piece of text. It uses the [shared API](/projects/knot/wiki/getting-started/setup).
 
 ```java
-public record MyPacket(String message, int number) implements CustomPacketPayload {
+public record Notice(String text) implements CustomPacketPayload {
+    public static final Type<Notice> TYPE = new Type<>(Example.API.getId("notice"));
+    public static final StreamCodec<RegistryFriendlyByteBuf, Notice> CODEC =
+            StreamCodec.composite(ByteBufCodecs.stringUtf8(256), Notice::text, Notice::new);
 
-    public static final Type<MyPacket> TYPE = new Type<>(MyMod.API.getId("my_packet"));
-
-    // Codec defines how to write/read the data
-    public static final StreamCodec<RegistryFriendlyByteBuf, MyPacket> CODEC = StreamCodec.composite(
-        ByteBufCodecs.STRING_UTF8, MyPacket::message,
-        ByteBufCodecs.INT, MyPacket::number,
-        MyPacket::new
-    );
-
-    @Override
-    public Type<? extends CustomPacketPayload> type() {
+    @Override public Type<? extends CustomPacketPayload> type() {
         return TYPE;
     }
 }
 ```
 
-### Handling Packets
+## Register both ends
 
-Create a handler method.
+During common initialization, supply the handler lazily. Keeping client-specific code in the handler class lets the dedicated server register the payload type.
 
-**Clientbound:**
 ```java
-public static void handleClient(MyPacket payload, ClientboundContext context) {
-    Player player = context.player();
-    MyMod.API.info("Received on client: " + payload.message());
+Knot.NETWORKING.registerClientbound(Notice.TYPE, Notice.CODEC, () -> NoticeClient::receive);
+```
+
+```java
+public final class NoticeClient {
+    public static void receive(Notice notice, com.daqem.knot.networking.ClientboundContext context) {
+        Example.API.info("Server notice for {} — {}", context.player().getName().getString(), notice.text());
+    }
 }
 ```
 
-**Serverbound:**
-```java
-public static void handleServer(MyPacket payload, ServerboundContext context) {
-    ServerPlayer player = context.player();
-    // Verify permissions, log logic, etc.
-}
-```
+On the server, call `Knot.NETWORKING.sendToPlayerIfSupported(player, new Notice("Ready"))`. Use `sendToPlayer` or `sendToPlayers` if the channel is required. For join and reload messages, use [data sync](/projects/knot/wiki/core-concepts/reloads).
 
-### Registration
+In the reverse direction, register a separate request through `registerServerbound` and send with `sendToServer` or `sendToServerIfSupported`. Use `ServerboundContext.player()` to identify the sender. Check the [permission](/projects/knot/wiki/core-concepts/commands), target and value on the server before making changes.
 
-Register your packets during your mod initialization.
+## Payload limits
 
-```java
-public static void init() {
-    Knot.NETWORKING.registerClientbound(MyPacket.TYPE, MyPacket.CODEC, MyPacketHandler::handleClient);
-    Knot.NETWORKING.registerServerbound(MyOtherPacket.TYPE, MyOtherPacket.CODEC, MyPacketHandler::handleServer);
-}
-```
+Knot splits encoded play messages above **32,767 bytes serverbound** or **1,048,576 bytes clientbound**. The peer must support both the original channel and the split channel for that direction. An optional send skips an unsupported peer. A required send fails before sending parts.
 
-### Sending Packets
+- Maximum encoded message size is **8 MiB**. A field's codec limit still applies, including the 256-character cap in `Notice`.
+- Each part carries at most 24 KiB. Transfers expire after 30 seconds. Disconnecting discards unfinished transfers.
+- The receiver allows two transfers per connection, with 128 transfers and 64 MiB reserved per direction.
 
-```java
-// Send to Server
-Knot.NETWORKING.sendToServer(new MyPacket("Hello", 1));
-
-// Send to Player
-Knot.NETWORKING.sendToPlayer(serverPlayer, new MyPacket("Welcome", 2));
-
-// Send to All
-Knot.NETWORKING.sendToPlayers(serverLevel.players(), new MyPacket("Broadcast", 3));
-```
+Keep encoding free of side effects. Knot measures a packet before sending, so small messages can be encoded twice.

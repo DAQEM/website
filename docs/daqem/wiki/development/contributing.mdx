@@ -1,55 +1,13 @@
 ---
-title: Contributing
-description: Guidelines for contributing to DAQEM Studios projects, including setting up a development environment and submitting pull requests.
+title: "Contributing"
 ---
 
-import Admonition from '@theme/Admonition';
+Start with the project’s **Source** link in the [directory](/docs/daqem). Use the `26.4` branch for the behavior documented here. Check the repository’s contribution instructions before choosing a pull request target.
 
-We appreciate you taking the time to contribute to DAQEM Studios projects! Following these guidelines helps maintain a clear and efficient development process across all our mods.
+## Code changes
 
-### Setting Up Your Development Environment
+Use JDK 25 and the repository's Gradle wrapper. Run `./gradlew build` (on Windows, `gradlew.bat build`). For shared changes, check Fabric and NeoForge, including startup on a dedicated server. Describe the behavior before and after the change and include a minimal test world or data pack when it helps.
 
-1.  **Fork the Repository:**
-Start by forking the official repository of the mod you want to contribute to on our [GitHub organization](https://github.com/DAQEM) to your own account.
+## Wiki changes
 
-2.  **Clone Your Fork:**
-Clone your forked repository to your local machine.
-```bash
-git clone https://github.com/YourUsername/RepositoryName.git
-cd RepositoryName
-```
-
-3.  **Ensure Correct Java Version:**
-Our modern projects require **Java 21 (Temurin/OpenJDK)**. Make sure this is the JDK your system uses for Gradle.
-
-4.  **Build the Project:**
-Run the `build` task using the Gradle wrapper. This will download all necessary dependencies and set up the project.
-```bash
-./gradlew build
-```
-For multi-loader projects, this command will build both the Fabric and NeoForge versions of the mod.
-
-### Making Changes
-
-1.  **Create a New Branch:**
-Always create a new branch for your changes. Base your branch off the `-dev` branch for the relevant Minecraft version (e.g., `1.21.11-dev`).
-```bash
-git checkout -b feature/my-awesome-feature 1.21.11-dev
-```
-
-2.  **Write Your Code:**
-Implement your feature or bug fix. Try to adhere to the existing code style and structure.
-
-### Submitting a Pull Request
-
-1.  **Push to Your Fork:**
-Commit your changes and push your branch to your forked repository on GitHub.
-
-2.  **Create a Pull Request:**
-From your fork's page on GitHub, create a new Pull Request.
--   **Target Branch:** Ensure your pull request is targeting the correct `-dev` branch (e.g., `1.21.11-dev`) of the main DAQEM repository.
--   **Title & Description:** Provide a clear title and a detailed description of the changes you've made and why. If it resolves an existing issue, be sure to mention it (e.g., `Fixes #123`).
-
-<Admonition type="info">
-    Your PR will automatically be tested by the GitHub Actions workflow. All checks must pass before it can be merged. A project maintainer will review your code, provide feedback, and merge it when it's ready.
-</Admonition>
+Use **Edit this page** or open the [website repository](https://github.com/DAQEM/website). Keep published paths stable and link to the relevant guides. Include a working example, its file path and how to verify the result. Run `npm ci`, `npm run typecheck` and `npm run build` before submitting.

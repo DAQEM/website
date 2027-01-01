@@ -1,41 +1,32 @@
 ---
-title: Smelt Inventory
+title: Smelt inventory
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/rewards/action-type-list";
-import RewardParameterTable from "@site/src/components/wiki/arc/rewards/reward-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:smelt_inventory` reward type smelts all smeltable items currently in the player's inventory.
+`arc:smelt_inventory` · [Reward types](/projects/arc/wiki/reward_types)
 
-## Parameters
+Replaces matching inventory stacks with their smelting results. Supply a list of recipe IDs to limit conversion. An empty list allows all smelting recipes. Excess output drops at the player.
 
-<RewardParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `recipes` | ID list | `[]` |
 
 ## Example
 
-The following example smelts the player's inventory when they step into lava.
+Use this object in the `rewards` array of [an action](/projects/arc/wiki/actions). See [common reward fields](/projects/arc/wiki/reward_types) for `chance` and `priority`.
 
-```json title="data/my_datapack/arc/super_heat.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_get_hurt",
-    "conditions": [
-        {
-            "type": "arc:damage_source",
-            "source": "lava"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:smelt_inventory"
-        }
-    ]
+  "type": "arc:smelt_inventory",
+  "recipes": [
+    "minecraft:glass"
+  ]
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

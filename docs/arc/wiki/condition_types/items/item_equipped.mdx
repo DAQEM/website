@@ -1,56 +1,35 @@
 ---
-title: Item Equipped
+title: Item equipped
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:item_equipped` condition type checks if the player has a specific item equipped in any armor slot.
+`arc:item_equipped` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Checks armor slots for one matching stack. Select `none` for the component check if a worn or enchanted version should also pass.
 
-<ConditionParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `item` | [Item](/projects/arc/wiki/json_formats#items) | Required |
+| `check_components` | `none`, `contains`, `exact` | `exact` |
+| `check_count` | Boolean | `item.count > 1` |
+| `count` | [Number provider](/projects/arc/wiki/number-providers) | `item.count` |
+| `comparison` | [Comparison](/projects/arc/wiki/json_formats#comparisons) | `>=` |
 
 ## Example
 
-The following example gives the player Resistance when they take damage while wearing a full set of diamond armor.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/diamond_armor_resistance.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_get_hurt",
-    "conditions": [
-        {
-            "type": "arc:item_equipped",
-            "item": { "id": "minecraft:diamond_helmet" }
-        },
-        {
-            "type": "arc:item_equipped",
-            "item": { "id": "minecraft:diamond_chestplate" }
-        },
-        {
-            "type": "arc:item_equipped",
-            "item": { "id": "minecraft:diamond_leggings" }
-        },
-        {
-            "type": "arc:item_equipped",
-            "item": { "id": "minecraft:diamond_boots" }
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:effect",
-            "effect": "minecraft:resistance",
-            "duration": 100,
-            "amplifier": 0
-        }
-    ]
+  "type": "arc:item_equipped",
+  "item": "minecraft:diamond_helmet",
+  "check_components": "none"
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

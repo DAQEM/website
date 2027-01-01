@@ -2,41 +2,38 @@
 title: Effect
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:effect` condition type checks for a specific mob effect.
+`arc:effect` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Matches the incoming effect ID. Enable the amplifier or duration checks to compare strength or remaining ticks. The example requires Speed II or stronger.
 
-<ConditionParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `effect` | [Effect](/projects/arc/wiki/json_formats#effects) | Required |
+| `check_amplifier` | Boolean | `false` |
+| `check_duration` | Boolean | `false` |
+| `amplifier_comparison` | [Comparison](/projects/arc/wiki/json_formats#comparisons) | `==` |
+| `duration_comparison` | [Comparison](/projects/arc/wiki/json_formats#comparisons) | `==` |
 
 ## Example
 
-The following example will give the player a feather every time they receive the Slow Falling effect.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/feather_for_slow_falling.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_add_effect",
-    "conditions": [
-        {
-            "type": "arc:effect",
-            "effect": "minecraft:slow_falling"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:item",
-            "item": { "id": "minecraft:feather" }
-        }
-    ]
+  "type": "arc:effect",
+  "effect": {
+    "id": "minecraft:speed",
+    "amplifier": 1
+  },
+  "check_amplifier": true,
+  "amplifier_comparison": ">="
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

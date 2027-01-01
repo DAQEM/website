@@ -1,0 +1,32 @@
+---
+title: "Job requirements"
+---
+
+With [Jobs+](/projects/jobsplus) and [Item Restrictions](/projects/item-restrictions) installed, the bundled rules check the level of the relevant job. A high Miner level does not unlock a Smith's wrench.
+
+| Job | Equipment |
+| --- | --- |
+| [Miner](/projects/jobsplus/wiki/jobs/miner) | Hammer |
+| [Digger](/projects/jobsplus/wiki/jobs/digger) | Excavator |
+| [Lumberjack](/projects/jobsplus/wiki/jobs/lumberjack) | Hatchet |
+| [Farmer](/projects/jobsplus/wiki/jobs/farmer) | Harvester |
+| [Fisherman](/projects/jobsplus/wiki/jobs/fisherman) | Fishing rod |
+| [Hunter](/projects/jobsplus/wiki/jobs/hunter) | Longsword and compound bow |
+| [Builder](/projects/jobsplus/wiki/jobs/builder) | Trowel |
+| [Smith](/projects/jobsplus/wiki/jobs/smith) | Wrench |
+| [Alchemist](/projects/jobsplus/wiki/jobs/alchemist) | Wand |
+| [Enchanter](/projects/jobsplus/wiki/jobs/enchanter) | Experience jar |
+
+| Material | Wood | Stone | Copper | Iron | Gold | Diamond | Netherite |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Required level | 1 | 10 | 25 | 40 | 50 | 60 | 75 |
+
+Fishing rods start at stone. Restrictions vary by action. For example, an experience jar checks crafting and item use, while a hammer also has mining, attack, smelting, enchanting and repair rules.
+
+![Diamond Hammer tooltip showing the Miner level 60 restriction from Item Restrictions](/img/screenshots/item-restrictions/restricted-tooltip.png)
+
+## Change a requirement
+
+To make a diamond hammer available at level 45, override `data/jobsplustools/itemrestrictions/restrictions/diamond_hammer.json` in a higher-priority [data pack](/docs/daqem/wiki/json_formats). Copy the [bundled rule](https://github.com/DAQEM/JobsPlusTools/blob/26.4/common/src/main/resources/data/jobsplustools/itemrestrictions/restrictions/diamond_hammer.json) and change `level` from 60 to 45. Keep the condition inverted so the lock applies below the threshold.
+
+Run `/reload`. Test at levels 44 and 45 using the [Jobs+ commands](/projects/jobsplus/wiki/getting-started/commands) in a test world. A second rule with another ID can still block the tool. To remove the original rule entirely, [exclude its ID](/projects/item-restrictions/wiki/getting-started/configuration).

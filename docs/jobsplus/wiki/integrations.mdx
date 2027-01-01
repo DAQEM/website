@@ -1,0 +1,30 @@
+---
+title: "Arc and Questlines"
+---
+
+[Arc Lib](/projects/arc) runs the job's actions. These definitions are also available to the [Questlines editor](/projects/questlines/wiki/editor) when Jobs+ is installed.
+
+| Kind | ID | Fields |
+| --- | --- | --- |
+| Action | `jobsplus:on_job_exp`, `jobsplus:on_job_level_up` | Standard [action fields](/projects/arc/wiki/actions) |
+| Condition | `jobsplus:has_job` | `job` |
+| Condition | `jobsplus:job_level` | `level` (number provider, default 0), `job` (defaults to holder) |
+| Condition | `jobsplus:job_experience_percentage` | `percentage` (0–100), requires a job holder |
+| Condition | `jobsplus:has_powerup_activated`, `jobsplus:powerup_not_active` | `powerup` |
+| Reward | `jobsplus:job_exp` | `min` and `max` (default 0), optional `job` |
+| Reward | `jobsplus:job_coin` | `amount` |
+| Reward | `jobsplus:job_exp_multiplier` | `job` and `multiplier` |
+
+## Reward a quest
+
+Use this entry in a [quest's rewards](/projects/questlines/wiki/rewards). A quest has no job holder, so specify the job. Set both bounds for a fixed base award.
+
+```json
+{"type": "arc", "reward": {"type": "jobsplus:job_exp", "job": "jobsplus:miner", "min": 10, "max": 10}}
+```
+
+An explicit job overrides the holder. A missing or unowned job receives no XP. The usual multipliers, toggles and level events still apply. To gate a tool instead, see the [inverted job-level example](/projects/item-restrictions/wiki/examples).
+
+## Java consumers
+
+Use `JobManager.getInstance().getJobs()` and `PowerupManager.getInstance().getAllPowerups()` to list data pack IDs. They are outside the vanilla registries. Jobs+ definitions expose fields to `ArcCodecs.definitions(resourceId)`. Supply a job holder when previewing holder-relative checks. See [Arc development](/projects/arc/wiki/development) and [Gradle setup](/projects/jobsplus/wiki/gradle-setup).

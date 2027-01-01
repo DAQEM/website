@@ -5,7 +5,7 @@ import { TextureStitcher } from "./texture-stitcher";
 
 const MCMETA_BASE = "https://cdn.jsdelivr.net/gh/misode/mcmeta@";
 const MOD_BASE =
-    "https://cdn.jsdelivr.net/gh/DAQEM/TinyMobFarmRemastered@1.21.11/common/src/main/resources/assets/tinymobfarm";
+    "https://cdn.jsdelivr.net/gh/DAQEM/TinyMobFarmRemastered@26.4/common/src/main/resources/assets/tinymobfarm";
 
 const MOD_FILES = {
     blockstates: [
@@ -44,6 +44,23 @@ const MOD_FILES = {
     textures: ["item/lasso", "block/grass"],
 };
 
+const QUESTLINES_RECIPES: Record<string, any> = {
+    "questlines:submission_station": {
+        type: "minecraft:crafting_shaped",
+        category: "redstone",
+        key: {
+            I: "minecraft:iron_ingot",
+            G: "minecraft:gold_ingot",
+            H: "minecraft:hopper",
+            B: "minecraft:book",
+        },
+        pattern: ["IBI", "GHG", "III"],
+        result: {
+            id: "questlines:submission_station",
+        },
+    },
+};
+
 export interface AssetResources {
     blockDefinitions: Map<string, any>;
     models: Map<string, any>;
@@ -67,13 +84,19 @@ export class MinecraftAssetsRepository {
     }
 
     public async getRecipe(id: string): Promise<any> {
+        if (id in QUESTLINES_RECIPES) {
+            return QUESTLINES_RECIPES[id];
+        }
+
         const [namespace, path] = id.split(":");
         let url = "";
 
         if (namespace === "minecraft") {
-            url = `https://cdn.jsdelivr.net/gh/misode/mcmeta@data/data/minecraft/recipe/${path}.json`;
+            url = `https://cdn.jsdelivr.net/gh/misode/mcmeta@26.4-data/data/minecraft/recipe/${path}.json`;
         } else if (namespace === "tinymobfarm") {
-            url = `https://cdn.jsdelivr.net/gh/DAQEM/TinyMobFarmRemastered@1.21.11/common/src/main/resources/data/tinymobfarm/recipe/${path}.json`;
+            url = `https://cdn.jsdelivr.net/gh/DAQEM/TinyMobFarmRemastered@26.4/common/src/main/resources/data/tinymobfarm/recipe/${path}.json`;
+        } else if (namespace === "jobsplustools") {
+            url = `https://cdn.jsdelivr.net/gh/DAQEM/JobsPlusTools@26.4/common/src/main/resources/data/jobsplustools/recipe/${path}.json`;
         } else {
             throw new Error(`Unsupported namespace for recipe: ${namespace}`);
         }
@@ -90,7 +113,7 @@ export class MinecraftAssetsRepository {
     }
 
     public async loadVersion(version: string): Promise<AssetResources> {
-        const versionKey = "summary";
+        const versionKey = version;
 
         if (this.cache.has(versionKey)) {
             return this.cache.get(versionKey)!;
@@ -116,20 +139,20 @@ export class MinecraftAssetsRepository {
         const [blockDefs, models, uvMapping, atlasImage, itemDefs, itemComps] =
             await Promise.all([
                 this.fetchJsonMap(
-                    `${MCMETA_BASE}summary/assets/block_definition/data.min.json`,
+                    `${MCMETA_BASE}${versionRef}-summary/assets/block_definition/data.min.json`,
                 ),
                 this.fetchJsonMap(
-                    `${MCMETA_BASE}summary/assets/model/data.min.json`,
+                    `${MCMETA_BASE}${versionRef}-summary/assets/model/data.min.json`,
                 ),
-                fetch(`${MCMETA_BASE}atlas/all/data.min.json`).then((r) =>
+                fetch(`${MCMETA_BASE}${versionRef}-atlas/all/data.min.json`).then((r) =>
                     r.json(),
                 ),
-                this.loadImage(`${MCMETA_BASE}atlas/all/atlas.png`),
+                this.loadImage(`${MCMETA_BASE}${versionRef}-atlas/all/atlas.png`),
                 this.fetchJsonMap(
-                    `${MCMETA_BASE}summary/assets/item_definition/data.min.json`,
+                    `${MCMETA_BASE}${versionRef}-summary/assets/item_definition/data.min.json`,
                 ),
                 this.fetchJsonMap(
-                    `${MCMETA_BASE}summary/item_components/data.min.json`,
+                    `${MCMETA_BASE}${versionRef}-summary/item_components/data.min.json`,
                 ),
             ]);
 
@@ -171,10 +194,29 @@ export class MinecraftAssetsRepository {
             }),
         );
 
+        // Questlines Submission Station (local textures so it renders reliably without waiting on CDN)
+        blockDefs.set("questlines:submission_station", {
+            variants: { "": { model: "questlines:block/submission_station" } },
+        });
+        models.set("questlines:block/submission_station", {
+            parent: "minecraft:block/cube_bottom_top",
+            textures: {
+                bottom: "questlines:block/submission_station_bottom",
+                side: "questlines:block/submission_station_side",
+                top: "questlines:block/submission_station_top",
+            },
+        });
+        itemDefs.set("questlines:submission_station", {
+            model: {
+                type: "minecraft:model",
+                model: "questlines:block/submission_station",
+            },
+        });
+
         const stitcher = new TextureStitcher(atlasImage, uvMapping);
 
-        await Promise.all(
-            MOD_FILES.textures.map(async (path) => {
+        await Promise.all([
+            ...MOD_FILES.textures.map(async (path) => {
                 try {
                     const url = `${MOD_BASE}/textures/${path}.png`;
                     await stitcher.addModTexture(`${modId}:${path}`, url);
@@ -182,7 +224,17 @@ export class MinecraftAssetsRepository {
                     console.error(e);
                 }
             }),
-        );
+            ...["bottom", "side", "top"].map(async (face) => {
+                try {
+                    await stitcher.addModTexture(
+                        `questlines:block/submission_station_${face}`,
+                        `/img/questlines/block/submission_station_${face}.png`,
+                    );
+                } catch (e) {
+                    console.error(e);
+                }
+            }),
+        ]);
 
         const { image: combinedAtlasImg, map: combinedMap } =
             await stitcher.getStitchedOutput();

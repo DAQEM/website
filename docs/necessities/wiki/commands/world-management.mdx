@@ -1,28 +1,29 @@
 ---
-title: World Management
+title: "Time and weather"
+description: "Change a dimension’s time or weather and set durations in ticks."
 ---
 
-Quick commands to manipulate the world environment.
+These shortcuts use staff permissions by default. They act in the command source's level. For server-wide announcements before a change, see [broadcast](./chat.mdx#broadcast).
 
 ## Time
-Sets the world time.
 
-| Command | Time Set | Permission |
-| :--- | :--- | :--- |
-| `/day` | 1000 | `necessities.command.time.day` |
-| `/noon` | 6000 | `necessities.command.time.noon` |
-| `/night` | 13000 | `necessities.command.time.night` |
-| `/midnight` | 18000 | `necessities.command.time.midnight` |
+The shortcuts set the dimension's default clock when it has one.
 
-**Default Level:** 2 (OP)
+| Command | Clock ticks | Permission |
+| --- | ---: | --- |
+| `/day` | 1,000 | `necessities.command.time.day` |
+| `/noon` | 6,000 | `necessities.command.time.noon` |
+| `/night` | 13,000 | `necessities.command.time.night` |
+| `/midnight` | 18,000 | `necessities.command.time.midnight` |
 
 ## Weather
-Sets the world weather.
 
-| Command | Effect | Permission |
-| :--- | :--- | :--- |
-| `/sun` | Clears weather | `necessities.command.weather.sun` |
-| `/rain` | Starts rain | `necessities.command.weather.rain` |
-| `/thunder` | Starts storm | `necessities.command.weather.thunder` |
+Set durations in ticks under `commands.weather` in [necessities.yaml](../getting-started/configuration.mdx). At 20 ticks per second, 6,000 ticks is five minutes.
 
-**Default Level:** 2 (OP)
+| Command | Setting | Default ticks | Permission |
+| --- | --- | ---: | --- |
+| `/sun` | `sunnyTime` | 60,000 | `necessities.command.weather.sun` |
+| `/rain` | `rainyTime` | 6,000 | `necessities.command.weather.rain` |
+| `/thunder` | `thunderTime` | 6,000 | `necessities.command.weather.thunder` |
+
+For ten minutes of clear weather, set `sunnyTime` to `12000`, restart the server and run `/sun`.

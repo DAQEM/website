@@ -1,100 +1,34 @@
 ---
-title: Visual Components
-description: Rendering sprites, items, gradients, and shapes.
+title: "Items, sprites and progress"
+description: "Render inventory icons, colored panels and animated progress."
 ---
 
-import Admonition from '@theme/Admonition';
+Combine child components in drawing order. The last argument of `ItemComponent` controls decorations such as the stack count.
 
-These components handle the graphical elements of your interface.
-
-## `SpriteComponent`
-
-Renders a texture from your mod's resources.
-
-**Constructor:**
 ```java
-new SpriteComponent(int x, int y, int width, int height, ResourceLocation spriteLocation);
+panel.addComponent(new ColorComponent(0, 0, 120, 28, 0xff242e40));
+panel.addComponent(new ItemComponent(6, 6, new ItemStack(Items.APPLE, 3), true));
+panel.addComponent(new SpriteComponent(96, 6, 16, 16,
+        Identifier.withDefaultNamespace("advancements/task_frame_obtained")));
 ```
 
-### The Sprite System (1.21+)
-Modern Minecraft uses an Atlas system for GUI textures. `SpriteComponent` uses `guiGraphics.blitSprite`, which means your textures **MUST** be registered in the GUI atlas.
+`GradientComponent` takes two ARGB colors after its bounds. To draw behind a parent, use `setRenderBeforeParent(true)` on a child.
 
-1.  **Location:** Place your texture `.png` in `src/main/resources/assets/<modid>/textures/gui/sprites/`.
-2.  **ResourceLocation:** When referencing it in code, omit the `textures/gui/sprites/` prefix and the `.png` extension.
-*   File: `assets/mymod/textures/gui/sprites/backgrounds/panel.png`
-*   Code: `ResourceLocation.fromNamespaceAndPath("mymod", "backgrounds/panel")`
+## Custom rendering
 
-### Nine-Slice Scaling
-UI Lib supports Nine-Slice scaling automatically if you provide a `.mcmeta` file for your sprite.
+UI Lib's `EmptyComponent` accepts a six-argument drawing hook. Minecraft's screen-level `extractRenderState` in 26.4 takes a single `GuiGraphicsExtractor`. For an animated meter, capture the start time once when constructing the component.
 
-**File:** `panel.png.mcmeta`
-```json
-{
-    "gui": {
-        "scaling": {
-            "type": "nine_slice",
-            "width": 100, // Original image width
-            "height": 100, // Original image height
-            "border": 10 // Border thickness
-        }
+```java
+long start = Util.getMillis();
+panel.addComponent(new EmptyComponent(0, 32, 120, 24) {
+    @Override public void extractRenderState(GuiGraphicsExtractor g,
+            int mx, int my, float tick, int pw, int ph) {
+        int x = getTotalX(), y = getTotalY();
+        Theme.item(g, new ItemStack(Items.APPLE), x, y, 24);
+        double value = Theme.animate(0, 0.75, Util.getMillis() - start, 600);
+        Theme.DEFAULT.progress(g, x + 28, y + 9, 92, 6, value);
     }
-}
-```
-This allows you to stretch a small texture (like a button background) to any size without distorting the corners.
-
----
-
-## `ItemComponent`
-
-Renders a standard Minecraft `ItemStack`.
-
-**Constructor:**
-```java
-new ItemComponent(int x, int y, ItemStack stack, boolean decorated);
+});
 ```
 
-**Parameters:**
-*   `stack`: The item to render.
-*   `decorated`: If `true`, renders the "Decorations" (Stack count overlay, Durability bar, Cooldown overlay).
-
-**Use Case:** Slot ghosts, recipe viewers, reward displays.
-
----
-
-## `ColorComponent`
-
-Fills a rectangle with a solid color.
-
-**Constructor:**
-```java
-new ColorComponent(int x, int y, int width, int height, int color);
-```
-
-**Color Format:**
-Colors are integers in **ARGB** format (Alpha, Red, Green, Blue).
-*   Solid Red: `0xFFFF0000`
-*   Semi-transparent Black: `0x80000000`
-
-**Use Case:** Debugging, simple backgrounds, dimming overlays.
-
----
-
-## `GradientComponent`
-
-Fills a rectangle with a vertical gradient.
-
-**Constructor:**
-```java
-new GradientComponent(int x, int y, int width, int height, int startColor, int endColor);
-```
-
-**Technical Details:**
-*   `startColor`: The color at the **top**.
-*   `endColor`: The color at the **bottom**.
-*   Uses `GuiGraphics.fillGradient`.
-
-<Admonition type="info" title="Horizontal Gradients?">
-    Currently, this component only supports vertical gradients (Top to Bottom).
-</Admonition>
-
-**Use Case:** Tooltip backgrounds, list slot highlights, shadow effects.
+The progress fraction is clamped to 0–1. `Theme.animate` interpolates smoothly over milliseconds. See [themes and backgrounds](/projects/ui-lib/wiki/backgrounds) to change the colors.

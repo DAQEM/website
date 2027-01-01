@@ -1,42 +1,30 @@
 ---
-title: Multiple Arrows
+title: Multiple arrows
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/rewards/action-type-list";
-import RewardParameterTable from "@site/src/components/wiki/arc/rewards/reward-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:multiple_arrows` reward type shoots additional arrows when a player shoots a bow.
+`arc:multiple_arrows` · [Reward types](/projects/arc/wiki/reward_types)
 
-## Parameters
+Shoots additional arrows when the event entity is an arrow and the player holds a bow. Arc rounds the amount and caps it at 25 additional arrows.
 
-<RewardParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `amount` | [Number provider](/projects/arc/wiki/number-providers) | `1.0` |
 
 ## Example
 
-The following example makes the player shoot a spread of 5 arrows instead of one.
+Use this object in the `rewards` array of [an action](/projects/arc/wiki/actions). See [common reward fields](/projects/arc/wiki/reward_types) for `chance` and `priority`.
 
-```json title="data/my_datapack/arc/multishot_bow.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_shoot_projectile",
-    "conditions": [
-        {
-            "type": "arc:entity_type",
-            "entity_type": "minecraft:arrow"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:multiple_arrows",
-            "amount": 5
-        }
-    ]
+  "type": "arc:multiple_arrows",
+  "amount": 2
 }
-
-## Compatible Action Types
-
-<CompatibleActionTypes />
 ```
+
+## Related actions
+
+<CompatibleTypes />

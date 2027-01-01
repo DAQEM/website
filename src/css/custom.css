@@ -134,6 +134,14 @@ h6 {
     position: relative;
 }
 
+.markdown p > img {
+    display: block;
+    border-radius: 0.5rem;
+    border: 1px solid var(--muted);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    margin: 1rem 0;
+}
+
 .rendering-pixelated {
     image-rendering: pixelated; /* Chrome/Safari */
     image-rendering: -moz-crisp-edges; /* Firefox */
@@ -242,5 +250,88 @@ h6 {
     }
     body {
         @apply bg-background text-foreground;
+    }
+}
+
+/* Shared project navigation and overview pages */
+.wiki-select {
+    display: block;
+    width: 100%;
+    max-width: 24rem;
+    color: var(--ifm-color-content);
+    background-color: var(--color-card-background);
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="white"><path d="M2 4l4 4 4-4z"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 12px 12px;
+    font: inherit;
+    font-weight: 600;
+    border: none;
+    border-radius: 0;
+    padding: 0.55rem 2.25rem 0.55rem 0.75rem;
+    margin: 4px 0;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    box-shadow:
+        2px -2px 0 2px var(--color-card-background-light),
+        -2px 2px 0 2px var(--color-card-background-dark),
+        0 0 0 4px var(--color-card-background);
+    transition: box-shadow 120ms ease;
+}
+.wiki-select:is(:hover, :focus-visible) {
+    outline: none;
+    box-shadow: 0 0 0 4px #ffffff;
+}
+.wiki-select option,
+.wiki-select optgroup {
+    background-color: var(--color-card-background);
+    color: var(--ifm-color-content);
+}
+.wiki-picker {
+    padding: 1rem 1rem .5rem;
+}
+.wiki-picker small,
+.wiki-eyebrow {
+    display: block;
+    color: #b6c8e7;
+    font-size: .84rem;
+    font-variant-numeric: tabular-nums;
+}
+.wiki-picker small {
+    margin: .65rem .25rem 0;
+}
+.wiki-project {
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--muted);
+}
+.wiki-identity {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+.wiki-identity img {
+    flex-shrink: 0;
+    border-radius: .5rem;
+}
+.wiki-identity h1 {
+    margin: .25rem 0;
+    font-size: clamp(1.75rem, 3vw, 2.75rem);
+}
+.wiki-identity p {
+    margin: .35rem 0 0;
+    color: #d3ddf2;
+}
+.wiki-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .3rem 1rem;
+    margin: 1rem 0;
+}
+@media (max-width: 540px) {
+    .wiki-identity img {
+        width: 52px;
+        height: 52px;
     }
 }

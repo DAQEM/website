@@ -1,0 +1,49 @@
+---
+title: Enter structure
+---
+
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
+
+`arc:on_enter_structure` · [Action types](/projects/arc/wiki/action_types)
+
+Fires when the player enters at least one new structure. The event carries only newly entered structures. This example plays a bell if the player is in a village piece.
+
+## Example action
+
+```json title="data/example/arc/on_enter_structure.json"
+{
+  "holder": {
+    "type": "arc:player",
+    "id": "arc:player"
+  },
+  "type": "arc:on_enter_structure",
+  "conditions": [
+    {
+      "type": "arc:structure",
+      "structure": "minecraft:village"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "arc:play_sound",
+      "sound": "minecraft:block.bell.use"
+    }
+  ]
+}
+```
+
+[Install and test this action](/projects/arc/wiki/actions) · [Structure condition](/projects/arc/wiki/condition_types/world/structure) · [Play sound reward](/projects/arc/wiki/reward_types/world/play_sound)
+
+## Event data
+
+These [action data](/projects/arc/wiki/action_data) keys accompany the player when the event fires.
+
+| Key | Value |
+| --- | --- |
+| `arc:world` | Level in which the event occurs. |
+| `arc:block_position` | Block coordinates of the event, sometimes the player or entity position. |
+| `arc:entered_structures` | Set of newly entered structure keys. |
+
+## Related conditions and rewards
+
+<CompatibleTypes />

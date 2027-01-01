@@ -1,23 +1,14 @@
 ---
-title: Development
-description: Information for developers interested in contributing to GriefLogger or understanding its architecture.
+title: "Development"
+description: "Choose between GriefLogger commands, database reporting and a Java integration."
 ---
 
-GriefLogger is an open-source project, and contributions from the community are welcome. Whether you're a developer looking to add a new feature, a translator helping to make the mod accessible to more people, or a user reporting a bug, your input is valuable.
+GriefLogger handles events through [Knot events](/projects/knot/wiki/core-concepts/events). The server queues writes to a [database](../database/index.mdx) and sends investigation results back to the requesting player.
 
-### Project Philosophy
+## Choose an integration
 
-The goal is to create a reliable, performant, and user-friendly logging tool for server administrators. Development focuses on maintaining compatibility with popular mod loaders and providing powerful, intuitive tools for data investigation.
+- For a staff workflow, use [inspection or lookup](../inspecting-lookup/index.mdx). This keeps the mod's permission checks and result pages.
+- For read-only reporting, work from a database copy. See the [SQL example](../player-actions/chat-commands.mdx).
+- For a server mod that reads block history, [add the dependency](../gradle-setup.mdx) and review the [internal services](./api.mdx). Pin your integration to a tested version.
 
-### Technology Stack
-
--   **Language:** Java 21
--   **Build Tool:** Gradle
--   **Framework:** Architectury (for Fabric & NeoForge multi-loader support)
--   **Supported Loaders:** Fabric, NeoForge
-
-### How You Can Help
-
-*   **[Contributing Code or Translations](pathname://docs/daqem/wiki/development/contributing.mdx):** If you'd like to contribute directly to the project, this page has guidelines for setting up your environment and submitting your changes.
-*   **[Reporting Issues](pathname://docs/daqem/wiki/support/reporting-issues.mdx):** A well-documented bug report is one of the most helpful contributions you can make.
-*   **[Suggesting Features](https://github.com/DAQEM/GriefLogger/issues):** Have an idea for a new feature? Open an issue on GitHub to start a discussion.
+If you need a supported extension point, describe the event and the data you need in a [feature request](https://github.com/DAQEM/GriefLogger/issues).

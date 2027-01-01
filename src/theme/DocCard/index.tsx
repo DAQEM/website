@@ -105,7 +105,7 @@ function CardCategory({ item }: { item: PropSidebarItemCategory }): ReactNode {
         <CardLayout
             className={item.className}
             href={href}
-            icon={item.customProps?.emoji ?? "📁"}
+            icon={typeof item.customProps?.emoji === "string" ? item.customProps.emoji : "📁"}
             title={item.label}
             description={
                 item.description ?? categoryItemsPlural(item.items.length)
@@ -121,7 +121,7 @@ function CardLink({ item }: { item: PropSidebarItemLink }): ReactNode {
         <CardLayout
             className={item.className}
             href={item.href}
-            icon={item.customProps?.emoji ?? icon}
+            icon={typeof item.customProps?.emoji === "string" ? item.customProps.emoji : icon}
             title={item.label}
             description={item.description ?? doc?.description}
         />

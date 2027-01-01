@@ -1,0 +1,36 @@
+---
+title: "Layouts and docks"
+description: "Arrange child controls and let players resize a side panel."
+---
+
+`com.daqem.uilib.gui.layout.Layouts` places elements in their parent's local coordinates. Call the layout method after measuring controls, and add the controls to their parent separately.
+
+```java
+var buttons = List.of(previousButton, nextButton);
+Layouts.row(8, 8, 4, buttons);
+panel.addWidgets(buttons);
+```
+
+`column` stacks the children vertically. `grid(8, 8, 3, 4, buttons)` creates three columns with a four-pixel gap. The widest child in each column and tallest in each row determine the grid size. Rerun placement when the available size changes.
+
+## Anchor a control
+
+```java
+Layouts.anchor(closeButton, panel.getWidth(), panel.getHeight(),
+        Layouts.Anchor.END, Layouts.Anchor.START, -4, 4);
+panel.addWidget(closeButton);
+```
+
+This positions the button four pixels inside the top-right corner. Both axes accept `START`, `CENTER` and `END`.
+
+## Reserve a resizable inspector
+
+A `DockPanel` can change the width of a [graph canvas](/projects/ui-lib/wiki/graph). For a panel at least 152 pixels wide, start the inspector at 76 pixels and limit it to half the panel.
+
+```java
+int w = panel.getWidth();
+var dock = new DockPanel(Component.literal("Inspector"), DockPanel.Edge.RIGHT,
+        76, 64, w / 2, Theme.DEFAULT, size -> canvas.setWidth(w - size));
+canvas.setWidth(w - 76);
+panel.addComponents(List.of(canvas, dock));
+```

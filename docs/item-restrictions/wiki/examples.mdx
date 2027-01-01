@@ -1,165 +1,37 @@
 ---
-title: Examples
+title: "Job and quest unlocks"
 ---
 
-# Examples
+The conditions describe when to **block** the action. Invert a positive unlock condition to keep an item locked until a player meets it.
 
-Here are several complete examples of restriction files. You can copy these into your `config/itemrestrictions/restrictions/` folder (ensure you create subfolders for namespaces, e.g., `config/itemrestrictions/restrictions/my_server/example.json`).
+## Require Miner level 10
 
-### 1. Locked Diamond Sword (Job Level Requirement)
+Install [Jobs+](/projects/jobsplus) and use this [data pack file](/projects/item-restrictions/wiki/creating-restrictions/file-structure).
 
-Prevents crafting, using, or hurting entities with a Diamond Sword unless the player is at least level 30 Hunter.
-
-```json
+```json title="data/workshop/itemrestrictions/restrictions/miner_pick.json"
 {
-    "icon": {
-        "id": "minecraft:diamond_sword"
-    },
-    "types": [
-        "craft",
-        "use_item",
-        "hurt_entity",
-        "repair",
-        "enchant"
-    ],
-    "conditions": [
-        {
-            "type": "arc:item",
-            "item": {
-                "id": "minecraft:diamond_sword"
-            }
-        },
-        {
-            "type": "jobsplus:job_level",
-            "inverted": true, // Restrict if NOT at level 30
-            "job": "jobsplus:hunter",
-            "level": 30
-        }
-    ]
+  "types": ["craft", "item_break_block"],
+  "conditions": [
+    {"type": "arc:item", "item": {"id": "minecraft:diamond_pickaxe"}, "check_components": false},
+    {"type": "jobsplus:job_level", "job": "jobsplus:miner", "level": 10, "inverted": true}
+  ]
 }
 ```
 
-### 2. No TNT in the Overworld
+Run `/reload`. Start [Miner](/projects/jobsplus/wiki/jobs/miner) and use the [level command](/projects/jobsplus/wiki/getting-started/commands) in a test world to compare levels 9 and 10. `check_components: false` also matches a damaged or enchanted pick.
 
-Prevents placing TNT blocks, but only if the player is in the Overworld.
+## Require a completed quest
 
-```json
+Create the [stone quest](/projects/questlines/wiki/first-quest) first. Leave the client sync default on so the quest can appear in the tooltip.
+
+```json title="data/workshop/itemrestrictions/restrictions/quarry.json"
 {
-    "icon": {
-        "id": "minecraft:tnt"
-    },
-    "types": [
-        "place_block"
-    ],
-    "conditions": [
-        {
-            "type": "arc:item",
-            "item": {
-                "id": "minecraft:tnt"
-            }
-        },
-        {
-            "type": "arc:dimension",
-            "dimension": "minecraft:overworld"
-        }
-    ]
+  "types": ["craft"],
+  "conditions": [
+    {"type": "arc:item", "item": {"id": "minecraft:stonecutter"}},
+    {"type": "questlines:quest_completed", "quest": "workshop:quarry/stone", "inverted": true}
+  ]
 }
 ```
 
-### 3. Disable Brewing Speed Potions
-
-Prevents brewing any potion that contains the "Swiftness" effect.
-
-```json
-{
-    "icon": {
-        "id": "minecraft:potion",
-        "components": {
-            "minecraft:potion_contents": {
-                "potion": "minecraft:swiftness"
-            }
-        }
-    },
-    "types": [
-        "brew"
-    ],
-    "conditions": [
-        {
-            "type": "arc:item",
-            "item": {
-                "id": "minecraft:potion",
-                "components": {
-                    "minecraft:potion_contents": {
-                        "potion": "minecraft:swiftness"
-                    }
-                }
-            }
-        }
-    ]
-}
-```
-
-### 4. Anti-Grief Tool
-
-Prevents breaking any block if the player is holding a specific "Admin" stick.
-
-```json
-{
-    "icon": {
-        "id": "minecraft:stick"
-    },
-    "types": [
-        "item_break_block"
-    ],
-    "conditions": [
-        {
-            "type": "arc:item_in_hand",
-            "item": {
-                "id": "minecraft:stick",
-                "components": {
-                    "minecraft:display_name": {
-                        "name": "{\"text\":\"Admin Stick\",\"color\":\"red\",\"italic\":false}"
-                    }
-                }
-            }
-        }
-    ]
-}
-```
-
-### 5. Grouping Items (Logical OR)
-
-Restrict multiple different items (stone and dirt) from being crafted in either the Overworld or Nether.
-
-```json
-{
-    "icon": {
-        "id": "minecraft:barrier"
-    },
-    "types": [
-        "craft"
-    ],
-    "conditions": [
-        {
-            "type": "arc:items",
-            "items": [
-                "minecraft:stone", // Stone
-                "#minecraft:dirt" // dirt item tag, any dirt variant (coarse dirt, podzol, etc.)
-            ]
-        }
-        {
-            "type": "arc:or",
-            "conditions": [
-                {
-                    "type": "arc:dimension",
-                    "dimension": "minecraft:overworld"
-                },
-                {
-                    "type": "arc:dimension",
-                    "dimension": "minecraft:the_nether"
-                }
-            ]
-        }
-    ]
-}
-```
+Check the stonecutter recipe before and after **completing** the quest. Claiming its reward is separate. If the quest is hidden, the server can enforce the restriction without disclosing the quest. If Questlines is absent, its condition is unknown and this rule is disabled. See [how unlock references work](/projects/item-restrictions/wiki/api).

@@ -2,42 +2,31 @@
 title: Advancement
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:advancement` condition type checks if the advancement involved in the action matches specific criteria.
+`arc:advancement` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Matches the advancement being awarded. Parent and display filters apply when that information exists. To check a previous unlock, use [Has advancement](/projects/arc/wiki/condition_types/advancements/has_advancement).
 
-<ConditionParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `id` | ID | Optional |
+| `parent_id` | ID | Optional |
+| `advancement_type` | `task`, `goal`, `challenge` | Optional |
 
 ## Example
 
-The following example gives a reward when the player obtains the "Stone Age" advancement.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/stone_age_reward.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_advancement",
-    "conditions": [
-        {
-            "type": "arc:advancement",
-            "id": "minecraft:story/mine_stone"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:exp",
-            "min": 50,
-            "max": 100
-        }
-    ]
+  "type": "arc:advancement",
+  "id": "minecraft:story/mine_stone"
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

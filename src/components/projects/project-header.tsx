@@ -1,74 +1,77 @@
+import Head from "@docusaurus/Head";
 import Link from "@docusaurus/Link";
-import CurseForge from "../icons/curseforge";
-import GitHub from "../icons/github";
-import Modrinth from "../icons/modrinth";
+import { dependenciesFor, minecraftVersion, projectImage, type Project } from "@site/src/lib/projects";
 
-type ProjectHeaderProps = {
-    name: string;
-    description: string;
-    slug: string;
-    curseForgeSlug?: string;
-    modrinthSlug?: string;
-    githubSlug?: string;
-};
-
-const ProjectHeader = ({
-    name,
-    description,
-    slug,
-    curseForgeSlug,
-    modrinthSlug,
-    githubSlug,
-}: ProjectHeaderProps) => {
+export default function ProjectHeader(project: Project) {
+    const dependencies = dependenciesFor(project);
+    const source = `https://github.com/${project.githubSlug}`;
+    const isKnot = project.slug === "knot";
+    const jsonLd = {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        name: project.name,
+        description: isKnot
+            ? "Modern Minecraft 26.4 multi-loader platform library for Fabric and NeoForge (Java 25). Clean replacement for Architectury API using official Fabric Loom and NeoForge ModDevGradle plugins."
+            : project.description,
+        version: project.version,
+        programmingLanguage: "Java",
+        runtimePlatform: `Minecraft Java Edition ${minecraftVersion} (Fabric, NeoForge)`,
+        url: `https://daqem.com/projects/${project.slug}`,
+        codeRepository: source,
+        author: {
+            "@type": "Organization",
+            name: "DAQEM Studios",
+            url: "https://daqem.com",
+        },
+        ...(isKnot
+            ? {
+                  keywords: [
+                      "Minecraft multi-loader",
+                      "Minecraft 26.4",
+                      "Fabric",
+                      "NeoForge",
+                      "Java 25",
+                      "Architectury API alternative",
+                      "Knot",
+                  ],
+              }
+            : {}),
+    };
     return (
-        <div className="mb-8 flex flex-col md:flex-row md:items-center gap-4">
-            <div className="size-24 md:size-32 flex-shrink-0">
-                <img
-                    src={`/img/projects/${slug}.webp`}
-                    alt={name}
-                    className="rounded-lg"
+        <header className="wiki-project">
+            <Head>
+                <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+                <link
+                    rel="alternate"
+                    type="text/plain"
+                    href={`https://daqem.com/projects/${project.slug}/llms-full.txt`}
+                    title={`${project.name} Full AI Documentation`}
                 />
-            </div>
-            <div>
-                <h1 className="m-0 text-4xl md:text-5xl leading-10 text-white">
-                    {name}
-                </h1>
-                <p className="m-0 mt-2 text-lg text-gray-200">{description}</p>
-                <div className="mt-4 flex flex-wrap gap-4">
-                    {curseForgeSlug && (
-                        <Link
-                            href={`https://www.curseforge.com/minecraft/${curseForgeSlug}`}
-                            className="hover:underline"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            <CurseForge />
-                        </Link>
-                    )}
-                    {modrinthSlug && (
-                        <Link
-                            href={`https://modrinth.com/${modrinthSlug}`}
-                            className="hover:underline"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            <Modrinth />
-                        </Link>
-                    )}
-                    {githubSlug && (
-                        <Link
-                            href={`https://github.com/${githubSlug}`}
-                            className="hover:underline"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            <GitHub />
-                        </Link>
-                    )}
+            </Head>
+            <div className="wiki-identity">
+                <img src={projectImage(project)} alt="" width="88" height="88" />
+                <div>
+                    <div className="wiki-eyebrow">
+                        Minecraft {minecraftVersion} · {project.version}
+                    </div>
+                    <h1>{project.name}</h1>
+                    <p>{project.description}</p>
                 </div>
             </div>
-        </div>
+            <div className="wiki-links">
+                <Link to="/docs/daqem/wiki/platforms">Installation</Link>
+                <a href={`https://modrinth.com/${project.modrinthSlug}/versions?g=${minecraftVersion}`}>Modrinth</a>
+                <a href={`https://www.curseforge.com/minecraft/${project.curseForgeSlug}`}>CurseForge</a>
+                <a href={source}>Source</a>
+                <a href={`${source}/issues`}>Issues</a>
+                <Link to={`pathname:///projects/${project.slug}/llms-full.txt`}>AI Docs (llms-full.txt)</Link>
+            </div>
+            {dependencies.length > 0 && <div>
+                <strong>Dependencies</strong>{" "}
+                {dependencies.map((dep, i) => <span key={dep.slug}>
+                    {i > 0 && ", "}<Link to={`/projects/${dep.slug}`}>{dep.name}</Link>
+                </span>)}
+            </div>}
+        </header>
     );
 }
-
-export default ProjectHeader;

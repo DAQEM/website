@@ -1,42 +1,30 @@
 ---
-title: Effect Category
+title: Effect category
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/conditions/action-type-list";
-import ConditionParameterTable from "@site/src/components/wiki/arc/conditions/condition-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:effect_category` condition type checks the category of a mob effect (BENEFICIAL, HARMFUL, or NEUTRAL).
+`arc:effect_category` · [Condition types](/projects/arc/wiki/condition_types)
 
-## Parameters
+Filters the incoming status effect by its category. Combine this with [Remove effect](/projects/arc/wiki/reward_types/effects/remove_effect) to block harmful effects.
 
-<ConditionParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `category` | `beneficial`, `harmful`, `neutral` | Required |
 
 ## Example
 
-The following example will give the player a milk bucket every time they receive a harmful effect.
+Use this object in the `conditions` array of [an action](/projects/arc/wiki/actions). See [common condition fields](/projects/arc/wiki/condition_types) for `inverted`.
 
-```json title="data/my_datapack/arc/cure_harmful_effects.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_add_effect",
-    "conditions": [
-        {
-            "type": "arc:effect_category",
-            "category": "HARMFUL"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:item",
-            "item": { "id": "minecraft:milk_bucket" }
-        }
-    ]
+  "type": "arc:effect_category",
+  "category": "harmful"
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

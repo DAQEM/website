@@ -1,48 +1,33 @@
-# Special Entries
+---
+title: "Enums, dates and custom entries"
+description: "Translate enum choices, bound local dates and register custom value types."
+---
 
-### Enums
-
-Map configuration values directly to Java Enums. The config file will store the `.name()` of the enum.
-
-```java
-public enum Mode {
-    PASSIVE,
-    AGGRESSIVE,
-    NEUTRAL
-}
-
-// ... inside config builder
-IEnumConfigEntry<Mode> mobMode = builder.defineEnum(
-    "ai_mode", 
-    Mode.PASSIVE, 
-    Mode.class
-);
-```
-
-**GUI Behavior:** Renders as a **Cycle Button** that cycles through all available Enum constants.
-
-### DateTime
-
-Stores a time stamp.
+## Enum labels
 
 ```java
-IDateTimeConfigEntry startTime = builder.defineDateTime(
-    "event_start", 
-    LocalDateTime.now()
-);
+enum Anchor { TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT }
 ```
 
-**Format:** The file stores the string: `"yyyy-MM-dd HH:mm:ss"`.
+In the `hud` section of the [example client config](/projects/yaml-config/wiki/developer/config-builder), define `builder.defineEnum("anchor", Anchor.TOP_LEFT, Anchor.class)`. The file stores the exact constant name, such as `TOP_LEFT`. The screen resolves the display text in this order.
 
-### Custom Entries
+1. An entry-specific translation, for example `yamlconfig.example.example-client.hud.anchor.top_left`.
+2. `IConfigEnum.getDisplayName()` when the enum implements that interface.
+3. A readable label such as **Top Left**.
 
-You can create completely custom config types by implementing the `IConfigEntry<T>` interface and creating a Serializer.
+## Local date and time
 
-1.  **Create Entry Class:** Extend `BaseConfigEntry<T>`.
-2.  **Create Serializer:** Implement `IConfigEntrySerializer<Entry, T>`.
-    *   Implement `toNode` / `fromNode` for file I/O.
-    *   Implement `toNetwork` / `fromNetwork` for sync.
-3.  **Register:** Register your new `IConfigEntryType` in the `YamlConfigRegistry`.
-4.  **GUI:** Register a factory in `ConfigEntryComponentRegistry` to define how it renders in the menu.
+```java
+var opens = builder.defineDateTime("opens", LocalDateTime.of(2027, 1, 1, 9, 0),
+        LocalDateTime.of(2027, 1, 1, 0, 0), LocalDateTime.of(2027, 12, 31, 23, 59));
+```
 
-*(See the `testmod` source code in the repository for a full example of a custom entry).*
+The file and editor use `yyyy-MM-dd HH:mm:ss`, for example `2027-01-01 09:00:00`. The value carries no time zone. Specify which clock your mod uses in the [entry comments](/projects/yaml-config/wiki/developer/validation).
+
+## Custom entries
+
+1. Extend `BaseConfigEntry<T>` and implement `validate` and `getType`.
+2. Implement `IConfigEntrySerializer` for node conversion, network values and full network entries. Register the type in `YamlConfigRegistry.CONFIG_ENTRY` on both peers with the same ID.
+3. Call `builder.define(customEntry)` before `build()`. For in-game editing, register a client factory with `ConfigEntryComponentRegistry.register(type, factory)`.
+
+The [26.4 test mod](https://github.com/DAQEM/YAMLConfig/tree/26.4/testmod-common/src/main/java/com/daqem/yamlconfig/test) includes a custom string serializer and registration example. Enforce all constraints again on the server.

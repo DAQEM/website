@@ -1,63 +1,24 @@
-# YAML Format
+---
+title: "YAML"
+description: "Write nested YAML settings and preserve comments during updates."
+---
 
-**Extension:** `.yaml`
-**Library:** [SnakeYAML Engine](https://bitbucket.org/snakeyaml/snakeyaml-engine)
-
-YAML (YAML Ain't Markup Language) is the default and recommended format for **YAML Config**. It is designed to be human-readable and works excellently with hierarchical data structures, making it perfect for complex mod configurations.
-
-### Features
-
-*   **Whitespace Sensitive:** Structure is defined by indentation (spaces), eliminating the need for curly braces or brackets.
-*   **Native Comments:** Supports `#` comments which are preserved during save/load cycles.
-*   **Clean Syntax:** Minimal punctuation makes it easy for non-developers to read and edit.
-*   **Lists & Maps:** Natural syntax for defining lists (bullet points) and key-value maps.
-
-### Implementation
-
-To use YAML for your configuration file, pass `ConfigExtension.YAML` to your builder.
-
-```java
-import com.daqem.yamlconfig.api.config.ConfigExtension;
-import com.daqem.yamlconfig.impl.config.ConfigBuilder;
-
-ConfigBuilder builder = new ConfigBuilder(
-    "my_mod_id",
-    "general-config",
-    ConfigExtension.YAML // <--- Selects .yaml format
-);
-```
-
-### Example Output
-
-Here is how a complex configuration looks in YAML:
+YAML is the default format. The builder appends `.yaml`. Use spaces for indentation. A list uses one dash per element, and a map uses named keys.
 
 ```yaml
-# General settings for the mod
-general:
-  # Enable debug mode to see verbose logging
-  debug_mode: false
-
-  # Game mechanic settings
-  mechanics:
-    # Player speed multiplier
-    # Default value: 1.0
-    speed_multiplier: 1.5
-
-    # List of allowed user groups
-    allowed_groups:
-      - "admin"
-      - "moderator"
-      - "vip"
-
-# Database connection settings
-database:
-  host: "localhost"
-  port: 3306
-  # Time (in seconds) before connection timeout
-  timeout: 30
+hud:
+  enabled: true
+  title: "001"
+  colors:
+    - "blue"
+    - "green"
+  limits:
+    pinned: 4
+    visible: 2
 ```
 
-### Best Practices
+Use `#` for comments. Quote strings such as `"001"` or `"true"` when they must remain text. Avoid duplicate keys. Place a multiline description after `|` and indent each line.
 
-*   **Indentation:** Always use **2 spaces** for indentation. Tabs are generally not supported in strict YAML.
-*   **Strings:** Quotes are optional for simple strings, but recommended if your string contains special characters (like `:`, `{`, `[`, `#`).
+When saving an existing YAML config, the library rereads it and merges registered settings. Comments and unregistered fields can survive the save. A typed map owns its contents, so removing one of its keys removes it from the saved map too.
+
+See [file management](/projects/yaml-config/wiki/getting-started/file-management) for automatic reloads and [YAML documents](/projects/yaml-config/wiki/developer/documents) for code that edits existing files.

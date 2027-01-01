@@ -1,42 +1,30 @@
 ---
-title: Effect Amplifier Addition
+title: Increase effect amplifier
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/rewards/action-type-list";
-import RewardParameterTable from "@site/src/components/wiki/arc/rewards/reward-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:effect_amplifier_addition` reward type increases the amplifier of an existing effect on the player.
+`arc:effect_amplifier_addition` · [Reward types](/projects/arc/wiki/reward_types)
 
-## Parameters
+Adds to the incoming effect’s amplifier. An addition of one turns level I into level II. Add an [effect condition](/projects/arc/wiki/condition_types/effects/effect) to select a single effect.
 
-<RewardParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `addition` | [Number provider](/projects/arc/wiki/number-providers) | `0` |
 
 ## Example
 
-The following example will increase the amplifier of any Speed effect the player receives by 1.
+Use this object in the `rewards` array of [an action](/projects/arc/wiki/actions). See [common reward fields](/projects/arc/wiki/reward_types) for `chance` and `priority`.
 
-```json title="data/my_datapack/arc/boost_speed.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_add_effect",
-    "conditions": [
-        {
-            "type": "arc:effect",
-            "effect": "minecraft:speed"
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:effect_amplifier_addition",
-            "addition": 1
-        }
-    ]
+  "type": "arc:effect_amplifier_addition",
+  "addition": 1
 }
-
-## Compatible Action Types
-
-<CompatibleActionTypes />
 ```
+
+## Related actions
+
+<CompatibleTypes />

@@ -1,61 +1,13 @@
 ---
-title: How to get Job EXP
-sidebar_position: 4
+title: "Experience and HUD"
 ---
 
-Listed below are the ways you can earn Job EXP for the 10 jobs that are included in Jobs+:
+Job XP belongs to a specific job. An enchanting table uses vanilla levels, while [Enchanter](/projects/jobsplus/wiki/jobs/enchanter) earns its own XP from the enchantment. Check the job page for the qualifying actions and ranges. Some have a minimum of zero.
 
-#### Alchemist:
+## Put a job on the HUD
 
-- Killing alchemy mobs (phantoms, pufferfish, magma cubes, ghasts, rabbits, spiders, caves spiders, blazes and witches)
-- Brewing potions
-- Crafting potion ingredients (brewing stands, glistering melon slices, sugar, blaze powder, fermented spider eyes, magma cream, golden carrots and turtle shells)
-- Throwing potions
-- Drinking potions
-- Harvesting Nether Wart
+Choose an owned job for the status bar in the jobs menu. Run `/jobsplus hud` to move the bar. Drag it to a new position, use **Shift + Up/Down** to resize it and **Space** to toggle visibility. If there is no selection, check `status_bar.jobs` in [client settings](/projects/jobsplus/wiki/configuration).
 
-#### Builder:
+## When XP stops
 
-- Placing blocks
-
-#### Digger:
-
-- Digging blocks
-
-#### Enchanter:
-
-- Enchanting items and books
-
-#### Farmer:
-
-- Planting crops
-- Harvesting crops
-- Taming animals
-- Breeding animals
-
-#### Fisherman:
-
-- Fishing
-- Swimming
-
-#### Hunter:
-
-- Cooking meat
-- Killing mobs
-
-#### Lumberjack:
-
-- Breaking wooden blocks
-- Stripping logs
-
-#### Miner:
-
-- Mining ores and stone type blocks
-
-#### Smith:
-
-- Using a grindstone
-- Smelting ores
-- Crafting tools
-- Crafting armor
-- Using an anvil
+Check the action's actual conditions. For example, placing and re-mining an ore can fail the block position check. The [server multiplier](/projects/jobsplus/wiki/configuration), job cap or your own [operator toggle](/projects/jobsplus/wiki/getting-started/commands) can also prevent gains. A hidden message does not disable XP. Compare the menu values before and after the action.

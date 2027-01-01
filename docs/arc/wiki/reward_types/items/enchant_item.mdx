@@ -1,42 +1,37 @@
 ---
-title: Enchant Item
+title: Enchant item
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/rewards/action-type-list";
-import RewardParameterTable from "@site/src/components/wiki/arc/rewards/reward-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:enchant_item` reward type applies enchantments to an item in a specific slot.
+`arc:enchant_item` · [Reward types](/projects/arc/wiki/reward_types)
 
-## Parameters
+Applies the listed enchantments if the selected stack is enchantable. Choose an explicit equipment slot or use `action` for the event stack.
 
-<RewardParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `enchantments` | [Enchantment](/projects/arc/wiki/json_formats#enchantments) list | Required |
+| `target` | [Item target](/projects/arc/wiki/json_formats#targets) | Required |
 
 ## Example
 
-The following example enchants the held item with Sharpness 1 when killing a mob.
+Use this object in the `rewards` array of [an action](/projects/arc/wiki/actions). See [common reward fields](/projects/arc/wiki/reward_types) for `chance` and `priority`.
 
-```json title="data/my_datapack/arc/blood_lust.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_kill_entity",
-    "rewards": [
-        {
-            "type": "arc:enchant_item",
-            "target": "MAIN_HAND",
-            "enchantments": [
-                {
-                    "id": "minecraft:sharpness",
-                    "level": 1
-                }
-            ]
-        }
-    ]
+  "type": "arc:enchant_item",
+  "target": "main_hand",
+  "enchantments": [
+    {
+      "id": "minecraft:unbreaking",
+      "level": 1
+    }
+  ]
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

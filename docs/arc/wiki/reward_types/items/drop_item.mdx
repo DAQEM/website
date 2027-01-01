@@ -1,45 +1,32 @@
 ---
-title: Drop Item
+title: Drop item
 ---
 
-import CompatibleActionTypes from "@site/src/components/wiki/arc/rewards/action-type-list";
-import RewardParameterTable from "@site/src/components/wiki/arc/rewards/reward-parameter-table";
+import CompatibleTypes from "@site/src/components/wiki/arc/CompatibleTypes";
 
-The `arc:drop_item` reward type drops an item at the location of the action (e.g., where a block was broken).
+`arc:drop_item` · [Reward types](/projects/arc/wiki/reward_types)
 
-## Parameters
+Spawns individual items at the event’s block position with the default pickup delay. Set `amount` to override the template count. A missing position prevents the drop.
 
-<RewardParameterTable />
+## Fields
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `item` | [Item](/projects/arc/wiki/json_formats#items) | Required |
+| `amount` | [Number provider](/projects/arc/wiki/number-providers) | `item.count` |
 
 ## Example
 
-The following example drops a Golden Apple when breaking leaves.
+Use this object in the `rewards` array of [an action](/projects/arc/wiki/actions). See [common reward fields](/projects/arc/wiki/reward_types) for `chance` and `priority`.
 
-```json title="data/my_datapack/arc/apple_drop.json"
+```json
 {
-    "holder": {
-        "type": "arc:player",
-        "id": "arc:player"
-    },
-    "type": "arc:on_break_block",
-    "conditions": [
-        {
-            "type": "arc:blocks",
-            "blocks": ["#minecraft:leaves"]
-        }
-    ],
-    "rewards": [
-        {
-            "type": "arc:drop_item",
-            "item": {
-                "id": "minecraft:golden_apple",
-                "count": 1
-            }
-        }
-    ]
+  "type": "arc:drop_item",
+  "item": "minecraft:gold_nugget",
+  "amount": 3
 }
 ```
 
-## Compatible Action Types
+## Related actions
 
-<CompatibleActionTypes />
+<CompatibleTypes />

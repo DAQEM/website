@@ -1,0 +1,42 @@
+---
+title: "Teams, scopes and stages"
+---
+
+Every quest chooses who owns its progress through `scope`, and Questlines includes built-in parties and stages so modpacks do not need extra mods for shared progression.
+
+## Progress scopes
+
+| `scope` | Owner | Common uses |
+| --- | --- | --- |
+| `player` (default) | Individual player | Tutorials, personal storylines, daily quests. |
+| `team` | Active team from `teams.provider` | Co-op modpack progression; tracks per-member contributions. |
+| `server` | Entire server | Community goals with contributor and `top` reward scopes. |
+
+Progress is stored per holder in world data rather than player NBT, so offline players and server-wide goals work reliably. Progress for a quest that temporarily disappears during a pack update stays dormant instead of being deleted.
+
+![Server-wide community goal quest showing shared progress and top contributor rewards](/img/screenshots/questlines/server_community_goal.png)
+
+## Team providers
+
+Configure `teams.provider` in `config/questlines/questlines-server.yaml`:
+
+- **`auto`** (default) — asks registered providers in order and uses the first team the player belongs to.
+- **`party`** — Questlines' built-in party system (`/questlines party` and the party screen in the book).
+- **`scoreboard`** — vanilla Minecraft scoreboard teams.
+- **`opac`** — Open Parties and Claims parties (registered automatically when OPAC is installed).
+- **`none`** — treats `scope: team` quests as personal progress.
+- Any custom provider name registered through `QuestlinesApi.registerTeamProvider`.
+
+### Joining and leaving policies
+
+- **`teams.join_policy`** — `highest` (default: merges progress, completion counts and cooldowns by keeping the furthest progress per quest), `team` (adopts the team's progress), or `player` (the joining player's progress replaces the team's where present).
+- **`teams.leave_policy`** — `personal` (default: restores the player's own pre-team progress) or `copy` (gives the leaving player a copy of the team's progress).
+
+Players can preview exactly which quests would change before confirming with `/questlines party join <player> preview` and `/questlines party leave preview`.
+
+## Stages
+
+Stages are named flags (lowercase letters, digits and `_ . : / -`, up to 64 characters) stored at `player`, `team` or `server` scope. A player holds a stage if they have it personally, through their team, or as a server stage.
+
+- **Grant or remove** stages via a [`stage` reward](/projects/questlines/wiki/rewards), the `questlines:grant_stage` [Arc reward](/projects/questlines/wiki/integrations), `/questlines stage`, or `QuestlinesApi`.
+- **Check** stages via a [`stage` objective](/projects/questlines/wiki/objectives), a [Quest Barrier](/projects/questlines/wiki/world-blocks), or the `questlines:has_stage` Arc condition (usable in quests, [Item Restrictions](/projects/item-restrictions) and [Jobs+](/projects/jobsplus)).

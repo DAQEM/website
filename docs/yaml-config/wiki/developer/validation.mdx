@@ -1,52 +1,23 @@
-# Validation & Comments
+---
+title: "Validation and comments"
+description: "Document constraints and distinguish a file reload from an editor submission."
+---
 
-A good configuration file documents itself. YAML Config allows you to add extensive comments and metadata to your entries.
-
-### Adding Comments
-
-Comments are added using the `.withComments(...)` method on any entry object.
-
-```java
-builder.defineBoolean("enable_features", true)
-       .withComments(
-           "Master switch for all features.",
-           "If false, the mod does nothing."
-       );
-```
-
-**Result (YAML):**
-```yaml
-# Master switch for all features.
-# If false, the mod does nothing.
-# Default value: true
-enable_features: true
-```
-
-### Controlling Metadata
-
-By default, YAML Config appends the **Default Value** and **Validation Constraints** (like Min/Max) to the comments automatically. You can toggle this.
+Attach comments where you define an entry. Include units and explain what the extremes mean.
 
 ```java
-builder.defineInteger("secret_value", 123)
-       .withComments(
-           false, // showDefaultValues
-           false, // showValidationParameters
-           "This is a secret."
-       );
+var interval = builder.defineInteger("interval", 20, 1, 1200)
+        .withComments("Ticks between checks. At 20 TPS, 20 ticks is one second.");
+builder.defineBoolean("debug", false)
+        .withComments(false, false, "Log every check.");
 ```
 
-### In-Game Tooltips
+The two booleans control automatic default-value and validation comments, in that order. Hiding a comment leaves the underlying constraint in force. You can also add comments to a group returned by `push`.
 
-The comments you define here are **automatically** converted into tooltips in the Configuration GUI. When a user hovers over the text of an entry, they will see your comments, making it easy to understand what the setting does without leaving the game.
+## Check a candidate
 
-### Validation Logic
+Use `entry.validate(value)` before applying a proposed change. Catch `ConfigEntryValidationException` to display a useful error. With standard entries, an ordinary `set` that fails validation logs the reason and restores the default. Do not rely on `set` to retain the previous value.
 
-Every `IConfigEntry` has a `validate(T value)` method.
-*   **Primitive Entries:** Check min/max bounds.
-*   **String Entries:** Check length and Regex.
-*   **Registry Entries:** Check registry existence.
+The [editor](/projects/yaml-config/wiki/getting-started/using-the-gui) disables saving while it detects validation errors. The server checks authorization, registered entry types, registry values and constraints before accepting a submission. A rejected edit leaves the previous server configuration in place and triggers no update or synchronization.
 
-If `validate` throws a `ConfigEntryValidationException`:
-1.  The error is logged.
-2.  The value is rejected.
-3.  The entry reverts to its previous valid state or default.
+A syntax error during [automatic reload](/projects/yaml-config/wiki/developer/reloading) also keeps the current settings. Individual invalid values in a parseable file are handled by their entry serializers.

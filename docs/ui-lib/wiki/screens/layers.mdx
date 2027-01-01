@@ -1,0 +1,33 @@
+---
+title: "Layers and popups"
+description: "Use modal dialogs, floating panels, dropdowns and captured drags."
+---
+
+Extend `com.daqem.uilib.gui.LayeredScreen`. The last layer pushed draws on top. From a button handler, open a dialog with its own local controls.
+
+```java
+var dialog = new EmptyComponent(0, 0, 120, 20);
+dialog.center();
+dialog.addWidget(new ButtonWidget(0, 0, 120, 20,
+        Component.literal("Dismiss"), button -> pop()));
+push(dialog, Mode.MODAL);
+```
+
+| Mode | Behavior |
+| --- | --- |
+| `FLOATING` | Draw above the current screen and allow interaction outside the panel. |
+| `MODAL` | Dim the view underneath and isolate input, focus and narration. |
+| `POPUP` | Isolate input and close on an outside click. |
+
+Escape pops the top layer before closing the screen. A handled press captures the pointer for that mouse button until release. Override `InputComponent.cancelPointer()` to clear a pending drag if the screen rebuilds or another layer interrupts it.
+
+## Context menus
+
+Inside a `LayeredScreen` with a `GraphCanvas` named `canvas`, use absolute mouse coordinates for a menu.
+
+```java
+Popups.menu(this, mouseX, mouseY, 100, Component.literal("View"), Theme.DEFAULT,
+        List.of(new Popups.Action(Component.literal("Fit"), canvas::fit)));
+```
+
+Use `Popups.dropdown` for a searchable choice tied to a [validated field](/projects/ui-lib/wiki/widgets/input). For longer searches, see [registry pickers](/projects/ui-lib/wiki/widgets/pickers).
